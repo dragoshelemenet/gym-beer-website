@@ -300,7 +300,7 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
 (() => {
   const CONSENT_KEY = 'gymbeer_cookie_consent_v2';
   const isRu = document.documentElement.lang?.toLowerCase().startsWith('ru');
-  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '' }, window.WSOD_PIXEL_CONFIG || {});
+  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '', clarityId: '' }, window.WSOD_PIXEL_CONFIG || {});
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
@@ -309,12 +309,28 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
     analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500
   });
   function clearMarketingCookies() {
-    ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au', '_ttp'].forEach(name => {
+    ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au', '_ttp', '_clck', '_clsk'].forEach(name => {
       document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
       document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}; SameSite=Lax`;
     });
   }
   let pixelsBooted = false;
+  function bootClarityDeferred() {
+    if (!CFG.clarityId || document.getElementById('wsod-clarity-tag')) return;
+    const run = () => {
+      if (document.getElementById('wsod-clarity-tag')) return;
+      document.querySelectorAll('form,input,textarea,select').forEach(el => el.setAttribute('data-clarity-mask', 'true'));
+      window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      const s = document.createElement('script'); s.id = 'wsod-clarity-tag'; s.async = true;
+      s.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(CFG.clarityId);
+      document.head.appendChild(s);
+    };
+    setTimeout(() => {
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+      else run();
+    }, 2400);
+  }
   function bootConsentedPixels() {
     if (pixelsBooted) return;
     pixelsBooted = true;
@@ -338,6 +354,7 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
       window.fbq('init', CFG.metaPixelId);
       window.fbq('track', 'PageView');
     }
+    if (CFG.clarityId) bootClarityDeferred();
   }
   document.addEventListener('click', e => {
     try { if (localStorage.getItem(CONSENT_KEY) !== 'accepted') return; } catch { return; }
@@ -370,7 +387,7 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
         </div>
         <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>1. Общие сведения:</strong> Сайт <strong>gymbeermd.site</strong> (магазины GYM BEER, мун. Кишинёв, ул. Куза Водэ 1/4 и ул. Алба Юлия 23, тел. +373 69 482 293) является информационной витриной и не собирает персональные данные через онлайн-формы.</p>
         <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>2. Техническое хранение (необходимое):</strong> Ключ <code>gymbeer_cookie_consent_v2</code> в <code>localStorage</code> сохраняет ваш выбор («accepted» или «rejected») и не передаёт данные третьим лицам.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>3. Опциональные аналитические и рекламные cookies (только по согласию Opt-In — «Принять»):</strong> По умолчанию все рекламные модули заблокированы (Google Consent Mode v2: <code>denied</code>). Только если вы нажимаете «Принять», могут использоваться: <code>_ga</code> (Google Analytics 4 — анонимная статистика посещений, до 13–24 мес.), <code>_gcl_au</code> (Google Ads — 90 дней) и <code>_fbp</code> / <code>_fbc</code> (Meta Pixel — оценка эффективности рекламы в Instagram/Facebook и учёт звонков/переходов в карты, 90 дней). При выборе «Только необходимые» эти cookies не загружаются и удаляются.</p>
+        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>3. Опциональные аналитические и рекламные cookies (только по согласию Opt-In — «Принять»):</strong> По умолчанию все рекламные модули заблокированы (Google Consent Mode v2: <code>denied</code>). Только если вы нажимаете «Принять», могут использоваться: <code>_ga</code> (Google Analytics 4 — анонимная статистика посещений, до 13–24 мес.), <code>_gcl_au</code> (Google Ads — 90 дней) и <code>_fbp</code> / <code>_fbc</code> (Meta Pixel — оценка эффективности рекламы в Instagram/Facebook и учёт звонков/переходов в карты, 90 дней) и <code>_clck</code> / <code>_clsk</code> (Microsoft Clarity — анонимизированная тепловая карта и запись навигации с маскировкой всех форм; загружается с задержкой 2.4с после согласия). При выборе «Только необходимые» эти cookies не загружаются и удаляются.</p>
         <p style="font-size:13.5px;line-height:1.55;margin:0 0 14px"><strong>4. Ваши права (Закон № 133/2011):</strong> Вы можете в любой момент изменить или отозвать согласие кнопкой ниже, а также обратиться по тел. +373 69 482 293 или в надзорный орган <strong>CNPDCP (datepersonale.md)</strong>.</p>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
           <button type="button" data-reset="1" style="padding:7px 14px;border-radius:6px;border:1.5px solid #1f2a22;background:#efe2c6;color:#1f2a22;font-weight:700;cursor:pointer">Сбросить выбор Cookies</button>
@@ -384,7 +401,7 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
         </div>
         <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>1. Informații generale:</strong> Site-ul <strong>gymbeermd.site</strong> (magazinele GYM BEER, mun. Chișinău, Str. Cuza Vodă 1/4 și Str. Alba Iulia 23, tel. +373 69 482 293) este o pagină informativă de prezentare și nu colectează date personale prin formulare online.</p>
         <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>2. Stocare tehnică strict necesară:</strong> Cheia <code>gymbeer_cookie_consent_v2</code> din <code>localStorage</code> reține local opțiunea ta („accepted” sau „rejected”) ca să nu îți reafișăm bara la fiecare pagină.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>3. Cookies opționale de statistică și marketing (strict cu consimțământ Opt-In — „Acceptă”):</strong> În mod implicit, orice modul publicitar este blocat (Google Consent Mode v2: <code>denied</code>). Exclusiv dacă apeși „Acceptă”, se pot activa: <code>_ga</code> (Google Analytics 4 — statistici anonime de trafic, max. 13–24 luni), <code>_gcl_au</code> (Google Ads — 90 zile) și <code>_fbp</code> / <code>_fbc</code> (Meta Pixel — măsurarea eficienței reclamelor pe Instagram/Facebook și numărarea apelurilor sau deschiderilor locației pe hartă, 90 zile). Dacă alegi „Doar Necesare”, niciun cookie de marketing nu este setat.</p>
+        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>3. Cookies opționale de statistică și marketing (strict cu consimțământ Opt-In — „Acceptă”):</strong> În mod implicit, orice modul publicitar este blocat (Google Consent Mode v2: <code>denied</code>). Exclusiv dacă apeși „Acceptă”, se pot activa: <code>_ga</code> (Google Analytics 4 — statistici anonime de trafic, max. 13–24 luni), <code>_gcl_au</code> (Google Ads — 90 zile) și <code>_fbp</code> / <code>_fbc</code> (Meta Pixel — măsurarea eficienței reclamelor pe Instagram/Facebook și numărarea apelurilor sau deschiderilor locației pe hartă, 90 zile) și <code>_clck</code> / <code>_clsk</code> (Microsoft Clarity — hartă termică și reluare anonimizată a navigării, cu mascarea completă a formularelor și încărcare amânată pentru viteză maximă). Dacă alegi „Doar Necesare”, niciun cookie de marketing nu este setat.</p>
         <p style="font-size:13.5px;line-height:1.55;margin:0 0 14px"><strong>4. Drepturile tale (Legea nr. 133/2011):</strong> Îți poți retrage sau modifica oricând acordul cu butonul de mai jos, ne poți contacta la +373 69 482 293 sau te poți adresa <strong>Centrului Național pentru Protecția Datelor cu Caracter Personal (CNPDCP — datepersonale.md)</strong>.</p>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
           <button type="button" data-reset="1" style="padding:7px 14px;border-radius:6px;border:1.5px solid #1f2a22;background:#efe2c6;color:#1f2a22;font-weight:700;cursor:pointer">Resetează / Retrage Consimțământul</button>
