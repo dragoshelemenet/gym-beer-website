@@ -516,3 +516,14 @@ main .contact-connect .eyebrow:not(.small):not(.eyebrow-tag),main .editorial-cop
 .lang-switch a:hover{background:#efe3c6}
 .lang-switch a[aria-current]{background:var(--ink);color:#fff}
 .lang-switch-mobile{display:none}
+
+/* Pagini produs & pilon (.loc-page): ramă foto proporționată, aliniată sus, fără întindere pe înălțimea fișei tehnice */
+.loc-page .feature-grid:has(> .feature-card:first-child > .feature-photo:only-child){grid-template-columns:minmax(280px,370px) minmax(0,1fr);align-items:start;gap:32px}
+.loc-page .feature-card:has(> .feature-photo:only-child){padding:11px;position:sticky;top:104px}
+.loc-page .feature-card:has(> .feature-photo:only-child) .feature-photo{aspect-ratio:auto;margin:0}
+.loc-page .feature-card:has(> .feature-photo:only-child) .feature-photo img{width:100%;height:auto;max-height:465px;object-fit:cover;object-position:center}
+@media(max-width:860px){
+  .loc-page .feature-grid:has(> .feature-card:first-child > .feature-photo:only-child){grid-template-columns:1fr;gap:24px}
+  .loc-page .feature-card:has(> .feature-photo:only-child){position:static;max-width:420px;margin-inline:auto;width:100%}
+  .loc-page .feature-card:has(> .feature-photo:only-child) .feature-photo img{max-height:460px}
+}
