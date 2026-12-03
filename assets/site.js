@@ -66,11 +66,12 @@ const T = document.documentElement.lang === 'ru'
       if (!wasOpen) priceBtn.classList.add('is-open');
       return;
     }
+    if (e.target.closest('.mc-calc-btn')) { return; }
     document.querySelectorAll('.price-info-btn.is-open').forEach(b => b.classList.remove('is-open'));
     const p = e.target.closest('[data-photo], .mc-item');
     if (p) {
       const prodLink = p.querySelector('a[href]');
-      if (prodLink && !e.target.closest('.mc-chip')) {
+      if (prodLink && !e.target.closest('.mc-chip, .mc-thumb')) {
         window.location.href = prodLink.getAttribute('href');
         return;
       }
@@ -92,7 +93,7 @@ const T = document.documentElement.lang === 'ru'
 /* Carte meniu: buton de printare. */
 document.querySelector('.mc-print')?.addEventListener('click', () => window.print());
 
-/* Meniu: filtru Tot / Doar băuturi / Doar gustări + căutare live fără diacritice. */
+/* Meniu: filtru Tot / Băuturi / Pește & vitrină / Snackuri raft + brand filter + căutare live + Calculator Pegas. */
 (() => {
   const card = document.querySelector('.menu-card');
   const tabs = document.querySelectorAll('.mc-filter [data-show]');
@@ -103,9 +104,12 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
   const countBadge = document.querySelector('.mc-search-count');
   const emptyBox = document.querySelector('.mc-empty');
   const emptyReset = document.querySelector('.mc-empty-reset');
+  const floatTopBtn = card.querySelector('.mc-float-top');
   const parts = Array.from(card.querySelectorAll('.mc-part'));
   const sections = Array.from(card.querySelectorAll('.mc-section'));
+  const brandBtns = Array.from(card.querySelectorAll('.mc-brand-bar .mc-brand-pill'));
   const isRu = document.documentElement.lang === 'ru';
+  let activeBrand = 'all';
 
   const norm = s => (s || '')
     .toLowerCase()
@@ -116,7 +120,7 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
   // Cache normalized text + original counts once
   sections.forEach(sec => {
     const countEl = sec.querySelector('.mc-count');
-    if (countEl) countEl.dataset.orig = countEl.textContent;
+    if (countEl && !countEl.dataset.orig) countEl.dataset.orig = countEl.textContent;
     const h2 = sec.querySelector('summary h2');
     sec.dataset.normHead = norm(h2 ? h2.textContent : '');
     sec.querySelectorAll('.mc-item').forEach(li => {
@@ -125,10 +129,10 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
   });
 
   const applySearch = () => {
-    if (!searchInput) return;
-    const raw = searchInput.value.trim();
+    const raw = searchInput ? searchInput.value.trim() : '';
     const q = norm(raw);
     const activeTab = card.dataset.show || 'tot';
+    const isFiltering = !!q || activeBrand !== 'all';
 
     card.classList.toggle('is-searching', !!q);
     if (clearBtn) clearBtn.hidden = !raw;
@@ -138,22 +142,27 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
     parts.forEach(part => {
       const partName = part.dataset.part;
       const tabAllows = activeTab === 'tot' || activeTab === partName;
+      const checkBrand = partName === 'snackuri' && activeBrand !== 'all';
       let partVisible = 0;
 
       part.querySelectorAll('.mc-section').forEach(sec => {
         const headMatch = q && sec.dataset.normHead.indexOf(q) !== -1;
         let secMatches = 0;
         sec.querySelectorAll('.mc-item').forEach(li => {
-          const hit = !q || headMatch || li.dataset.normText.indexOf(q) !== -1;
+          const brandOk = !checkBrand || li.dataset.brand === activeBrand;
+          const searchOk = !q || headMatch || li.dataset.normText.indexOf(q) !== -1;
+          const hit = brandOk && searchOk;
           li.hidden = !hit;
           if (hit) secMatches++;
         });
 
         const countEl = sec.querySelector('.mc-count');
-        if (countEl) countEl.textContent = q ? String(secMatches) : (countEl.dataset.orig || String(secMatches));
+        if (countEl) {
+          countEl.textContent = (q || checkBrand) ? String(secMatches) : (countEl.dataset.orig || String(secMatches));
+        }
 
-        sec.hidden = !!q && secMatches === 0;
-        if (q && secMatches > 0) sec.open = true;
+        sec.hidden = (!!q || checkBrand) && secMatches === 0;
+        if ((q || checkBrand) && secMatches > 0) sec.open = true;
         if (tabAllows) partVisible += secMatches;
       });
 
@@ -163,31 +172,40 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
 
     if (countBadge) {
       countBadge.hidden = !q;
-      if (q) countBadge.textContent = isRu ? `${totalMatches}` : `${totalMatches}`;
+      if (q) countBadge.textContent = `${totalMatches}`;
     }
     if (emptyBox) {
-      emptyBox.hidden = !q || totalMatches > 0;
+      emptyBox.hidden = !isFiltering || totalMatches > 0;
     }
     card.querySelectorAll('.mc-jump a').forEach(a => {
       const sec = document.querySelector(a.getAttribute('href'));
       const tabHidden = activeTab !== 'tot' && sec && !sec.closest(`[data-part="${activeTab}"]`);
-      a.hidden = !!tabHidden || (!!q && !!sec && sec.hidden);
+      a.hidden = !!tabHidden || (!!sec && sec.hidden);
+      const vCnt = a.querySelector('.mc-v-cnt');
+      const secCnt = sec?.querySelector('.mc-count');
+      if (vCnt && secCnt) vCnt.textContent = secCnt.textContent;
     });
   };
 
   const set = v => {
     card.dataset.show = v;
+    if (v !== 'snackuri' && activeBrand !== 'all') {
+      activeBrand = 'all';
+      brandBtns.forEach(b => b.classList.toggle('is-active', b.dataset.brand === 'all'));
+    }
     tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.show === v)));
-    card.querySelectorAll('.mc-jump a').forEach(a => {
-      const sec = document.querySelector(a.getAttribute('href'));
-      a.hidden = v !== 'tot' && sec && !sec.closest(`[data-part="${v}"]`);
-    });
     applySearch();
   };
 
   tabs.forEach(t => t.addEventListener('click', () => {
     set(t.dataset.show);
     history.replaceState(null, '', t.dataset.show === 'tot' ? location.pathname : '#' + t.dataset.show);
+  }));
+
+  brandBtns.forEach(btn => btn.addEventListener('click', () => {
+    activeBrand = btn.dataset.brand || 'all';
+    brandBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+    applySearch();
   }));
 
   if (searchInput) {
@@ -202,6 +220,8 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
   const resetSearch = () => {
     if (!searchInput) return;
     searchInput.value = '';
+    activeBrand = 'all';
+    brandBtns.forEach(b => b.classList.toggle('is-active', b.dataset.brand === 'all'));
     applySearch();
     searchInput.focus();
   };
@@ -212,9 +232,12 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
   });
 
   const h = location.hash.slice(1);
-  if (h === "bauturi" || h === "gustari") { set(h); requestAnimationFrame(() => card.scrollIntoView({ block: "start" })); }
+  if (h === 'bauturi' || h === 'gustari' || h === 'snackuri') {
+    set(h);
+    requestAnimationFrame(() => card.scrollIntoView({ block: 'start' }));
+  }
 
-  /* Salt la categorie (.mc-jump): evidențiază clar secțiunea țintă + pastila activă. */
+  /* Salt la categorie (.mc-jump): evidențiază clar secțiunea țintă + cardul activ. */
   const jumpLinks = Array.from(card.querySelectorAll('.mc-jump a[href^="#"]'));
   let hiTimer = 0;
   const highlightSection = (sec, link) => {
@@ -222,6 +245,11 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
     const part = sec.closest('.mc-part');
     if (part && card.dataset.show && card.dataset.show !== 'tot' && card.dataset.show !== part.dataset.part) {
       set('tot');
+    }
+    if (part && part.dataset.part === 'snackuri' && activeBrand !== 'all') {
+      activeBrand = 'all';
+      brandBtns.forEach(b => b.classList.toggle('is-active', b.dataset.brand === 'all'));
+      applySearch();
     }
     if (searchInput && searchInput.value.trim()) {
       searchInput.value = '';
@@ -251,6 +279,155 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
     const initSec = document.getElementById(h);
     const initLink = jumpLinks.find(a => a.getAttribute('href') === '#' + h);
     if (initSec) requestAnimationFrame(() => highlightSection(initSec, initLink));
+  }
+
+  /* Floating Înapoi sus la categorii */
+  if (floatTopBtn) {
+    const controlsEl = card.querySelector('.mc-controls') || card;
+    const syncFloat = () => { floatTopBtn.hidden = window.scrollY < 720; };
+    addEventListener('scroll', syncFloat, { passive: true });
+    syncFloat();
+    floatTopBtn.addEventListener('click', () => {
+      controlsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* Calculator interactiv Draft Pegas în timp real */
+  const calc = document.getElementById('draft-calculator');
+  if (calc) {
+    const sel = document.getElementById('dc-beer-select');
+    const range = document.getElementById('dc-vol-range');
+    const volOut = document.getElementById('dc-vol-display');
+    const totalEl = document.getElementById('dc-total-mdl');
+    const rateEl = document.getElementById('dc-per-liter');
+    const hintEl = document.getElementById('dc-bottle-hint');
+    const stageName = document.getElementById('dc-stage-beer');
+    const plaqueRate = document.getElementById('dc-plaque-rate');
+    const liquidRect = document.getElementById('dc-liquid-rect');
+    const foamCrest = document.getElementById('dc-foam-crest');
+    const streamEl = document.getElementById('dc-stream');
+    const svgVol = document.getElementById('dc-svg-vol');
+    const quickChips = Array.from(calc.querySelectorAll('.dc-quick-chip'));
+    const volPills = Array.from(calc.querySelectorAll('.dc-vol-pill'));
+    const stepBtns = Array.from(calc.querySelectorAll('.dc-step-btn'));
+
+    const TONES = {
+      gold: { fill: '#e7a828', stream: '#f7cf6a' },
+      amber: { fill: '#cc681d', stream: '#e89548' },
+      dark: { fill: '#3d1e14', stream: '#7a4932' },
+      wheat: { fill: '#ecd166', stream: '#faf0a6' },
+      berry: { fill: '#b83244', stream: '#e66c7a' },
+      mint: { fill: '#79b45d', stream: '#aad98f' }
+    };
+
+    const curWord = n => {
+      if (!isRu) return 'MDL';
+      const rounded = Math.round(n);
+      if (Math.abs(n - rounded) > 0.05) return 'лей';
+      const m100 = rounded % 100, m10 = rounded % 10;
+      if (m100 >= 11 && m100 <= 14) return 'лей';
+      if (m10 === 2 || m10 === 3 || m10 === 4) return 'лея';
+      return 'лей';
+    };
+
+    const fmtNum = v => {
+      const r = Math.round(v * 10) / 10;
+      return Number.isInteger(r) ? String(r) : r.toFixed(1).replace('.', ',');
+    };
+
+    const renderCalc = () => {
+      const opt = sel.options[sel.selectedIndex] || sel.options[0];
+      const name = opt ? opt.value : 'HOLZ Munich Helles';
+      const price = opt ? Number(opt.dataset.price || 58) : 58;
+      const tone = (opt && opt.dataset.tone) || 'gold';
+      const pal = TONES[tone] || TONES.gold;
+      const vol = Math.min(6, Math.max(0.3, Number(range.value) || 1.5));
+      const total = Math.round(price * vol * 10) / 10;
+      const unitLbl = isRu ? 'лей' : 'MDL';
+
+      const volTxt = `${(Math.round(vol * 10) / 10).toFixed(1).replace('.', ',')} L`;
+      if (volOut) volOut.textContent = volTxt;
+      if (totalEl) totalEl.textContent = `${fmtNum(total)} ${curWord(total)}`;
+      if (rateEl) rateEl.textContent = `${price} ${isRu ? 'лей / л' : 'MDL / L'}`;
+      if (stageName) stageName.textContent = name;
+      if (plaqueRate) plaqueRate.textContent = `${price} ${unitLbl}`;
+
+      // Smart PET bottle breakdown
+      const halbe = Math.max(1, Math.round(vol / 0.5));
+      if (hintEl) {
+        if (vol < 0.95) {
+          hintEl.textContent = isRu
+            ? `≈ ${Math.round(vol * 1000)} мл · на 1 дегустацию`
+            : `≈ ${Math.round(vol * 1000)} ml · porție individuală`;
+        } else if (vol <= 1.55) {
+          const petSize = vol <= 1.05 ? '1,0' : '1,5';
+          hintEl.textContent = isRu
+            ? `1 бутылка ПЭТ × ${petSize} л · ≈ ${halbe} ${halbe === 1 ? 'кружка' : halbe < 5 ? 'кружки' : 'кружек'} по 500 мл`
+            : `1 sticlă PET × ${petSize} L · ≈ ${halbe} halbe de 500 ml`;
+        } else {
+          const pets = Math.ceil(vol / 1.5);
+          hintEl.textContent = isRu
+            ? `${pets} ${pets < 5 ? 'бутылки' : 'бутылок'} ПЭТ × 1,5 л · ≈ ${halbe} кружек по 500 мл`
+            : `${pets} sticle PET × 1,5 L · ≈ ${halbe} halbe de 500 ml`;
+        }
+      }
+
+      // Update SVG Pegas PET bottle liquid height & foam
+      const yTop = Math.round(264 - (vol <= 1.75 ? (vol / 1.5) * 90 : Math.min(110, 90 + (vol - 1.5) * 16)));
+      if (liquidRect) {
+        liquidRect.setAttribute('y', String(yTop));
+        liquidRect.setAttribute('height', String(268 - yTop));
+        liquidRect.setAttribute('fill', pal.fill);
+      }
+      if (foamCrest) {
+        foamCrest.setAttribute('transform', `translate(0 ${yTop - 176})`);
+      }
+      if (streamEl) streamEl.setAttribute('stroke', pal.stream);
+      if (svgVol) {
+        const pets = Math.ceil(vol / 1.5);
+        svgVol.textContent = vol > 2.0 ? `${fmtNum(vol)}L ×${pets}` : volTxt;
+      }
+
+      quickChips.forEach(c => c.classList.toggle('is-active', c.dataset.beer === name));
+      volPills.forEach(p => p.classList.toggle('is-active', Math.abs(Number(p.dataset.vol) - vol) < 0.05));
+    };
+
+    const selectBeerByName = (beerName, price, tone) => {
+      const idx = Array.from(sel.options).findIndex(o => o.value === beerName);
+      if (idx !== -1) {
+        sel.selectedIndex = idx;
+      } else if (price) {
+        const opt = document.createElement('option');
+        opt.value = beerName;
+        opt.dataset.price = String(price);
+        opt.dataset.tone = tone || 'gold';
+        opt.textContent = `${beerName} — ${price} ${isRu ? 'лей/л' : 'MDL/L'}`;
+        sel.appendChild(opt);
+        sel.selectedIndex = sel.options.length - 1;
+      }
+      renderCalc();
+    };
+
+    sel.addEventListener('change', renderCalc);
+    range.addEventListener('input', renderCalc);
+    quickChips.forEach(c => c.addEventListener('click', () => selectBeerByName(c.dataset.beer, c.dataset.price, c.dataset.tone)));
+    volPills.forEach(p => p.addEventListener('click', () => { range.value = p.dataset.vol; renderCalc(); }));
+    stepBtns.forEach(b => b.addEventListener('click', () => {
+      const next = Math.min(6, Math.max(0.3, Math.round((Number(range.value) + Number(b.dataset.step)) * 10) / 10));
+      range.value = String(next);
+      renderCalc();
+    }));
+
+    card.addEventListener('click', e => {
+      const btn = e.target.closest('.mc-calc-btn');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      selectBeerByName(btn.dataset.calcName, btn.dataset.calcPrice, btn.dataset.calcTone);
+      calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    renderCalc();
   }
 })();
 

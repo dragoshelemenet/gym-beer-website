@@ -527,3 +527,172 @@ main .contact-connect .eyebrow:not(.small):not(.eyebrow-tag),main .editorial-cop
   .loc-page .feature-card:has(> .feature-photo:only-child){position:static;max-width:420px;margin-inline:auto;width:100%}
   .loc-page .feature-card:has(> .feature-photo:only-child) .feature-photo img{max-height:460px}
 }
+
+/* ---------- Decor grafic subtil, navigator vizual, snackuri separate & calculator Pegas ---------- */
+.menu-card{overflow:hidden}
+.mc-head,.mc-controls,.mc-jump,.mc-part,.mc-foot,.mc-empty{position:relative;z-index:1}
+.mc-part{position:relative}
+.mc-cols{position:relative;z-index:1}
+
+/* Ilustrații colț & subsol în stilul xilogravurii/hameiului de pe prima pagină */
+.mc-deco{position:absolute;pointer-events:none;z-index:0}
+.mc-deco-hop-tl{top:18px;left:22px;width:68px;height:86px;background:#5a4b2e;-webkit-mask:url(deco/hop.svg) center/contain no-repeat;mask:url(deco/hop.svg) center/contain no-repeat;opacity:.22;transform:rotate(-15deg)}
+.mc-deco-wheat-tr{top:16px;right:22px;width:68px;height:90px;background:#5a4b2e;-webkit-mask:url(deco/wheat.svg) center/contain no-repeat;mask:url(deco/wheat.svg) center/contain no-repeat;opacity:.22;transform:rotate(14deg)}
+.mc-deco-stamp-br{bottom:14px;right:24px;width:148px;height:88px;background:url(deco/stamp.svg) center/contain no-repeat;opacity:.12;transform:rotate(-6deg)}
+
+/* Filigran discret pe fundalul fiecărei secțiuni */
+.mc-watermark{position:absolute;pointer-events:none;z-index:0;background:#5a4b2e;opacity:.075}
+.wm-mug{right:-6px;top:92px;width:136px;height:168px;-webkit-mask:url(deco/mug.svg) center/contain no-repeat;mask:url(deco/mug.svg) center/contain no-repeat;transform:rotate(9deg)}
+.wm-pegas{left:-10px;bottom:24px;width:130px;height:162px;-webkit-mask:url(deco/pegas-tap.svg) center/contain no-repeat;mask:url(deco/pegas-tap.svg) center/contain no-repeat;transform:rotate(-8deg)}
+.wm-fish{right:-6px;top:44px;width:160px;height:118px;-webkit-mask:url(deco/smoked-fish.svg) center/contain no-repeat;mask:url(deco/smoked-fish.svg) center/contain no-repeat;transform:rotate(-7deg)}
+.wm-crayfish{left:-8px;bottom:14px;width:134px;height:115px;-webkit-mask:url(deco/crayfish-shrimp.svg) center/contain no-repeat;mask:url(deco/crayfish-shrimp.svg) center/contain no-repeat;transform:rotate(10deg)}
+.wm-crouton{right:-8px;top:64px;width:146px;height:120px;-webkit-mask:url(deco/croutons-baguette.svg) center/contain no-repeat;mask:url(deco/croutons-baguette.svg) center/contain no-repeat;transform:rotate(8deg)}
+.wm-nuts{left:-8px;bottom:28px;width:140px;height:115px;-webkit-mask:url(deco/peanuts-nuts.svg) center/contain no-repeat;mask:url(deco/peanuts-nuts.svg) center/contain no-repeat;transform:rotate(-9deg)}
+
+/* Titlu secțiune cu ornamente laterale & linii clasice de meniu */
+.mc-part-title{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.mc-part-title::before,.mc-part-title::after{content:"";width:clamp(22px,6vw,78px);border-top:1.5px solid rgba(90,75,46,.36)}
+.mc-part-orn{display:inline-block;width:34px;height:40px;flex:none;background:#6b5835;opacity:.82}
+.orn-hop{-webkit-mask:url(deco/hop.svg) center/contain no-repeat;mask:url(deco/hop.svg) center/contain no-repeat;transform:rotate(-9deg)}
+.orn-mug{-webkit-mask:url(deco/mug.svg) center/contain no-repeat;mask:url(deco/mug.svg) center/contain no-repeat;transform:rotate(7deg)}
+.orn-fish{width:46px;height:32px;-webkit-mask:url(deco/smoked-fish.svg) center/contain no-repeat;mask:url(deco/smoked-fish.svg) center/contain no-repeat;transform:rotate(-5deg)}
+.orn-crayfish{width:40px;height:34px;-webkit-mask:url(deco/crayfish-shrimp.svg) center/contain no-repeat;mask:url(deco/crayfish-shrimp.svg) center/contain no-repeat;transform:rotate(6deg)}
+.orn-chips{width:42px;height:34px;-webkit-mask:url(deco/chips-pretzel.svg) center/contain no-repeat;mask:url(deco/chips-pretzel.svg) center/contain no-repeat;transform:rotate(-6deg)}
+.orn-nuts{width:42px;height:34px;-webkit-mask:url(deco/peanuts-nuts.svg) center/contain no-repeat;mask:url(deco/peanuts-nuts.svg) center/contain no-repeat;transform:rotate(7deg)}
+
+/* Iconițe desenate în categoriile 01..10, taburi și miniaturi */
+.mc-tab-ico,.mc-v-ico,.mc-cat-ico,.mc-thumb-ico{display:inline-block;flex:none;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.ico-mug{-webkit-mask-image:url(deco/mug.svg);mask-image:url(deco/mug.svg)}
+.ico-hop{-webkit-mask-image:url(deco/hop.svg);mask-image:url(deco/hop.svg)}
+.ico-wheat{-webkit-mask-image:url(deco/wheat.svg);mask-image:url(deco/wheat.svg)}
+.ico-pegas{-webkit-mask-image:url(deco/pegas-tap.svg);mask-image:url(deco/pegas-tap.svg)}
+.ico-fish{-webkit-mask-image:url(deco/smoked-fish.svg);mask-image:url(deco/smoked-fish.svg)}
+.ico-crouton{-webkit-mask-image:url(deco/croutons-baguette.svg);mask-image:url(deco/croutons-baguette.svg)}
+.ico-chips{-webkit-mask-image:url(deco/chips-pretzel.svg);mask-image:url(deco/chips-pretzel.svg)}
+.ico-nuts{-webkit-mask-image:url(deco/peanuts-nuts.svg);mask-image:url(deco/peanuts-nuts.svg)}
+.ico-seeds{-webkit-mask-image:url(deco/sunflower-seeds.svg);mask-image:url(deco/sunflower-seeds.svg)}
+
+.mc-tab-ico{width:17px;height:18px;background:var(--ink);opacity:.9}
+.mc-filter button[aria-selected="true"] .mc-tab-ico{background:#f0b43c;opacity:1}
+.mc-cat-ico{width:20px;height:20px;color:#7b663d;opacity:.68;transition:opacity .18s,transform .18s,color .18s}
+.mc-cat-ico.ico-fish,.mc-cat-ico.ico-crouton,.mc-cat-ico.ico-chips,.mc-cat-ico.ico-nuts{width:25px}
+details.mc-section summary:hover .mc-cat-ico{opacity:1;color:var(--ink);transform:rotate(-7deg) scale(1.08)}
+
+/* 4 Taburi curate & vizibile */
+.mc-filter{flex-wrap:wrap;justify-content:center}
+@media(max-width:700px){
+  .mc-filter{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:14px}
+  .mc-filter button{justify-content:center;padding:9px 8px;font-size:.76rem}
+  .mc-filter button+button{border-left:0}
+  .mc-filter button:nth-child(2n){border-left:1.5px solid var(--ink)}
+  .mc-filter button:nth-child(n+3){border-top:1.5px solid var(--ink)}
+}
+
+/* Vizibilitate pe 3 părți: bauturi, gustari (vitrină/pește), snackuri (raft) */
+.menu-card[data-show="bauturi"] [data-part="gustari"],
+.menu-card[data-show="bauturi"] [data-part="snackuri"],
+.menu-card[data-show="gustari"] [data-part="bauturi"],
+.menu-card[data-show="gustari"] [data-part="snackuri"],
+.menu-card[data-show="snackuri"] [data-part="bauturi"],
+.menu-card[data-show="snackuri"] [data-part="gustari"]{display:none}
+.menu-card[data-show="gustari"] [data-part="gustari"],
+.menu-card[data-show="snackuri"] [data-part="snackuri"]{margin-top:0;padding-top:0;border-top:0}
+
+/* Navigator vizual pe categorii (10 carduri ilustrate — 5 pe rând pe desktop) */
+.mc-visual-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 28px}
+.mc-visual-nav a.mc-vcard{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--ink);background:#fbf7ec;text-decoration:none;color:var(--ink);box-shadow:2px 2px 0 rgba(29,36,30,.12);transition:transform .15s,background .15s,box-shadow .15s}
+.mc-visual-nav a.mc-vcard[hidden]{display:none!important}
+.mc-visual-nav a.mc-vcard:hover{background:#f0b43c;transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
+.mc-visual-nav a.mc-vcard.is-active{background:var(--ink);color:#f6efe0;box-shadow:3px 3px 0 var(--gold-shadow)}
+.mc-v-ico{width:34px;height:34px;padding:5px;border-radius:8px;background:var(--ink);border:1px solid rgba(29,36,30,.2);box-sizing:border-box}
+.mc-visual-nav a.mc-vcard.is-active .mc-v-ico{background:#f0b43c}
+.mc-v-meta{display:grid;min-width:0;flex:1;gap:2px;text-align:left}
+.mc-v-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mc-v-num{font-family:var(--font-retro);font-size:.76rem;color:#9b7a3c;line-height:1}
+.mc-visual-nav a.mc-vcard.is-active .mc-v-num{color:#f0b43c}
+.mc-v-cnt{font-size:.66rem;font-weight:800;padding:1px 6px;border-radius:999px;background:rgba(217,189,143,.55);color:var(--ink)}
+.mc-visual-nav a.mc-vcard.is-active .mc-v-cnt{background:rgba(240,180,60,.25);color:#f6efe0}
+.mc-v-title{font-size:.77rem;font-weight:750;line-height:1.15;white-space:normal;overflow:visible}
+@media(max-width:980px){.mc-visual-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Calculator interactiv Draft Pegas în timp real */
+.mc-draft-calc{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:24px 28px;align-items:center;margin:0 auto 30px;padding:20px 22px;border:2px solid var(--ink);outline:1.5px dashed rgba(90,75,46,.55);outline-offset:-7px;border-radius:10px;background:linear-gradient(145deg,#fbf7ec 0%,#f3e7ca 100%);box-shadow:4px 5px 0 var(--gold-shadow);position:relative;z-index:1}
+.dc-stage{display:grid;justify-items:center;gap:6px;background:rgba(255,253,248,.7);border:1.5px solid rgba(29,36,30,.22);border-radius:8px;padding:10px 10px 6px}
+.dc-stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;text-align:center}
+.dc-pill{font-size:.58rem;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:999px;background:#f0b43c;color:var(--ink);border:1.2px solid var(--ink)}
+.dc-stage-name{font-size:.78rem;font-weight:800;color:var(--ink)}
+.dc-pegas-svg{width:100%;max-width:248px;height:auto;display:block}
+.dc-panel{display:grid;gap:14px;min-width:0}
+.dc-heading{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(1.45rem,2.4vw,1.95rem);line-height:1.1;margin:0;color:var(--ink)}
+.dc-sub{margin:3px 0 0;font-size:.82rem;color:#5c4f33}
+.dc-field{display:grid;gap:7px}
+.dc-label{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b5b3a}
+.dc-select{width:100%;min-height:40px;padding:7px 12px;border:1.8px solid var(--ink);border-radius:7px;background:#fffdf8;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.dc-quick-row,.dc-vol-pills{display:flex;flex-wrap:wrap;gap:6px}
+.dc-quick-chip,.dc-vol-pill{padding:5px 10px;border:1.4px solid var(--ink);border-radius:999px;background:#fbf7ec;color:var(--ink);font:inherit;font-size:.73rem;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.dc-quick-chip:hover,.dc-vol-pill:hover{background:#f0b43c}
+.dc-quick-chip.is-active,.dc-vol-pill.is-active{background:var(--ink);color:#f6efe0}
+.dc-vol-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dc-stepper{display:inline-flex;align-items:center;gap:6px;background:#fffdf8;border:1.5px solid var(--ink);border-radius:999px;padding:2px 4px}
+.dc-step-btn{width:26px;height:26px;border-radius:50%;border:1.2px solid var(--ink);background:#efe2c6;color:var(--ink);font-weight:800;font-size:.95rem;line-height:1;cursor:pointer}
+.dc-step-btn:hover{background:#f0b43c}
+.dc-stepper output{min-width:54px;text-align:center;font-family:var(--font-retro);font-size:.92rem;color:var(--ink)}
+.dc-range{width:100%;accent-color:var(--ink);cursor:pointer;height:6px}
+.dc-result-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:12px 16px;border-radius:8px;background:var(--forest);color:#f6efe0;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--gold-shadow)}
+.dc-result-main{display:grid;gap:2px}
+.dc-res-eyebrow{font-size:.6rem;font-weight:800;letter-spacing:.12em;color:#f0b43c}
+.dc-result-main strong{font-family:var(--font-retro);font-size:clamp(1.6rem,3vw,2.25rem);line-height:1;color:#fffdf8}
+.dc-result-meta{display:grid;gap:3px;text-align:right;font-size:.78rem;color:#e4d7b7}
+.dc-result-meta span:first-child{font-weight:800;color:#f0b43c}
+.dc-note{margin:0;font-size:.72rem;color:#6d6248;line-height:1.4}
+
+/* Mini-miniaturi pe fiecare rând de produs + buton rapid calculator */
+.mc-item{display:flex;align-items:flex-start;gap:11px;padding:8px 8px}
+.mc-item[hidden],.mc-float-top[hidden]{display:none!important}
+.mc-thumb{width:44px;height:56px;flex:none;border-radius:5px;padding:2px;background:#fffdf8;border:1.4px solid rgba(29,36,30,.45);box-shadow:1px 2px 5px rgba(29,36,30,.12);overflow:hidden;display:grid;place-items:center;transition:transform .16s}
+.mc-thumb img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.mc-item.has-photo .mc-thumb{cursor:zoom-in}
+.mc-item.has-photo:hover .mc-thumb{transform:scale(1.06) rotate(-1.5deg)}
+.mc-thumb-illust{background:#fbf7ec;border-style:dashed;border-color:#9b8a66}
+.mc-thumb-ico{width:24px;height:28px;color:#7b663d;opacity:.65}
+.mc-body{flex:1;min-width:0}
+.mc-name{flex-wrap:wrap;min-width:0;row-gap:3px}
+.mc-calc-btn{border:1.2px solid #8a7a55;border-radius:999px;background:#fbf7ec;color:#4b432f;font:inherit;font-size:.64rem;font-weight:800;padding:2px 8px;cursor:pointer;white-space:nowrap;flex:none;transition:background .15s,border-color .15s,color .15s}
+.mc-calc-btn:hover{background:#f0b43c;border-color:var(--ink);color:var(--ink)}
+
+/* Bară branduri 1-click pentru Snackuri de pe raft + grilă pe 2 coloane curate */
+.mc-brand-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 22px;position:relative;z-index:1}
+.mc-brand-pill{border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;background:#fbf7ec;color:var(--ink);font:inherit;font-size:.76rem;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .15s,color .15s}
+.mc-brand-pill span{font-size:.64rem;background:var(--kraft);border-radius:999px;padding:1px 6px}
+.mc-brand-pill:hover{background:#f0b43c}
+.mc-brand-pill.is-active{background:var(--ink);color:#f6efe0}
+.mc-brand-pill.is-active span{background:#f0b43c;color:var(--ink)}
+.mc-cols-2{columns:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;align-items:start}
+.mc-cols-2 .mc-section{margin:0}
+
+/* Buton plutitor Înapoi la categorii */
+.mc-float-top{position:fixed;right:18px;bottom:18px;z-index:90;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:#f0b43c;color:var(--ink);font:inherit;font-size:.76rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.mc-float-top:hover{transform:translateY(-2px)}
+
+@media(max-width:860px){
+  .mc-draft-calc{grid-template-columns:1fr;padding:16px 14px}
+  .mc-stage{max-width:280px;margin-inline:auto}
+  .mc-cols-2{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:760px){
+  .mc-deco-hop-tl,.mc-deco-wheat-tr{width:44px;height:56px;top:10px;opacity:.16}
+  .mc-deco-hop-tl{left:10px}.mc-deco-wheat-tr{right:10px}
+  .mc-deco-stamp-br{display:none}
+  .mc-watermark{opacity:.045;width:96px}
+  .mc-part-title{flex-wrap:nowrap;gap:8px;font-size:clamp(1.45rem,6vw,2rem)}
+  .mc-part-title::before,.mc-part-title::after{width:18px}
+  .mc-part-orn{width:24px;height:28px}
+  .mc-visual-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mc-visual-nav a.mc-vcard{padding:7px 8px;gap:8px}
+  .mc-v-ico{width:28px;height:28px}
+  .dc-result-meta{text-align:left}
+  .mc-thumb{width:38px;height:48px}
+  .mc-calc-btn{padding:2px 6px;font-size:.6rem}
+  .mc-float-top{right:12px;bottom:16px;padding:8px 12px;font-size:.74rem}
+}
+@media print{.mc-deco,.mc-watermark,.mc-part-orn,.mc-cat-ico,.mc-draft-calc,.mc-brand-bar,.mc-float-top,.mc-calc-btn{display:none!important}}
