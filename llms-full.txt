@@ -29,7 +29,7 @@
 - **Agency**: wsod.cloud (https://wsod.cloud/)
 - **Role**: Full-stack web architecture, custom UI/UX design system, Core Web Vitals optimization, Schema.org structured data, technical SEO, and Generative Engine Optimization (GEO / AI Search visibility).
 
-## Editorial Guides Hub (18 RO + 18 RU)
+## Editorial Guides Hub (24 RO + 24 RU · 288 Total Bilingual URLs)
 - https://gymbeermd.site/ghiduri/
 - https://gymbeermd.site/ru/ghiduri/
 - https://gymbeermd.site/ghiduri/bere-cu-grad-mic-de-alcool/
@@ -50,6 +50,15 @@
 - https://gymbeermd.site/ghiduri/helles-vs-pilsner-vs-ipa/
 - https://gymbeermd.site/ghiduri/sticle-pet-vs-halba-vs-doza-diferente/
 - https://gymbeermd.site/ghiduri/turnare-izobarica-pegas-bere-draft/
+
+- https://gymbeermd.site/bere-buiucani-alba-iulia/ | https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/
+- https://gymbeermd.site/bere-botanica-cuza-voda/ | https://gymbeermd.site/ru/pivo-botanika-kuza-voda/
+- https://gymbeermd.site/ghiduri/preturi-bere-vie-la-litru-chisinau/
+- https://gymbeermd.site/ghiduri/magazin-bere-vie-vs-bar-vs-supermarket/
+- https://gymbeermd.site/ghiduri/gustari-la-bere-calmar-basturma-arahide-grinki/
+- https://gymbeermd.site/ghiduri/cidru-cvas-mojito-la-draft-chisinau/
+- https://gymbeermd.site/ghiduri/bere-la-pachet-pentru-iarba-verde-picnic-chisinau/
+- https://gymbeermd.site/ghiduri/intrebari-frecvente-bere-vie-draft-chisinau/
 
 ## Complete 58-Item Packaged Snacks Catalog (RO & RU)
 - Big Bob — Arahide sărate / Big Bob — Арахис солёный (14 MDL): https://gymbeermd.site/meniu/big-bob-arahide-sarate/ | https://gymbeermd.site/ru/meniu/big-bob-arahide-sarate/
