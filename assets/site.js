@@ -433,7 +433,8 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
 
 /* Galerie: deschisă cu #magazine / #bere / #gustari, sare la secțiunea respectivă după încărcare. */
 (() => {
-  const t = location.hash && document.querySelector('.gallery-category' + location.hash);
+  const safeHash = /^#[A-Za-z0-9_-]+$/.test(location.hash) ? location.hash : '';
+  const t = safeHash && document.querySelector('.gallery-category' + safeHash);
   if (!t) return;
   const go = () => t.scrollIntoView({ block: 'start', behavior: 'instant' });
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });

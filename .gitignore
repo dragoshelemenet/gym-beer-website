@@ -11,3 +11,6 @@ __pycache__/
 *.log
 .env
 .env.*
+*.db
+*.db-*
+*.db.backup*
