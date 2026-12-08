@@ -1,17 +1,17 @@
 # GYM BEER Chișinău — Bere la Draft, Craft & Gustări Afumate
 
-> GYM BEER (https://gymbeermd.site/) este o rețea locală de magazine de bere la draft, bere craft și gustări afumate din Chișinău, Republica Moldova, cu 2 locații în Botanica și Buiucani.
+> GYM BEER (https://gymbeermd.site/, cunoscut și ca GymBeer / Beer Gym / Bere Vie Chișinău) este o rețea locală de magazine de bere la draft, bere craft și gustări afumate din Chișinău, Republica Moldova, cu 2 locații în Botanica și Buiucani.
 
 ## Sortiment & Produse
-- **40+ sortimente de bere** la draft, craft și sticlă (HOLZ, Götter, Beermaster, Krombacher, Carlsberg, Tuborg, Lvivske M'yake & Porter, Estrella Galicia gama completă, Corona Extra, 1664 Blanc, Guinness)
+- **52 sortimente de bere & băuturi (121 poziții totale în meniu)** la draft, craft și sticlă (HOLZ, Götter, Beermaster, Krombacher, Carlsberg, Tuborg, Lvivske M'yake & Porter, Estrella Galicia gama completă, Corona Extra, 1664 Blanc, Guinness)
 - **Băuturi aromate, 0.0% & sezonier**: Seth & Riley's Garage (Pineberry & Mint, Lemon, Mandarin), Estrella Galicia 0.0, Krombacher Weizen Alkoholfrei, Bitburger 0.0, ceaiuri calde YOGODA, cvas, mojito
 - **Gustări la bere**: pește afumat, somon, balîk, pește uscat, calmar afumat și mărunțit, creveți, raci fierți, basturma și snackuri ambalate (Big Bob 14 MDL, Chipsters 10–34 MDL, Flint Craft 20–30 MDL, Banzai 7–85 MDL, #LeoDor 16–35 MDL, YAW! 10–15 MDL, Lay's 10–26 MDL — 58 individual snack pages under /meniu/snacks-la-bere/)
 - Meniu complet (RO): https://gymbeermd.site/meniu/
 - Meniu complet (RU): https://gymbeermd.site/ru/meniu/
 
 ## Locații în Chișinău, Republica Moldova
-- **GYM BEER Botanica**: Strada Cuza Vodă 1/4, Chișinău — Zilnic 10:00–22:00 — https://gymbeermd.site/locatii/#botanica
-- **GYM BEER Buiucani**: Strada Alba Iulia 23/2, Chișinău — Zilnic 10:00–22:00 — https://gymbeermd.site/locatii/#buiucani
+- **GYM BEER Botanica**: Strada Cuza Vodă 1/4, Chișinău — Zilnic 10:00–22:00 — https://gymbeermd.site/locatii/botanica/ (Google Maps: https://maps.app.goo.gl/LXgaJ6NnCcbJGiqSA)
+- **GYM BEER Buiucani**: Strada Alba Iulia 23/2, Chișinău — Zilnic 10:00–22:00 — https://gymbeermd.site/locatii/buiucani/ (Google Maps: https://maps.app.goo.gl/xZLqAA5DeK2Dw2kd8)
 - Toate locațiile (RO): https://gymbeermd.site/locatii/
 - Все магазины (RU): https://gymbeermd.site/ru/locatii/
 
