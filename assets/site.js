@@ -49,6 +49,7 @@ const T = document.documentElement.lang === 'ru'
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('.lightbox-close')) close(); });
   document.addEventListener('keydown', e => {
     if (!box.hidden && e.key === 'Escape') close();
+    if (e.target.closest && e.target.closest('a, button')) return;
     const t = e.target.closest && e.target.closest('[data-photo][role=button]');
     if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.photo, t.dataset.caption); }
   });
@@ -124,7 +125,7 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
     const h2 = sec.querySelector('summary h2');
     sec.dataset.normHead = norm(h2 ? h2.textContent : '');
     sec.querySelectorAll('.mc-item').forEach(li => {
-      li.dataset.normText = norm(li.textContent);
+      li.dataset.normText = norm(li.textContent + ' ' + (li.dataset.keywords || ''));
     });
   });
 
@@ -423,6 +424,8 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
       if (!btn) return;
       e.preventDefault();
       e.stopPropagation();
+      const calcWrap = calc.closest('details');
+      if (calcWrap) calcWrap.open = true;
       selectBeerByName(btn.dataset.calcName, btn.dataset.calcPrice, btn.dataset.calcTone);
       calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
