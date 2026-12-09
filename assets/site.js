@@ -118,20 +118,156 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/ё/g, 'е');
 
-  // Cache normalized text + original counts once
+  const CYR_MAP = {
+    'а':'a','б':'b','в':'v','г':'g','ґ':'g','д':'d','е':'e','є':'e','ж':'zh',
+    'з':'z','и':'i','і':'i','ї':'yi','й':'i','к':'k','л':'l','м':'m','н':'n',
+    'о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c',
+    'ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
+  };
+  const cyrlToLat = s => norm(s).replace(/[\u0400-\u04ff]/g, ch => CYR_MAP[ch] ?? ch);
+
+  const MOLDOVA_SYNONYMS = {
+    razliv: ['draft', 'lager', 'pils', 'helles', 'ipa', 'weissbier'],
+    rozliv: ['draft', 'lager', 'pils', 'helles', 'ipa', 'weissbier'],
+    razlivnoe: ['draft', 'lager', 'pils', 'helles', 'ipa', 'weissbier'],
+    razlivnaia: ['draft', 'lager', 'pils', 'helles', 'ipa', 'weissbier'],
+    jivoe: ['draft', 'lager', 'pils', 'helles', 'nefiltrata'],
+    zhivoe: ['draft', 'lager', 'pils', 'helles', 'nefiltrata'],
+    robinet: ['draft', 'lager', 'pils', 'helles', 'ipa'],
+    butoi: ['draft', 'lager', 'pils', 'helles', 'ipa'],
+    varsat: ['draft', 'lager', 'pils', 'helles', 'ipa'],
+    draf: ['draft'],
+    pegas: ['draft', 'pet', 'lager', 'pils', 'ipa'],
+    nefiltr: ['nefiltrata', 'weissbier', 'weizen', 'blanc'],
+    nefiltrat: ['nefiltrata', 'weissbier', 'weizen', 'blanc'],
+    nefiltrata: ['nefiltrata', 'weissbier', 'weizen', 'blanc'],
+    nefiltrovannoe: ['nefiltrata', 'weissbier', 'weizen', 'blanc'],
+    mutnoe: ['nefiltrata', 'weissbier', 'weizen', 'blanc'],
+    tulbure: ['nefiltrata', 'weissbier', 'weizen', 'blanc'],
+    temnoe: ['cerny', 'porter', 'guinness', 'bock'],
+    tyomnoe: ['cerny', 'porter', 'guinness', 'bock'],
+    chernoe: ['cerny', 'porter', 'guinness', 'bock'],
+    neagra: ['cerny', 'porter', 'guinness', 'bock'],
+    bruna: ['cerny', 'porter', 'guinness', 'bock', 'munchen'],
+    taranka: ['peste', 'somon', 'balik', 'stavrid', 'tolstolob', 'pestisori'],
+    taranca: ['peste', 'somon', 'balik', 'stavrid', 'tolstolob', 'pestisori'],
+    taranche: ['peste', 'somon', 'balik', 'stavrid', 'tolstolob', 'pestisori'],
+    vobla: ['peste', 'pestisori', 'stavrid', 'balik'],
+    leshch: ['peste', 'tolstolob', 'balik'],
+    riba: ['peste', 'somon', 'balik', 'stavrid', 'tolstolob', 'pestisori'],
+    ryba: ['peste', 'somon', 'balik', 'stavrid', 'tolstolob', 'pestisori'],
+    vyalenaya: ['peste', 'uscat', 'pestisori', 'balik'],
+    sushenaya: ['peste', 'uscat', 'pestisori'],
+    uscat: ['peste', 'uscat', 'pestisori', 'calmar'],
+    kalmar: ['calmar'],
+    calamar: ['calmar'],
+    krevet: ['creveti'],
+    krevetki: ['creveti'],
+    crevet: ['creveti'],
+    raki: ['raci'],
+    rak: ['raci'],
+    grenki: ['flint', 'grinki', 'crutoane', 'crouton', 'bruschette', 'baguette'],
+    grinki: ['flint', 'grinki', 'crutoane', 'crouton', 'bruschette', 'baguette'],
+    hrinki: ['flint', 'grinki', 'crutoane'],
+    suhariki: ['flint', 'grinki', 'crutoane', 'crouton', 'bruschette', 'baguette'],
+    suhari: ['flint', 'grinki', 'crutoane', 'crouton'],
+    arahis: ['arahide', 'big', 'banzai'],
+    alune: ['arahide', 'nuci', 'caju', 'migdale', 'fistic'],
+    orehi: ['arahide', 'caju', 'migdale', 'fistic'],
+    semechki: ['seminte', 'banzai'],
+    semintze: ['seminte', 'banzai'],
+    chips: ['chipsters', 'lays', 'leodor'],
+    cipsuri: ['chipsters', 'lays', 'leodor'],
+    leis: ['lays'],
+    basturma: ['basturma'],
+    pastrama: ['basturma'],
+    urechi: ['porc', 'urechiuse'],
+    holts: ['holz'],
+    hols: ['holz'],
+    goter: ['gotter'],
+    geter: ['gotter'],
+    birmaster: ['beermaster'],
+    gines: ['guinness'],
+    guines: ['guinness'],
+    jiguli: ['jigulevskoe'],
+    zhiguli: ['jigulevskoe'],
+    estrela: ['estrella'],
+    krombaher: ['krombacher'],
+    zero: ['zero', '0.0', 'alkoholfrei', 'cvas', 'mojito'],
+    '0.0': ['zero', '0.0', 'alkoholfrei'],
+    '0%': ['zero', '0.0', 'alkoholfrei'],
+    bezalkogolnoe: ['zero', '0.0', 'alkoholfrei', 'cvas', 'mojito'],
+    kvas: ['cvas'],
+    sidr: ['cider', 'cidru'],
+    cidru: ['cider'],
+    mohito: ['mojito']
+  };
+
+  const nearWordMatch = (tok, words) => {
+    if (tok.length < 4) return false;
+    for (let k = 0; k < words.length; k++) {
+      const w = words[k];
+      if (Math.abs(w.length - tok.length) > 1 || w.length < 4) continue;
+      if (w === tok || w.indexOf(tok) !== -1) return true;
+      if (w.length === tok.length) {
+        let diff = 0, p1 = -1, p2 = -1;
+        for (let i = 0; i < w.length; i++) {
+          if (w[i] !== tok[i]) { diff++; if (p1 < 0) p1 = i; else p2 = i; if (diff > 2) break; }
+        }
+        if (diff === 1 || (diff === 2 && p2 === p1 + 1 && w[p1] === tok[p2] && w[p2] === tok[p1])) return true;
+      } else {
+        const sh = w.length < tok.length ? w : tok;
+        const lg = w.length < tok.length ? tok : w;
+        let i = 0, j = 0, sk = 0;
+        while (i < sh.length && j < lg.length) {
+          if (sh[i] === lg[j]) { i++; j++; }
+          else { sk++; j++; if (sk > 1) break; }
+        }
+        if (sk <= 1) return true;
+      }
+    }
+    return false;
+  };
+
+  const SYN_KEYS = Object.keys(MOLDOVA_SYNONYMS);
+  const expandTok = t => {
+    const set = new Set([t]);
+    if (MOLDOVA_SYNONYMS[t]) {
+      MOLDOVA_SYNONYMS[t].forEach(x => set.add(x));
+    } else if (t.length >= 4) {
+      for (let i = 0; i < SYN_KEYS.length; i++) {
+        const sk = SYN_KEYS[i];
+        if (nearWordMatch(t, [sk])) {
+          MOLDOVA_SYNONYMS[sk].forEach(x => set.add(x));
+        }
+      }
+    }
+    return [...set];
+  };
+
+  // Cache normalized + transliterated text and word tokens once
   sections.forEach(sec => {
     const countEl = sec.querySelector('.mc-count');
     if (countEl && !countEl.dataset.orig) countEl.dataset.orig = countEl.textContent;
     const h2 = sec.querySelector('summary h2');
-    sec.dataset.normHead = norm(h2 ? h2.textContent : '');
+    const headRaw = h2 ? h2.textContent : '';
+    sec.dataset.normHead = norm(headRaw);
+    sec.dataset.latHead = cyrlToLat(headRaw);
     sec.querySelectorAll('.mc-item').forEach(li => {
-      li.dataset.normText = norm(li.textContent + ' ' + (li.dataset.keywords || ''));
+      const rawText = li.textContent + ' ' + (li.dataset.keywords || '');
+      const nText = norm(rawText);
+      const lText = cyrlToLat(rawText);
+      li.dataset.normText = nText + ' ' + lText;
+      li._words = [...new Set((nText + ' ' + lText).split(/[^a-z0-9\u0400-\u04ff.]+/).filter(Boolean))];
     });
   });
 
   const applySearch = () => {
     const raw = searchInput ? searchInput.value.trim() : '';
     const q = norm(raw);
+    const qLat = cyrlToLat(raw);
+    const tokens = (qLat || q).split(/\s+/).filter(Boolean);
+    const expandedTokens = q ? tokens.map(expandTok) : [];
     const activeTab = card.dataset.show || 'tot';
     const isFiltering = !!q || activeBrand !== 'all';
 
@@ -147,11 +283,16 @@ document.querySelector('.mc-print')?.addEventListener('click', () => window.prin
       let partVisible = 0;
 
       part.querySelectorAll('.mc-section').forEach(sec => {
-        const headMatch = q && sec.dataset.normHead.indexOf(q) !== -1;
+        const headMatch = q && (sec.dataset.normHead.indexOf(q) !== -1 || sec.dataset.latHead.indexOf(qLat) !== -1);
         let secMatches = 0;
         sec.querySelectorAll('.mc-item').forEach(li => {
           const brandOk = !checkBrand || li.dataset.brand === activeBrand;
-          const searchOk = !q || headMatch || li.dataset.normText.indexOf(q) !== -1;
+          let searchOk = !q || headMatch || li.dataset.normText.indexOf(q) !== -1 || li.dataset.normText.indexOf(qLat) !== -1;
+          if (!searchOk && expandedTokens.length) {
+            searchOk = expandedTokens.every(alts =>
+              alts.some(a => li.dataset.normText.indexOf(a) !== -1 || nearWordMatch(a, li._words || []))
+            );
+          }
           const hit = brandOk && searchOk;
           li.hidden = !hit;
           if (hit) secMatches++;

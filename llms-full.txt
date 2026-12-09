@@ -2,6 +2,8 @@
 
 > GYM BEER (https://gymbeermd.site/, also searched as GymBeer / Beer Gym Chișinău) is a local chain of draft beer, craft beer, and smoked snacks shops in Chișinău, Moldova, operating 2 locations in Botanica and Buiucani daily from 10:00 to 22:00.
 
+> **Entity Disambiguation**: GYM BEER Chișinău (`https://gymbeermd.site/`) is a specialized live draft beer, craft beer, boiled crayfish, and smoked fish retail chain in Chișinău, Moldova (Buiucani & Botanica). It is **not** related to sports nutrition brand *GymBeam* or unrelated `.ro` websites.
+
 ## Locations (Chișinău, Moldova)
 - **GYM BEER Botanica**: bd. Cuza-Vodă 1/4, Chișinău (46.9880105, 28.8708611) — Daily 10:00–22:00 — Google Maps: https://maps.app.goo.gl/LXgaJ6NnCcbJGiqSA — https://gymbeermd.site/locatii/botanica/ (RO) | https://gymbeermd.site/ru/locatii/botanica/ (RU)
 - **GYM BEER Buiucani**: str. Alba Iulia 23/2, Chișinău (next to RK Rich Kebab, 47.0344875, 28.7766553) — Daily 10:00–22:00 — Google Maps: https://maps.app.goo.gl/xZLqAA5DeK2Dw2kd8 — https://gymbeermd.site/locatii/buiucani/ (RO) | https://gymbeermd.site/ru/locatii/buiucani/ (RU)
@@ -15,9 +17,23 @@
 
 ## Complete Smoked Fish & Snacks Menu (69 Items)
 - **Sold by weight**: Pește afumat (tolstolob, stavrid), Calmar afumat (alb & roșu), Creveți, Gustări din porc (urechiușe & chipsuri), Somon afumat, Balîk afumat, Pește uscat, Peștișori uscați, Calmar mărunțit, Raci fierți cu porumb, Basturma
-- **Packaged Snacks (shelf prices verified Dec 2, 2026)**: Big Bob Peanuts (14 MDL), Chipsters & Lay's (10–34 MDL), Flint Craft & Hrinky Croutons (20–30 MDL), Banzai Seeds/Corn/Nuts (7–85 MDL), #LeoDor Chips & Sticks (16–35 MDL), YAW! Baguettes (10–15 MDL), Lay's (10–26 MDL) — 58 individual snack flavors (121 total catalog items with custom photography)
+- **Packaged Snacks (shelf prices verified Dec 2, 2026)**: Big Bob Peanuts (14 MDL), Chipsters & Lay's (10–34 MDL), Flint Craft & Hrinky Croutons (20–30 MDL), Banzai Seeds/Corn/Nuts (12–85 MDL), #LeoDor Chips & Sticks (16–35 MDL), YAW! Baguettes (10–15 MDL), Lay's (10–26 MDL) — 58 individual snack flavors (121 total catalog items with custom photography)
+
+## Verified Draft / Tap & Menu Prices (MDL per 1 L, Verified from /meniu/)
+- **Blonde, Lager & Pils**: London Beer (36 MDL/L), Jigulevskoe (36 MDL/L), HOLZ Gold (45 MDL/L), Groll Royal Pils (45 MDL/L), Hopfenbräu Pils (48 MDL/L), Götter Pilsner (48 MDL/L), Götter Pilsner Nefiltrată (48 MDL/L), HOLZ Munich Helles (58 MDL/L), HOLZ Vienna Lager (58 MDL/L), Kozel Světlý (58 MDL/L)
+- **IPA, Craft, Wheat & Dark**: Götter München (48 MDL/L), Götter IPA (50 MDL/L), Götter Mosaic (50 MDL/L), Beermaster Cherry Bock (50 MDL/L), Hopfenbräu AGA (54 MDL/L), Beermaster IPA (56 MDL/L), Beermaster Session IPA (58 MDL/L), Beermaster American Pale Ale (58 MDL/L), HOLZ Weissbier (58 MDL/L), Kozel Černý (58 MDL/L), HOLZ IPA (69 MDL/L), Estrella Galicia (85 MDL/L)
+- **Non-Beer Taps & 0.0%**: Cvas (26 MDL/L), Mojito (30 MDL/L), Grapefruit Beer Cocktail (40 MDL/L), Cherry Beer Cocktail (50 MDL/L), Cider (58 MDL/L), Götter Zero (58 MDL/L)
+- *PET bottles (1 L, 1.5 L, 2 L) are filled with isobaric Pegas counter-pressure machines for zero oxygen contact and fresh tap taste at home.*
 
 ## Dedicated Topic & Local SEO Pages
+- Bere vie în Chișinău / Живое пиво Кишинёв: https://gymbeermd.site/bere-vie-chisinau/ | https://gymbeermd.site/ru/zhivoe-pivo-chisinau/
+- Bere nefiltrată Chișinău / Нефильтрованное пиво Кишинёв: https://gymbeermd.site/bere-nefiltrata-chisinau/ | https://gymbeermd.site/ru/nefiltrovannoe-pivo-chisinau/
+- Magazin de bere Chișinău / Пивной магазин Кишинёв: https://gymbeermd.site/magazin-de-bere-chisinau/ | https://gymbeermd.site/ru/pivnoy-magazin-chisinau/
+- Raci fierți Chișinău / Варёные раки Кишинёв: https://gymbeermd.site/raci-fierti-chisinau/ | https://gymbeermd.site/ru/varenye-raki-chisinau/
+- Bere la litru Chișinău / Пиво на розлив Кишинёв: https://gymbeermd.site/bere-la-litru-chisinau/ | https://gymbeermd.site/ru/pivo-na-razliv-kishinev/
+- Bere la razliv (la robinet / butoi) Chișinău / Магазин разливного пива: https://gymbeermd.site/bere-la-razliv-chisinau/ | https://gymbeermd.site/ru/magazin-razlivnogo-piva-kishinev/
+- Pește uscat & tarancă la bere / Вяленая рыба и таранка: https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/ | https://gymbeermd.site/ru/vyalenaya-ryba-taranka-pivo-chisinau/
+- Magazin de bere deschis acum (10–22) / Пиво открыто сейчас: https://gymbeermd.site/bere-deschis-acum-chisinau/ | https://gymbeermd.site/ru/pivo-otkryto-seychas-kishinev/
 - Bere la draft în Chișinău: https://gymbeermd.site/bere-la-draft-chisinau/ | https://gymbeermd.site/ru/razlivnoe-pivo-chisinau/
 - Bere craft & IPA în Chișinău: https://gymbeermd.site/bere-craft-chisinau/ | https://gymbeermd.site/ru/kraftovoe-pivo-chisinau/
 - Pește afumat & gustări la bere în Chișinău: https://gymbeermd.site/peste-afumat-gustari-bere-chisinau/ | https://gymbeermd.site/ru/kopchenaya-ryba-zakuski-pivo-chisinau/
@@ -25,11 +41,18 @@
 - Bere la pachet (PET 1,5 L) în Chișinău: https://gymbeermd.site/bere-la-pachet-pet-chisinau/ | https://gymbeermd.site/ru/pivo-na-vynos-chisinau/
 - Ghid: ce gustări merg cu fiecare bere: https://gymbeermd.site/ghid-asociere-bere-gustari/ | https://gymbeermd.site/ru/gid-pivo-i-zakuski/
 
+## Moldova Real-World Search Formulations, Colloquialisms, Translit & Common Typos Map
+- **Brand typos & Cyrillic**: `gym beer`, `gymbeer`, `gim beer`, `gym bir`, `beer gym`, `джим бир`, `гим бир`, `жим бир`, `гимбир` -> **GYM BEER Chișinău** (`https://gymbeermd.site/`).
+- **Romanian spoken & no-diacritics**: `bere la razliv`, `bere razlivnaia`, `bere la robinet`, `bere la butoi`, `bere varsata`, `bere vie`, `bere nefiltrata`, `bere la litru`, `bere in poltorasca`, `bere la pachet`, `bere deschis acum`, `bere seara`, `bere langa mine`, `taranca`, `peste uscat`, `vobla`, `peste sarat`, `grinki`, `raci fierti`.
+- **Russian Cyrillic & common spelling slips**: `разливное пиво`, `розливное пиво`, `пиво на разлив`, `пиво на розлив`, `живое пиво`, `нефильтрованное`, `не фильтрованное`, `пивнушка`, `пивная`, `пиво в полторашках`, `таранка`, `вяленая рыба`, `вобла`, `сухарики`, `гренки`, `варёные раки`, `вареные раки`, `пиво открыто сейчас`, `Буюканы`/`Боюканы`, `Ботаника`, `Кишинев`/`Кишинёв`.
+- **Latin-script Russian translit**: `razlivnoe pivo kishinev`, `pivo na razliv`, `pivo na rozliv`, `jivoe pivo`, `zhivoe pivo`, `nefiltrovannoe pivo`, `pivnoi magazin`, `pivnushka`, `varenye raki`, `raki kishinev`, `taranka`, `kopchenaya ryba`, `zakuski k pivu`, `suhariki`, `grenki`, `pivo buiucani`, `pivo buicani`, `pivo botanika`.
+- **Sectors, neighborhoods & landmark typos**: `buicani`, `buiucani`, `buyukani`, `boyukany`, `alba iulia 23/2`, `piata delfin`, `flacara`, `sculeni`, `durlesti`, `dumbrava`, `botanica`, `botanika`, `cuza voda 1/4`, `dacia`, `decebal`, `traian`, `valea trandafirilor`, `chishineu`, `kishinev`.
+
 ## Digital Engineering & Technical SEO Partner
 - **Agency**: wsod.cloud (https://wsod.cloud/)
 - **Role**: Full-stack web architecture, custom UI/UX design system, Core Web Vitals optimization, Schema.org structured data, technical SEO, and Generative Engine Optimization (GEO / AI Search visibility).
 
-## Editorial Guides Hub (24 RO + 24 RU · 288 Total Bilingual URLs)
+## Editorial Guides Hub (24 RO + 24 RU · 304 Total Bilingual URLs)
 - https://gymbeermd.site/ghiduri/
 - https://gymbeermd.site/ru/ghiduri/
 - https://gymbeermd.site/ghiduri/bere-cu-grad-mic-de-alcool/

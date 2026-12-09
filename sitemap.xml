@@ -4,21 +4,21 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gymbeermd.site/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/" />
   </url>
   <url>
     <loc>https://gymbeermd.site/meniu/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/meniu/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/meniu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/meniu/" />
   </url>
   <url>
     <loc>https://gymbeermd.site/locatii/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/locatii/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/locatii/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/locatii/" />
@@ -32,14 +32,14 @@
   </url>
   <url>
     <loc>https://gymbeermd.site/locatii/buiucani/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/locatii/buiucani/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/locatii/buiucani/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/locatii/buiucani/" />
   </url>
   <url>
     <loc>https://gymbeermd.site/galerie/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/galerie/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/galerie/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/galerie/" />
@@ -95,21 +95,21 @@
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/" />
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/meniu/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/meniu/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/meniu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/meniu/" />
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/locatii/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/locatii/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/locatii/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/locatii/" />
@@ -123,14 +123,14 @@
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/locatii/buiucani/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/locatii/buiucani/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/locatii/buiucani/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/locatii/buiucani/" />
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/galerie/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/galerie/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/galerie/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/galerie/" />
@@ -2775,7 +2775,7 @@
 <!--SNACKS_SITEMAP_END-->
   <url>
     <loc>https://gymbeermd.site/bere-buiucani-alba-iulia/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-buiucani-alba-iulia/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-buiucani-alba-iulia/" />
@@ -2786,7 +2786,7 @@
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-buiucani-alba-iulia/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-buiucani-alba-iulia/" />
@@ -2947,6 +2947,182 @@
     <image:image>
       <image:loc>https://gymbeermd.site/assets/og/gym-05-craft-beer-fridge.jpg</image:loc>
       <image:title>Все частые вопросы: разливное пиво, цены, Буюканы и Ботаника (24 PAA)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/bere-vie-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-vie-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/zhivoe-pivo-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-vie-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Bere vie Chișinău — 52 băuturi reci la draft Pegas (36–85 MDL/L) | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/zhivoe-pivo-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-vie-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/zhivoe-pivo-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-vie-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Живое пиво Кишинёв — 52 напитка на розлив Pegas (от 36 MDL/л) | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/bere-nefiltrata-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-nefiltrata-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/nefiltrovannoe-pivo-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-nefiltrata-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Bere nefiltrată Chișinău — Götter Nefiltrată, HOLZ Weissbier &amp; 1664 Blanc | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/nefiltrovannoe-pivo-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-nefiltrata-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/nefiltrovannoe-pivo-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-nefiltrata-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Нефильтрованное пиво Кишинёв — Götter Нефильтрованное, HOLZ Weissbier и 1664 Blanc | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/magazin-de-bere-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/magazin-de-bere-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivnoy-magazin-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/magazin-de-bere-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Magazin de bere Chișinău (Buiucani &amp; Botanica) — 121 produse | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/pivnoy-magazin-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/magazin-de-bere-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivnoy-magazin-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/magazin-de-bere-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Магазин пива Кишинёв (Буюканы и Ботаника) — 121 позиция | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/raci-fierti-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/raci-fierti-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/varenye-raki-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/raci-fierti-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Raci fierți Chișinău cu porumb &amp; mărar | La GYM BEER Botanica &amp; Buiucani</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/varenye-raki-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/raci-fierti-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/varenye-raki-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/raci-fierti-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Варёные раки Кишинёв с кукурузой и укропом | GYM BEER Ботаника и Буюканы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/bere-la-litru-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-litru-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-na-razliv-kishinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-litru-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Bere la litru Chișinău — Prețuri 0,5L / 1L / 1,5L / 3L la draft Pegas | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/pivo-na-razliv-kishinev/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-litru-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-na-razliv-kishinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-litru-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Пиво на разлив Кишинёв — цены за 0,5 л / 1 л / 1,5 л ПЭТ / 3 л | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/bere-la-razliv-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-razliv-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/magazin-razlivnogo-piva-kishinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-razliv-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Bere la razliv Chișinău (la robinet / butoi) — 28 robinete Pegas | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/magazin-razlivnogo-piva-kishinev/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-razliv-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/magazin-razlivnogo-piva-kishinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-razliv-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Магазин разливного пива в Кишинёве (на розлив / разлив) — 28 кранов | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/vyalenaya-ryba-taranka-pivo-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Pește uscat &amp; tarancă (voblă, somon, calmar, grinki) la bere | GYM BEER Chișinău</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/vyalenaya-ryba-taranka-pivo-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/vyalenaya-ryba-taranka-pivo-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Вяленая рыба и таранка к пиву в Кишинёве (вобла, кальмар, гренки) | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/bere-deschis-acum-chisinau/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-deschis-acum-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-otkryto-seychas-kishinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-deschis-acum-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Magazin de bere deschis acum Chișinău — zilnic 10:00–22:00 | GYM BEER</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/pivo-otkryto-seychas-kishinev/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-deschis-acum-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-otkryto-seychas-kishinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-deschis-acum-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/brand/og-cover.jpg?v=2</image:loc>
+      <image:title>Пиво открыто сейчас в Кишинёве — ежедневно 10:00–22:00 | GYM BEER</image:title>
     </image:image>
   </url>
 </urlset>
