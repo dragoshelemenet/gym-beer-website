@@ -42,3 +42,7 @@ Allow: /
 
 Sitemap: https://gymbeermd.site/sitemap.xml
 Host: https://gymbeermd.site
+
+# AI Discovery Indexes
+# LLMs Index: https://gymbeermd.site/llms.txt
+# LLMs Full Catalog: https://gymbeermd.site/llms-full.txt
