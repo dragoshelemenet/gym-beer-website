@@ -3335,12 +3335,52 @@
       <image:title>Draft &amp; Craft Beer in Chișinău (36–69 MDL/L) + Smoked Snacks | GYM BEER</image:title>
     </image:image>
   </url>
-    <url><loc>https://gymbeermd.site/livrare-bere-chisinau/</loc></url>
-    <url><loc>https://gymbeermd.site/ru/dostavka-piva-kisinev/</loc></url>
-    <url><loc>https://gymbeermd.site/bere-la-keg-chisinau/</loc></url>
-    <url><loc>https://gymbeermd.site/ru/pivo-v-kegah-kisinev/</loc></url>
-    <url><loc>https://gymbeermd.site/despre-noi/</loc></url>
-    <url><loc>https://gymbeermd.site/ru/o-nas/</loc></url>
-    <url><loc>https://gymbeermd.site/oferte-noutati/</loc></url>
-    <url><loc>https://gymbeermd.site/ru/akcii-novosti/</loc></url>
+  <url>
+    <loc>https://gymbeermd.site/livrare-bere-chisinau/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/livrare-bere-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/dostavka-piva-kisinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/livrare-bere-chisinau/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/dostavka-piva-kisinev/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/dostavka-piva-kisinev/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/livrare-bere-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/livrare-bere-chisinau/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/bere-la-keg-chisinau/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-v-kegah-kisinev/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/pivo-v-kegah-kisinev/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-v-kegah-kisinev/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/despre-noi/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/despre-noi/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/o-nas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/despre-noi/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/o-nas/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/o-nas/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/despre-noi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/despre-noi/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/oferte-noutati/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/oferte-noutati/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/akcii-novosti/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/oferte-noutati/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/akcii-novosti/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/akcii-novosti/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/oferte-noutati/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/oferte-noutati/" />
+  </url>
 </urlset>
