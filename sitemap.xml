@@ -3337,50 +3337,90 @@
   </url>
   <url>
     <loc>https://gymbeermd.site/livrare-bere-chisinau/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/livrare-bere-chisinau/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/dostavka-piva-kisinev/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/livrare-bere-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/bottled-beer-to-go-1600.webp</image:loc>
+      <image:title>Livrare bere în Chișinău prin Glovo | Ridicare rapidă GYM BEER</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/dostavka-piva-kisinev/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/dostavka-piva-kisinev/" />
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/livrare-bere-chisinau/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/livrare-bere-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/bottled-beer-to-go-1600.webp</image:loc>
+      <image:title>Доставка пива в Кишинёве через Glovo | Самовывоз GYM BEER</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/bere-la-keg-chisinau/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-v-kegah-kisinev/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/beer-dispenser-row-1600.webp</image:loc>
+      <image:title>Bere la keg în Chișinău | Verifică disponibilitatea la GYM BEER</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/pivo-v-kegah-kisinev/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/pivo-v-kegah-kisinev/" />
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/bere-la-keg-chisinau/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/beer-dispenser-row-1600.webp</image:loc>
+      <image:title>Пиво в кегах в Кишинёве | Проверка наличия в GYM BEER</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/despre-noi/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/despre-noi/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/o-nas/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/despre-noi/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/buiucani-storefront-wide-1600.webp</image:loc>
+      <image:title>Despre GYM BEER | 2 magazine de bere la draft &amp; gustări în Chișinău</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/o-nas/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/o-nas/" />
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/despre-noi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/despre-noi/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/buiucani-storefront-wide-1600.webp</image:loc>
+      <image:title>О GYM BEER | 2 магазина разливного пива и закусок в Кишинёве</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/oferte-noutati/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/oferte-noutati/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/akcii-novosti/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/oferte-noutati/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/beer-and-snack-counter-1600.webp</image:loc>
+      <image:title>Oferte și noutăți | GYM BEER Chișinău (Botanica &amp; Buiucani)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gymbeermd.site/ru/akcii-novosti/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/akcii-novosti/" />
     <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/oferte-noutati/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/oferte-noutati/" />
+    <image:image>
+      <image:loc>https://gymbeermd.site/assets/images/beer-and-snack-counter-1600.webp</image:loc>
+      <image:title>Акции и новости | GYM BEER Кишинёв (Ботаника и Буюканы)</image:title>
+    </image:image>
   </url>
 </urlset>
