@@ -231,7 +231,6 @@
 
   // 16 Modes: Actual + ALL 15 REAL 2K GOOGLE FLOW FRAMES (exact match to Dragoș's 15 WhatsApp designs!)
   const STYLES = [
-    { key: "actual",   label: "0 · Actual (Acum pe perete)" },
     { key: "style_01", label: "Stil 01 · Crem 3 Stele & Auriu",       by: 262, br: 122, ty: 446, py: 534, ny: 648, maxW: 330, tCol: "#231c13", pCol: "#1f1810", nCol: "#1f1810", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_02", label: "Stil 02 · Negru Mat & Hamei Auriu",    by: 228, br: 126, ty: 416, py: 542, ny: 640, maxW: 360, tCol: "#e6c373", pCol: "#f4efe2", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_03", label: "Stil 03 · Pergament Vintage & Hamei",  by: 235, br: 124, ty: 428, py: 520, ny: 644, maxW: 340, tCol: "#261d12", pCol: "#261d12", nCol: "#261d12", tFont: "Oswald", pFont: "Cinzel" },
@@ -246,11 +245,12 @@
     { key: "style_12", label: "Stil 12 · Oval Crem & Hamei Verde",    by: 264, br: 116, ty: 445, py: 545, ny: 0,   maxW: 280, tCol: "#14261c", pCol: "#14261c", nCol: "#14261c", tFont: "Instrument Serif", pFont: "Cinzel" },
     { key: "style_13", label: "Stil 13 · Scut Baroc Auriu pe Crem",   by: 268, br: 112, ty: 445, py: 540, ny: 0,   maxW: 270, tCol: "#261d12", pCol: "#8a621c", nCol: "#261d12", tFont: "Cinzel", pFont: "Cinzel" },
     { key: "style_14", label: "Stil 14 · Negru & Bandă Crem",         by: 184, br: 108, ty: 390, py: 525, ny: 656, maxW: 340, tCol: "#181715", pCol: "#f4efe2", nCol: "#181715", tFont: "Oswald", pFont: "Cinzel" },
-    { key: "style_15", label: "Stil 15 · Espresso Monocrom Auriu",    by: 228, br: 126, ty: 432, py: 540, ny: 632, maxW: 360, tCol: "#e8b95c", pCol: "#e8b95c", nCol: "#e8b95c", tFont: "Oswald", pFont: "Cinzel", monoGold: true }
+    { key: "style_15", label: "Stil 15 · Espresso Monocrom Auriu",    by: 228, br: 126, ty: 432, py: 540, ny: 632, maxW: 360, tCol: "#e8b95c", pCol: "#e8b95c", nCol: "#e8b95c", tFont: "Oswald", pFont: "Cinzel", monoGold: true },
+    { key: "actual",   label: "16 · Actual (Acum pe perete)" }
   ];
 
   let currentWall = "buiucani";
-  let styleIdx = 1; // Start on Stil 01 (Flow 2K frame!)
+  let styleIdx = 0; // Start on Stil 01 first (1 / 16); Actual is at 16 / 16
 
   const selectEl = document.getElementById("style-select");
   const counterEl = document.getElementById("style-counter");
