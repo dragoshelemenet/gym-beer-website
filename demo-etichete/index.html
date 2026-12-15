@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111214">
+<title>Demo 3D Perete Robinete &amp; Etichete Print | GYM BEER Chișinău</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:;">
+<link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0e0f11; color: #f4f1ea; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  #canvas-wrap { position: fixed; inset: 0; z-index: 1; touch-action: none; cursor: grab; }
+  #canvas-wrap:active { cursor: grabbing; }
+
+  .hud-top {
+    position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none;
+  }
+  .hud-card {
+    pointer-events: auto;
+    background: rgba(18, 19, 22, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(214, 174, 90, 0.28);
+    border-radius: 14px;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hud-title h1 { font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.04em; color: #e8c373; text-transform: uppercase; line-height: 1.1; }
+  .hud-title p { font-size: 11px; color: #a7abb3; margin-top: 2px; }
+  .wall-tabs, .cam-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .btn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #e9e6de;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(214, 174, 90, 0.18); border-color: rgba(214, 174, 90, 0.6); }
+  .btn.active { background: #d6ae5a; color: #141416; border-color: #d6ae5a; }
+  .btn-wa { background: #22a052; border-color: #28b960; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-wa:hover { background: #28b960; }
+
+  .hud-bottom {
+    position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .style-bar {
+    pointer-events: auto;
+    max-width: 100%;
+    overflow-x: auto;
+    background: rgba(18, 19, 22, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(214, 174, 90, 0.35);
+    border-radius: 16px;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .style-pill {
+    display: flex; align-items: center; gap: 7px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05);
+    color: #eee;
+    padding: 7px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .style-pill:hover { border-color: #d6ae5a; }
+  .style-pill.active { background: #d6ae5a; color: #151517; border-color: #d6ae5a; }
+  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); display: inline-block; flex-shrink: 0; }
+
+  .hint { font-size: 11px; color: rgba(244,241,234,0.65); background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; pointer-events: none; }
+
+  /* Lightbox for inspecting individual card */
+  #modal {
+    position: fixed; inset: 0; z-index: 30;
+    background: rgba(10,11,13,0.82);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  #modal.open { display: flex; }
+  .modal-box {
+    background: #18191d; border: 1px solid rgba(214,174,90,0.45); border-radius: 18px;
+    padding: 18px; max-width: 380px; width: 100%; text-align: center; position: relative;
+  }
+  .modal-box canvas { width: 250px; height: auto; border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .modal-meta { margin-top: 12px; font-size: 13px; color: #cfd3da; }
+  .modal-meta strong { color: #e8c373; font-size: 16px; display: block; margin-bottom: 4px; }
+  .modal-close {
+    position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 16px;
+  }
+  @media (max-width: 720px) {
+    .hud-top { gap: 6px; }
+    .hud-card { padding: 6px 10px; gap: 8px; }
+    .hud-title h1 { font-size: 14px; }
+    .btn { padding: 5px 8px; font-size: 11px; }
+    .cam-row { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <header class="hud-top">
+    <div class="hud-card hud-title">
+      <div>
+        <h1>GYM BEER · Demo 3D Robinete</h1>
+        <p id="wall-subtitle">Stand Buiucani · 29 poziții în ordinea reală de pe perete</p>
+      </div>
+      <div class="wall-tabs">
+        <button class="btn active" data-wall="buiucani">Buiucani (29)</button>
+        <button class="btn" data-wall="botanica">Botanica Rame (13)</button>
+      </div>
+    </div>
+
+    <div class="hud-card cam-tabs">
+      <div class="cam-tabs cam-row">
+        <button class="btn active" data-cam="full">Tot peretele</button>
+        <button class="btn" data-cam="top">Rând sus</button>
+        <button class="btn" data-cam="bottom">Rând jos</button>
+        <button class="btn" data-cam="left">Stânga</button>
+        <button class="btn" data-cam="right">Dreapta</button>
+      </div>
+      <a class="btn btn-wa" id="btn-choose" href="https://wa.me/37369482293" target="_blank" rel="noopener">Alege stilul ↗</a>
+    </div>
+  </header>
+
+  <footer class="hud-bottom">
+    <div class="style-bar" id="style-bar">
+      <button class="style-pill" data-style="actual">
+        <span class="swatch" style="background:linear-gradient(135deg,#666,#222)"></span>0 · Actual (Acum)
+      </button>
+      <button class="style-pill active" data-style="s1">
+        <span class="swatch" style="background:#161616;border-color:#d6ae5a"></span>1 · Negru Mat &amp; Auriu
+      </button>
+      <button class="style-pill" data-style="s2">
+        <span class="swatch" style="background:#f3efe4;border-color:#b69146"></span>2 · Crem Vintage &amp; Auriu
+      </button>
+      <button class="style-pill" data-style="s3">
+        <span class="swatch" style="background:#1c1d20;border-color:#e5e8ee"></span>3 · Negru &amp; Argintiu
+      </button>
+      <button class="style-pill" data-style="s4">
+        <span class="swatch" style="background:linear-gradient(135deg,#d6ae5a,#3a2a12)"></span>4 · Monocrom Auriu Unit
+      </button>
+    </div>
+    <div class="hint">Rotește / mișcă cu degetul sau mouse-ul · Scroll pentru zoom · Click pe orice etichetă pentru mărire</div>
+  </footer>
+
+  <div id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Închide">×</button>
+      <canvas id="modal-canvas" width="512" height="720"></canvas>
+      <div class="modal-meta" id="modal-meta"></div>
+    </div>
+  </div>
+
+<script src="three.min.js"></script>
+<script>
+(function() {
+  // Exact left-to-right tap order from Dec 11 close-ups & real wall photo
+  const BUIUCANI_TOP = [
+    { n: 1,  name: "Budweiser",        price: "75 lei", note: "Temporar lipsă (Nu i)", slug: "budweiser" },
+    { n: 2,  name: "Stella Artois",    price: "70 lei", slug: "stella-artois" },
+    { n: 3,  name: "Skol Original",    price: "44 lei", slug: "skol-original" },
+    { n: 4,  name: "Estrella Galicia", price: "85 lei", slug: "estrella-galicia" },
+    { n: 5,  name: "1664 Blanc",       price: "72 lei", slug: "kronenbourg-1664-blanc" },
+    { n: 6,  name: "Götter Mosaic",    price: "50 lei", slug: "gotter-mosaic" },
+    { n: 7,  name: "Götter Pilsner",   price: "48 lei", slug: "gotter-pilsner" },
+    { n: 8,  name: "Götter Nefiltrată",price: "48 lei", slug: "gotter-pilsner-nefiltrata" },
+    { n: 9,  name: "Götter Zero",      price: "58 lei", slug: "gotter-zero" },
+    { n: 10, name: "Kozel Světlý",     price: "58 lei", slug: "kozel-svetly" },
+    { n: 11, name: "Kozel Černý",      price: "58 lei", slug: "kozel-cerny" },
+    { n: 12, name: "Jigulevskoe",      price: "34 lei", slug: "jigulevskoe" },
+    { n: 13, name: "Grand Gold",       price: "46 lei", slug: "grand-gold" }
+  ];
+
+  const BUIUCANI_BOTTOM = [
+    { n: 14, name: "Veselyi Batiar",   price: "46 lei", slug: "veselyi-batiar" },
+    { n: 15, name: "Hopfenbräu AGA",   price: "56 lei", slug: "hopfenbrau-aga" },
+    { n: 16, name: "Hopfenbräu Pils",  price: "48 lei", slug: "hopfenbrau-pils" },
+    { n: 17, name: "Mojito",           price: "30 lei", slug: "beermaster-mojito" },
+    { n: 18, name: "Lemonade Fresh",   price: "30 lei", slug: "lemonade-fresh-fruits" },
+    { n: 19, name: "Beermaster 110",   price: "58 lei", slug: "beermaster-110-ale" },
+    { n: 20, name: "Beermaster IPA",   price: "58 lei", slug: "beermaster-ipa" },
+    { n: 21, name: "HOLZ Vienna",      price: "58 lei", slug: "holz-vienna-lager" },
+    { n: 22, name: "HOLZ Weissbier",   price: "58 lei", slug: "holz-weissbier" },
+    { n: 23, name: "HOLZ Helles",      price: "58 lei", slug: "holz-munich-helles" },
+    { n: 24, name: "Zlatá Praha",      price: "46 lei", slug: "zlata-praha" },
+    { n: 25, name: "Grapefruit",       price: "45 lei", slug: "mr-cocktail-grapefruit" },
+    { n: 26, name: "Groll Royal Pils", price: "46 lei", slug: "groll-royal-pils" },
+    { n: 27, name: "Staropramen",      price: "60 lei", slug: "staropramen" },
+    { n: 28, name: "House Wine",       price: "40 lei", slug: "house-wine-sauvignon" },
+    { n: 29, name: "Cvas Natural",     price: "26 lei", slug: "cvas" }
+  ];
+
+  const BOTANICA_FRAMES = [
+    { n: 1,  name: "Malta Hop APA",       price: "57 lei", slug: "malta-hop-apa" },
+    { n: 2,  name: "Dion Blondă",         price: "46 lei", slug: "dion-bere-blonda" },
+    { n: 3,  name: "Red Cherry Ale",      price: "50 lei", slug: "beermaster-red-cherry-ale" },
+    { n: 4,  name: "Grapefruit",          price: "46 lei", slug: "mr-cocktail-grapefruit" },
+    { n: 5,  name: "Caru' cu Mere",       price: "58 lei", slug: "caru-cu-mere-cidru" },
+    { n: 6,  name: "Götter München",      price: "48 lei", slug: "gotter-munchen" },
+    { n: 7,  name: "Götter IPA",          price: "50 lei", slug: "gotter-ipa" },
+    { n: 8,  name: "Staraya Krepost",     price: "45 lei", slug: "staraya-krepost" },
+    { n: 9,  name: "Fresh Mango IPA",     price: "63 lei", slug: "fresh-mango-ipa" },
+    { n: 10, name: "Casa Veche Muscat",   price: "36 lei", slug: "casa-veche-muscat" },
+    { n: 11, name: "Casa Veche Cabernet", price: "36 lei", slug: "casa-veche-cabernet" },
+    { n: 12, name: "Casa Veche Pinot",    price: "36 lei", slug: "casa-veche-pinot-franc" },
+    { n: 13, name: "Maurt Spumos",        price: "36 lei", slug: "maurt-vin-spumos-muscat" }
+  ];
+
+  const STYLES = {
+    s1: { label: "1 · Negru Mat & Auriu",     bg: "#151618", border: "#c89e4c", title: "#e5bf6e", price: "#f5efe2", numBg: "#c89e4c", numFg: "#151618", monoGold: false },
+    s2: { label: "2 · Crem Vintage & Auriu",  bg: "#f2ede0", border: "#b78e42", title: "#1e1a15", price: "#2a231b", numBg: "#b78e42", numFg: "#fffaf0", monoGold: false },
+    s3: { label: "3 · Negru & Argintiu",      bg: "#191b1e", border: "#9da4b0", title: "#f2f4f7", price: "#d7dce3", numBg: "#e2e6ec", numFg: "#191b1e", monoGold: false },
+    s4: { label: "4 · Monocrom Auriu Unit",   bg: "#14110e", border: "#c8963e", title: "#e8b95c", price: "#e8b95c", numBg: "#c8963e", numFg: "#14110e", monoGold: true  }
+  };
+
+  let currentWall = "buiucani";
+  let currentStyle = "s1";
+
+  const badgeCache = {};
+  const actualCache = {};
+  const cardEntries = []; // { mesh, item, tex, canvas }
+
+  // Three.js scene setup
+  const wrap = document.getElementById("canvas-wrap");
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  wrap.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0e0f11);
+
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+  const target = new THREE.Vector3(0, 0.1, 0);
+  const camState = { yaw: 0.0, pitch: 0.05, dist: 9.2, tx: 0, ty: 0.1 };
+  const goalCam = { ...camState };
+
+  // Warm studio + taproom rail lighting
+  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.15);
+  keyLight.position.set(3, 6, 8);
+  scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0xd8e4ff, 0.4);
+  fillLight.position.set(-5, 2, 5);
+  scene.add(fillLight);
+
+  // Procedural dark wood-grain canvas texture for the wall
+  function makeWallTexture(mode) {
+    const c = document.createElement("canvas");
+    c.width = 512; c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = mode === "buiucani" ? "#2d2c2e" : "#1c1d1f";
+    g.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 2) {
+      const n = Math.sin(y * 0.17) * 6 + (Math.random() - 0.5) * 8;
+      const base = mode === "buiucani" ? 45 : 28;
+      const v = Math.max(12, Math.min(80, Math.round(base + n)));
+      g.fillStyle = `rgb(${v},${v},${v+2})`;
+      g.fillRect(0, y, 512, 2);
+    }
+    if (mode === "buiucani") {
+      g.strokeStyle = "rgba(18,18,20,0.45)";
+      g.lineWidth = 2;
+      for (let y = 64; y < 512; y += 64) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke();
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 2);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const wallGroup = new THREE.Group();
+  scene.add(wallGroup);
+
+  // Shared 3D Pegas tap geometry builder
+  function makePegasTap(x, y, z) {
+    const grp = new THREE.Group();
+    const matDark = new THREE.MeshStandardMaterial({ color: 0x16171a, roughness: 0.42, metalness: 0.45 });
+    const matChrome = new THREE.MeshStandardMaterial({ color: 0xcbd0d8, roughness: 0.25, metalness: 0.8 });
+    const matRed = new THREE.MeshStandardMaterial({ color: 0xc82828, roughness: 0.4 });
+
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.25, 0.13), matDark);
+    body.position.set(0, 0, 0.08);
+    grp.add(body);
+
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, 0.14, 12), matDark);
+    nozzle.position.set(0, -0.17, 0.10);
+    grp.add(nozzle);
+
+    const lever = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.13, 0.03), matDark);
+    lever.position.set(0, 0.17, 0.11);
+    lever.rotation.x = 0.22;
+    grp.add(lever);
+
+    const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.04, 10), matChrome);
+    lock.rotation.x = Math.PI / 2;
+    lock.position.set(0, 0.04, 0.15);
+    grp.add(lock);
+
+    const valve = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), matRed);
+    valve.position.set(0.06, -0.05, 0.10);
+    grp.add(valve);
+
+    grp.position.set(x, y, z);
+    return grp;
+  }
+
+  // Render crisp label onto a 512x720 canvas matching Dragoș's minimalist style (00000226-00000230)
+  function renderCardCanvas(canvas, item, styleKey) {
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    if (styleKey === "actual") {
+      const act = actualCache[item.slug];
+      ctx.fillStyle = "#181818";
+      ctx.fillRect(0, 0, W, H);
+      if (act && act.complete && act.naturalWidth > 0) {
+        const scale = Math.max(W / act.width, H / act.height);
+        const dw = act.width * scale, dh = act.height * scale;
+        ctx.drawImage(act, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+      return;
+    }
+
+    const st = STYLES[styleKey];
+    // 1. Matte solid background
+    ctx.fillStyle = st.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Thin minimalist double/single frame
+    ctx.strokeStyle = st.border;
+    ctx.lineWidth = 5;
+    ctx.strokeRect(18, 18, W - 36, H - 36);
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = 0.45;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.globalAlpha = 1;
+
+    // 3. Clean circular emblem centered in top half
+    const badge = badgeCache[item.slug];
+    const cx = W / 2, cy = 235, br = 152;
+    if (badge && badge.complete && badge.naturalWidth > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, br, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      if (st.monoGold) {
+        // Draw into temp canvas for clean golden sepia duotone
+        const tc = document.createElement("canvas");
+        tc.width = br * 2; tc.height = br * 2;
+        const tctx = tc.getContext("2d");
+        tctx.drawImage(badge, 0, 0, br * 2, br * 2);
+        const imgd = tctx.getImageData(0, 0, br * 2, br * 2);
+        const d = imgd.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = (0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2]) / 255;
+          d[i]   = Math.round(28 + lum * 218);
+          d[i+1] = Math.round(20 + lum * 165);
+          d[i+2] = Math.round(12 + lum * 78);
+        }
+        tctx.putImageData(imgd, 0, 0);
+        ctx.drawImage(tc, cx - br, cy - br);
+      } else {
+        ctx.drawImage(badge, cx - br, cy - br, br * 2, br * 2);
+      }
+      ctx.restore();
+    }
+    // Thin circular rim around emblem
+    ctx.strokeStyle = st.border;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, br + 2, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 4. Unified-color beer name (clean, condensed, centered — NO clutter!)
+    ctx.fillStyle = st.title;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const upperName = item.name.toUpperCase();
+    const fSize = upperName.length > 16 ? 40 : (upperName.length > 13 ? 46 : 52);
+    ctx.font = `700 ${fSize}px "Oswald", sans-serif`;
+    ctx.fillText(upperName, W / 2, 468, W - 76);
+
+    // Subtle hairline separator
+    ctx.strokeStyle = st.border;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.24, 520);
+    ctx.lineTo(W * 0.76, 520);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // 5. Clean price ("XX lei")
+    ctx.fillStyle = st.price;
+    ctx.font = `600 60px "Cinzel", Georgia, serif`;
+    ctx.fillText(item.price, W / 2, 588);
+
+    // 6. Small tap number circle at bottom (matching Dragoș's 00000226-00000230!)
+    ctx.fillStyle = st.numBg;
+    ctx.beginPath();
+    ctx.arc(W / 2, 658, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = st.numFg;
+    ctx.font = `700 22px "Inter", sans-serif`;
+    ctx.fillText(String(item.n), W / 2, 659);
+  }
+
+  function loadImage(map, slug, url, onDone) {
+    if (map[slug]) {
+      if (map[slug].complete) onDone();
+      return;
+    }
+    const img = new Image();
+    img.onload = onDone;
+    img.src = url;
+    map[slug] = img;
+  }
+
+  function refreshCard(entry) {
+    renderCardCanvas(entry.canvas, entry.item, currentStyle);
+    entry.tex.needsUpdate = true;
+  }
+
+  function rebuildWall(mode) {
+    while (wallGroup.children.length) wallGroup.remove(wallGroup.children[0]);
+    cardEntries.length = 0;
+
+    const wallW = mode === "buiucani" ? 11.4 : 9.4;
+    const wallH = 5.4;
+    const backWall = new THREE.Mesh(
+      new THREE.PlaneGeometry(wallW, wallH),
+      new THREE.MeshStandardMaterial({ map: makeWallTexture(mode), roughness: 0.78 })
+    );
+    backWall.position.set(0, 0.35, -0.05);
+    wallGroup.add(backWall);
+
+    // Counter shelf at bottom of refilling wall
+    const counter = new THREE.Mesh(
+      new THREE.BoxGeometry(wallW, 0.14, 1.3),
+      new THREE.MeshStandardMaterial({ color: mode === "buiucani" ? 0x262527 : 0x151517, roughness: 0.6 })
+    );
+    counter.position.set(0, -1.95, 0.6);
+    wallGroup.add(counter);
+
+    const railMat = new THREE.MeshStandardMaterial({ color: mode === "buiucani" ? 0xd8dce2 : 0x222326, roughness: 0.3, metalness: 0.6 });
+
+    function addRow(items, yCard, yRail, cardW, cardH, spacing, addTaps) {
+      const totalW = (items.length - 1) * spacing;
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.9, 0.08, 0.06), railMat);
+      rail.position.set(0, yRail, 0);
+      wallGroup.add(rail);
+
+      if (mode === "botanica") {
+        // Warm golden LED strip under the frame row
+        const led = new THREE.Mesh(
+          new THREE.BoxGeometry(totalW + 0.9, 0.035, 0.04),
+          new THREE.MeshBasicMaterial({ color: 0xffc663 })
+        );
+        led.position.set(0, yRail + 0.05, 0.01);
+        wallGroup.add(led);
+      }
+
+      items.forEach((item, idx) => {
+        const x = -totalW / 2 + idx * spacing;
+        const canvas = document.createElement("canvas");
+        canvas.width = 512; canvas.height = 720;
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+        // Subtle 3D beveled frame backing
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.5 });
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(cardW + 0.03, cardH + 0.03, 0.025), frameMat);
+        frame.position.set(x, yCard, -0.01);
+        wallGroup.add(frame);
+
+        const card = new THREE.Mesh(
+          new THREE.PlaneGeometry(cardW, cardH),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 })
+        );
+        card.position.set(x, yCard, 0.006);
+        card.userData = { item, canvas };
+        wallGroup.add(card);
+
+        const entry = { mesh: card, item, tex, canvas };
+        cardEntries.push(entry);
+
+        loadImage(badgeCache, item.slug, `badges/${item.slug}.webp`, () => refreshCard(entry));
+        loadImage(actualCache, item.slug, `actual/${item.slug}.webp`, () => { if (currentStyle === "actual") refreshCard(entry); });
+        refreshCard(entry);
+
+        if (addTaps) {
+          wallGroup.add(makePegasTap(x, yRail - 0.06, 0.03));
+        }
+      });
+    }
+
+    if (mode === "buiucani") {
+      // Exact 2-row Pegas refilling wall: 13 top + 16 bottom
+      addRow(BUIUCANI_TOP,    1.45,  0.80, 0.54, 0.76, 0.65, true);
+      addRow(BUIUCANI_BOTTOM, -0.25, -0.90, 0.52, 0.73, 0.61, true);
+      document.getElementById("wall-subtitle").textContent = "Stand Buiucani · 29 poziții (13 sus + 16 jos) în ordinea reală";
+    } else {
+      addRow(BOTANICA_FRAMES, 0.70, 0.00, 0.58, 0.82, 0.66, true);
+      document.getElementById("wall-subtitle").textContent = "Stand Botanica · 13 rame craft & vin la draft + LED cald";
+    }
+  }
+
+  rebuildWall("buiucani");
+
+  // Smooth camera presets & orbit controls
+  function setCamPreset(preset) {
+    document.querySelectorAll("[data-cam]").forEach(b => b.classList.toggle("active", b.dataset.cam === preset));
+    if (preset === "full")   Object.assign(goalCam, { yaw: 0.0,   pitch: 0.04, dist: currentWall === "buiucani" ? 9.4 : 8.2, tx: 0, ty: 0.35 });
+    if (preset === "top")    Object.assign(goalCam, { yaw: 0.0,   pitch: 0.02, dist: 5.5, tx: 0, ty: currentWall === "buiucani" ? 1.35 : 0.65 });
+    if (preset === "bottom") Object.assign(goalCam, { yaw: 0.0,   pitch: 0.05, dist: 5.8, tx: 0, ty: currentWall === "buiucani" ? -0.35 : 0.45 });
+    if (preset === "left")   Object.assign(goalCam, { yaw: -0.28, pitch: 0.04, dist: 5.2, tx: -2.4, ty: 0.4 });
+    if (preset === "right")  Object.assign(goalCam, { yaw: 0.28,  pitch: 0.04, dist: 5.2, tx: 2.4, ty: 0.4 });
+  }
+
+  let drag = null, moved = 0;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+
+  wrap.addEventListener("pointerdown", e => {
+    drag = { x: e.clientX, y: e.clientY, yaw: goalCam.yaw, pitch: goalCam.pitch };
+    moved = 0;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    moved = Math.max(moved, Math.hypot(dx, dy));
+    goalCam.yaw = Math.max(-0.85, Math.min(0.85, drag.yaw - dx * 0.0035));
+    goalCam.pitch = Math.max(-0.35, Math.min(0.45, drag.pitch + dy * 0.003));
+  });
+  window.addEventListener("pointerup", e => {
+    if (drag && moved < 6) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(cardEntries.map(c => c.mesh));
+      if (hits.length) {
+        const { item } = hits[0].object.userData;
+        openModal(item);
+      }
+    }
+    drag = null;
+  });
+  wrap.addEventListener("wheel", e => {
+    e.preventDefault();
+    goalCam.dist = Math.max(2.8, Math.min(13.5, goalCam.dist + e.deltaY * 0.006));
+  }, { passive: false });
+
+  // Pinch zoom support
+  let pinchDist = 0;
+  wrap.addEventListener("touchstart", e => {
+    if (e.touches.length === 2) {
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  wrap.addEventListener("touchmove", e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      goalCam.dist = Math.max(2.8, Math.min(13.5, goalCam.dist - (d - pinchDist) * 0.02));
+      pinchDist = d;
+    }
+  }, { passive: true });
+
+  function openModal(item) {
+    const mc = document.getElementById("modal-canvas");
+    renderCardCanvas(mc, item, currentStyle);
+    const stName = currentStyle === "actual" ? "Actual (Acum pe perete)" : STYLES[currentStyle].label;
+    document.getElementById("modal-meta").innerHTML = `<strong>#${item.n} · ${item.name} — ${item.price}</strong>Stil afișat: ${stName}${item.note ? `<br><span style="color:#f0b849">${item.note}</span>` : ""}`;
+    document.getElementById("modal").classList.add("open");
+  }
+  document.getElementById("modal-close").onclick = () => document.getElementById("modal").classList.remove("open");
+  document.getElementById("modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+
+  // UI handlers
+  document.querySelectorAll("[data-style]").forEach(btn => {
+    btn.onclick = () => {
+      currentStyle = btn.dataset.style;
+      document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("active", b.dataset.style === currentStyle));
+      cardEntries.forEach(refreshCard);
+      const lbl = currentStyle === "actual" ? "Actual" : STYLES[currentStyle].label;
+      const msg = encodeURIComponent(`Salut! Am văzut demo-ul 3D Gym Beer și prefer pentru print stilul: ${lbl}.`);
+      document.getElementById("btn-choose").href = `https://wa.me/37369482293?text=${msg}`;
+    };
+  });
+
+  document.querySelectorAll("[data-wall]").forEach(btn => {
+    btn.onclick = () => {
+      currentWall = btn.dataset.wall;
+      document.querySelectorAll("[data-wall]").forEach(b => b.classList.toggle("active", b.dataset.wall === currentWall));
+      rebuildWall(currentWall);
+      setCamPreset("full");
+    };
+  });
+
+  document.querySelectorAll("[data-cam]").forEach(btn => {
+    btn.onclick = () => setCamPreset(btn.dataset.cam);
+  });
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    camState.yaw   += (goalCam.yaw - camState.yaw) * 0.14;
+    camState.pitch += (goalCam.pitch - camState.pitch) * 0.14;
+    camState.dist  += (goalCam.dist - camState.dist) * 0.14;
+    camState.tx    += (goalCam.tx - camState.tx) * 0.14;
+    camState.ty    += (goalCam.ty - camState.ty) * 0.14;
+
+    target.set(camState.tx, camState.ty, 0);
+    camera.position.set(
+      target.x + camState.dist * Math.sin(camState.yaw) * Math.cos(camState.pitch),
+      target.y + camState.dist * Math.sin(camState.pitch),
+      target.z + camState.dist * Math.cos(camState.yaw) * Math.cos(camState.pitch)
+    );
+    camera.lookAt(target);
+    renderer.render(scene, camera);
+  }
+  setCamPreset("full");
+  animate();
+})();
+</script>
+</body>
+</html>
