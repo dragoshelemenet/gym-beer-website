@@ -454,7 +454,7 @@
     counterEl.textContent = `${styleIdx + 1} / ${STYLES.length}`;
     const st = STYLES[styleIdx];
     if (st.key !== "actual") {
-      loadImage(frameCache, st.key, `frames/${st.key}.webp`, () => cardEntries.forEach(refreshCard));
+      loadImage(frameCache, st.key, `frames/${st.key}.webp?v=flow41`, () => cardEntries.forEach(refreshCard));
     }
     cardEntries.forEach(refreshCard);
   }
@@ -515,7 +515,7 @@
         const entry = { mesh: card, item, tex, canvas };
         cardEntries.push(entry);
 
-        loadImage(badgeCache, item.slug, `badges/${item.slug}.webp`, () => refreshCard(entry));
+        loadImage(badgeCache, item.slug, `badges/${item.slug}.webp?v=flow41`, () => refreshCard(entry));
         loadImage(actualCache, item.slug, `actual/${item.slug}.webp`, () => { if (STYLES[styleIdx].key === "actual") refreshCard(entry); });
         refreshCard(entry);
         wallGroup.add(makePegasTap(x, yRail - 0.06, 0.03));
