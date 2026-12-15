@@ -94,9 +94,7 @@
     text-align: center;
   }
   .style-select option { background: #18191d; color: #f4f1ea; }
-  .style-badge {
-    font-size: 11px; color: #d6ae5a; font-weight: 700; padding: 0 4px; white-space: nowrap;
-  }
+  .style-badge { font-size: 11px; color: #d6ae5a; font-weight: 700; padding: 0 4px; white-space: nowrap; }
 
   .hint { font-size: 11px; color: rgba(244,241,234,0.70); background: rgba(0,0,0,0.58); padding: 4px 11px; border-radius: 99px; pointer-events: none; text-align: center; }
 
@@ -163,10 +161,10 @@
     <div class="style-switcher">
       <button class="arrow-btn" id="prev-style" aria-label="Stilul anterior">&lt;</button>
       <select class="style-select" id="style-select" aria-label="Alege stilul de etichetă"></select>
-      <span class="style-badge" id="style-counter">2 / 23</span>
+      <span class="style-badge" id="style-counter">2 / 16</span>
       <button class="arrow-btn" id="next-style" aria-label="Stilul următor">&gt;</button>
     </div>
-    <div class="hint">Folosește &lt; &gt; (sau tastele [ / ]) pentru toate cele 23 de versiuni · Scroll / + − pentru zoom aproape · Click pe etichetă</div>
+    <div class="hint">Folosește &lt; &gt; (sau tastele [ / ]) pentru toate cele 15 stiluri Google Flow 2K · Scroll / + − pentru zoom · Click pe etichetă</div>
   </footer>
 
   <div id="modal">
@@ -231,35 +229,28 @@
     { n: 13, name: "Maurt Spumos",        price: "36 lei", slug: "maurt-vin-spumos-muscat" }
   ];
 
-  // All 23 modes: Actual + all 21 WhatsApp concepts (00000210..00000230) + Site v5 theme
+  // 16 Modes: Actual + ALL 15 REAL 2K GOOGLE FLOW FRAMES (exact match to Dragoș's 15 WhatsApp designs!)
   const STYLES = [
-    { key: "actual", label: "0 · Actual (Acum pe perete)", shape: "rect" },
-    { key: "v01", label: "V01 (WA 210) · Crem Auriu Arcadă", shape: "arch",   bg: "#f4eedc", border: "#b88b36", title: "#3a2b16", price: "#2a1f10", numBg: "#b88b36", numFg: "#fffaf0", titleFont: "Cinzel", priceFont: "Cinzel" },
-    { key: "v02", label: "V02 (WA 211) · Negru & Auriu Clasic", shape: "rect", bg: "#1a1a19", border: "#c49b45", title: "#e0bb68", price: "#f3eee2", numBg: "#c49b45", numFg: "#1a1a19", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v03", label: "V03 (WA 212) · Crem Cartonaș Rame", shape: "rect",  bg: "#ede3ce", border: "#2a2622", title: "#1e1b18", price: "#1e1b18", numBg: "#2a2622", numFg: "#ede3ce", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v04", label: "V04 (WA 213) · Alb Curat Minimalist", shape: "rect", bg: "#faf9f5", border: "#c9c4b8", title: "#1c1c1a", price: "#1c1c1a", numBg: "#1c1c1a", numFg: "#faf9f5", titleFont: "Oswald", priceFont: "Oswald" },
-    { key: "v05", label: "V05 (WA 214) · Medalion Rotund Crem", shape: "circle", bg: "#f5f0e4", border: "#c49c48", title: "#231e16", price: "#8f651d", numBg: "#c49c48", numFg: "#ffffff", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v06", label: "V06 (WA 215) · Negru Arcadă & Auriu", shape: "arch", bg: "#141414", border: "#d1a74f", title: "#f2ece0", price: "#e3bc66", numBg: "#d1a74f", numFg: "#141414", titleFont: "Cinzel", priceFont: "Cinzel" },
-    { key: "v07", label: "V07 (WA 216) · Negru Sus / Crem Jos", shape: "split", topBg: "#151618", botBg: "#f3ede0", border: "#c89e4c", title: "#181510", price: "#181510", numBg: "#181510", numFg: "#f3ede0", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v08", label: "V08 (WA 217) · Alb Sus / Negru Jos", shape: "split", topBg: "#ffffff", botBg: "#171717", border: "#d2ab58", title: "#f5efe0", price: "#e5bf6e", numBg: "#d2ab58", numFg: "#171717", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v09", label: "V09 (WA 218) · Negru & Crem Serif", shape: "rect",  bg: "#16181a", border: "#c9a252", title: "#f5efe2", price: "#d9b462", numBg: "#c9a252", numFg: "#16181a", titleFont: "Instrument Serif", priceFont: "Cinzel" },
-    { key: "v10", label: "V10 (WA 219) · Crem Vintage Sepia", shape: "rect",  bg: "#ece1c9", border: "#3a2e21", title: "#2b2015", price: "#5a3d1e", numBg: "#3a2e21", numFg: "#ece1c9", titleFont: "Cinzel", priceFont: "Cinzel" },
-    { key: "v11", label: "V11 (WA 220) · Negru & Smarald", shape: "rect",     bg: "#131b17", border: "#4d7d5e", title: "#efeadd", price: "#d7b56a", numBg: "#4d7d5e", numFg: "#ffffff", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v12", label: "V12 (WA 221) · Medalion Rotund Negru", shape: "circle", bg: "#151515", border: "#d4aa52", title: "#f2d28b", price: "#ffffff", numBg: "#d4aa52", numFg: "#151515", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v13", label: "V13 (WA 222) · Ivory & Auriu Dublu", shape: "rect", bg: "#f6f2e7", border: "#c29843", title: "#221c14", price: "#966d20", numBg: "#c29843", numFg: "#ffffff", titleFont: "Cinzel", priceFont: "Cinzel" },
-    { key: "v14", label: "V14 (WA 223) · Crem & Burgund", shape: "rect",      bg: "#f4efe2", border: "#6c2128", title: "#4e161c", price: "#6c2128", numBg: "#6c2128", numFg: "#f4efe2", titleFont: "Instrument Serif", priceFont: "Cinzel" },
-    { key: "v15", label: "V15 (WA 224) · Negru & Cupru Craft", shape: "rect", bg: "#171615", border: "#d17e36", title: "#f0c896", price: "#f7f1e6", numBg: "#d17e36", numFg: "#171615", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v16", label: "V16 (WA 225) · Slate & Bronz Modern", shape: "rect", bg: "#1b1e23", border: "#b8894a", title: "#f0e8d8", price: "#e0b66d", numBg: "#b8894a", numFg: "#1b1e23", titleFont: "Oswald", priceFont: "Oswald" },
-    { key: "v17", label: "V17 (WA 226) · Negru & Auriu GYM", shape: "rect",  bg: "#151618", border: "#c89e4c", title: "#e5bf6e", price: "#f5efe2", numBg: "#c89e4c", numFg: "#151618", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v18", label: "V18 (WA 227) · Monocrom Auriu Unit", shape: "rect", bg: "#14110e", border: "#c8963e", title: "#e8b95c", price: "#e8b95c", numBg: "#c8963e", numFg: "#14110e", titleFont: "Oswald", priceFont: "Cinzel", monoGold: true },
-    { key: "v19", label: "V19 (WA 228) · Negru & Alb/Auriu", shape: "rect",  bg: "#121315", border: "#e3b857", title: "#ffffff", price: "#e3b857", numBg: "#e3b857", numFg: "#121315", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v20", label: "V20 (WA 229) · Negru & Argintiu", shape: "rect",   bg: "#191b1e", border: "#b8bfc9", title: "#f2f4f7", price: "#d7dce3", numBg: "#e2e6ec", numFg: "#191b1e", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v21", label: "V21 (WA 230) · Crem Curat & Auriu", shape: "rect", bg: "#f2ede0", border: "#b78e42", title: "#1e1a15", price: "#2a231b", numBg: "#b78e42", numFg: "#fffaf0", titleFont: "Oswald", priceFont: "Cinzel" },
-    { key: "v22", label: "V22 · Stil Site GYM BEER (v5)", shape: "rect",     bg: "#f7f6f2", border: "#b88428", title: "#181715", price: "#9c6d1b", numBg: "#181715", numFg: "#f7f6f2", titleFont: "Instrument Serif", priceFont: "Oswald", siteTag: true }
+    { key: "actual",   label: "0 · Actual (Acum pe perete)" },
+    { key: "style_01", label: "Stil 01 · Crem 3 Stele & Auriu",      by: 270, br: 126, ty: 455, py: 538, ny: 656, tCol: "#231c13", pCol: "#1f1810", nCol: "#1f1810", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_02", label: "Stil 02 · Negru Mat & Hamei Auriu",   by: 228, br: 132, ty: 422, py: 505, ny: 632, tCol: "#e6c373", pCol: "#f4efe2", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_03", label: "Stil 03 · Pergament Vintage & Hamei", by: 235, br: 128, ty: 432, py: 518, ny: 630, tCol: "#261d12", pCol: "#261d12", nCol: "#261d12", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_04", label: "Stil 04 · Scut Regal Bleumarin",      by: 280, br: 122, ty: 465, py: 595, ny: 0,   tCol: "#1d2430", pCol: "#1d2430", nCol: "#1d2430", tFont: "Cinzel", pFont: "Oswald" },
+    { key: "style_05", label: "Stil 05 · Medalion 3D Auriu pe Alb",  by: 215, br: 108, ty: 435, py: 525, ny: 0,   tCol: "#1d1a16", pCol: "#8a621c", nCol: "#1d1a16", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_06", label: "Stil 06 · Negru Decupat & Auriu",     by: 242, br: 132, ty: 440, py: 528, ny: 634, tCol: "#f2ece0", pCol: "#e6c373", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_07", label: "Stil 07 · Crem Minimalist & Auriu",   by: 245, br: 134, ty: 445, py: 532, ny: 636, tCol: "#181715", pCol: "#181715", nCol: "#f5efe0", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_08", label: "Stil 08 · Split Crem & Muștar Auriu", by: 222, br: 130, ty: 495, py: 588, ny: 0,   tCol: "#1a150e", pCol: "#1a150e", nCol: "#1a150e", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_09", label: "Stil 09 · Negru Mat & Cerc Auriu",    by: 225, br: 134, ty: 432, py: 520, ny: 638, tCol: "#f4efe2", pCol: "#e5bf6e", nCol: "#161616", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_10", label: "Stil 10 · Pergament Deschis & Hamei", by: 238, br: 130, ty: 440, py: 530, ny: 642, tCol: "#1d221c", pCol: "#1d221c", nCol: "#f3ead8", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_11", label: "Stil 11 · Espresso & Casetă Preț",    by: 245, br: 134, ty: 462, py: 598, ny: 0,   tCol: "#f0e6d2", pCol: "#e5bf6e", nCol: "#e5bf6e", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_12", label: "Stil 12 · Oval Crem & Hamei Verde",   by: 245, br: 126, ty: 445, py: 535, ny: 0,   tCol: "#14261c", pCol: "#14261c", nCol: "#14261c", tFont: "Instrument Serif", pFont: "Cinzel" },
+    { key: "style_13", label: "Stil 13 · Scut Baroc Auriu pe Crem",  by: 258, br: 122, ty: 452, py: 542, ny: 0,   tCol: "#261d12", pCol: "#8a621c", nCol: "#261d12", tFont: "Cinzel", pFont: "Cinzel" },
+    { key: "style_14", label: "Stil 14 · Negru & Bandă Crem",        by: 185, br: 108, ty: 428, py: 545, ny: 642, tCol: "#181715", pCol: "#f4efe2", nCol: "#181715", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_15", label: "Stil 15 · Espresso Monocrom Auriu",   by: 225, br: 134, ty: 492, py: 592, ny: 0,   tCol: "#e8b95c", pCol: "#e8b95c", nCol: "#e8b95c", tFont: "Oswald", pFont: "Cinzel", monoGold: true }
   ];
 
   let currentWall = "buiucani";
-  let styleIdx = 17; // Start on V17 (WA 226) clean Obsidian & Gold
+  let styleIdx = 1; // Start on Stil 01 (Flow 2K frame!)
 
   const selectEl = document.getElementById("style-select");
   const counterEl = document.getElementById("style-counter");
@@ -272,6 +263,7 @@
 
   const badgeCache = {};
   const actualCache = {};
+  const frameCache = {};
   const cardEntries = [];
 
   const wrap = document.getElementById("canvas-wrap");
@@ -289,11 +281,11 @@
   const camState = { yaw: 0.0, pitch: 0.04, dist: 9.4, tx: 0, ty: 0.35 };
   const goalCam = { ...camState };
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.88));
-  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.12);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.1);
   keyLight.position.set(3, 6, 8);
   scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(0xd8e4ff, 0.38);
+  const fillLight = new THREE.DirectionalLight(0xd8e4ff, 0.35);
   fillLight.position.set(-5, 2, 5);
   scene.add(fillLight);
 
@@ -355,25 +347,6 @@
     return grp;
   }
 
-  function drawShapeClip(ctx, shape, VW, VH, pad) {
-    ctx.beginPath();
-    if (shape === "arch") {
-      const r = (VW - pad * 2) / 2;
-      const topY = pad + r;
-      ctx.moveTo(pad, VH - pad);
-      ctx.lineTo(pad, topY);
-      ctx.arc(VW / 2, topY, r, Math.PI, 0, false);
-      ctx.lineTo(VW - pad, VH - pad);
-      ctx.closePath();
-    } else if (shape === "circle") {
-      const rad = Math.min(VW, VH) / 2 - pad;
-      ctx.arc(VW / 2, VH / 2, rad, 0, Math.PI * 2);
-      ctx.closePath();
-    } else {
-      ctx.rect(pad, pad, VW - pad * 2, VH - pad * 2);
-    }
-  }
-
   function drawBadge(ctx, badge, cx, cy, br, monoGold) {
     if (!badge || !badge.complete || badge.naturalWidth === 0) return;
     ctx.save();
@@ -423,161 +396,66 @@
       return;
     }
 
+    // 1. Draw the REAL 2K Google Flow card frame!
+    const fr = frameCache[st.key];
+    if (fr && fr.complete && fr.naturalWidth > 0) {
+      ctx.drawImage(fr, 0, 0, VW, VH);
+    }
+
+    // 2. Centered circular brand emblem
     const badge = badgeCache[item.slug];
+    drawBadge(ctx, badge, VW / 2, st.by, st.br, st.monoGold);
 
-    if (st.shape === "circle") {
-      // Pure circular medallion floating cleanly on the wall
-      const cy = VH / 2, rad = 242;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(VW / 2, cy, rad, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.fillStyle = st.bg;
-      ctx.fill();
-      ctx.clip();
-
-      drawBadge(ctx, badge, VW / 2, cy - 58, 122, st.monoGold);
-      ctx.strokeStyle = st.border;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(VW / 2, cy - 58, 123, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = st.title;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const up = item.name.toUpperCase();
-      ctx.font = `700 ${up.length > 15 ? 30 : 35}px "${st.titleFont}", sans-serif`;
-      ctx.fillText(up, VW / 2, cy + 102, 330);
-
-      ctx.fillStyle = st.price;
-      ctx.font = `700 42px "${st.priceFont}", serif`;
-      ctx.fillText(item.price, VW / 2, cy + 158);
-
-      ctx.fillStyle = st.numBg;
-      ctx.beginPath();
-      ctx.arc(VW / 2, cy + 206, 17, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = st.numFg;
-      ctx.font = `700 17px "Inter", sans-serif`;
-      ctx.fillText(String(item.n), VW / 2, cy + 207);
-      ctx.restore();
-
-      // Crisp double outer ring
-      ctx.strokeStyle = st.border;
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.arc(VW / 2, cy, rad - 3, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(VW / 2, cy, rad - 13, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-      return;
-    }
-
-    // Rect, Arch, or Split
-    ctx.save();
-    drawShapeClip(ctx, st.shape, VW, VH, 4);
-    ctx.clip();
-
-    if (st.shape === "split") {
-      ctx.fillStyle = st.topBg;
-      ctx.fillRect(0, 0, VW, 420);
-      ctx.fillStyle = st.botBg;
-      ctx.fillRect(0, 420, VW, VH - 420);
-    } else {
-      ctx.fillStyle = st.bg;
-      ctx.fillRect(0, 0, VW, VH);
-    }
-    ctx.restore();
-
-    // Outer & inner hairline frames
-    ctx.strokeStyle = st.border;
-    ctx.lineWidth = 5;
-    drawShapeClip(ctx, st.shape, VW, VH, 14);
-    ctx.stroke();
-    ctx.lineWidth = 1.5;
-    ctx.globalAlpha = 0.45;
-    drawShapeClip(ctx, st.shape, VW, VH, 24);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    if (st.siteTag) {
-      ctx.fillStyle = st.border;
-      ctx.font = `700 13px "Inter", sans-serif`;
-      ctx.textAlign = "center";
-      ctx.fillText("GYM BEER · BERE VIE", VW / 2, 54);
-    }
-
-    const bCy = st.shape === "split" ? 215 : 242;
-    const bR = st.shape === "split" ? 148 : 150;
-    drawBadge(ctx, badge, VW / 2, bCy, bR, st.monoGold);
-    ctx.strokeStyle = st.border;
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(VW / 2, bCy, bR + 2, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = st.title;
+    // 3. Unified beer title
+    ctx.fillStyle = st.tCol;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const isSerif = st.titleFont === "Instrument Serif" || st.titleFont === "Cinzel";
-    const labelTxt = st.titleFont === "Instrument Serif" ? item.name : item.name.toUpperCase();
-    const baseSz = st.titleFont === "Instrument Serif" ? 56 : 48;
-    const fSize = labelTxt.length > 16 ? baseSz - 10 : (labelTxt.length > 13 ? baseSz - 5 : baseSz);
-    ctx.font = `${isSerif ? 600 : 700} ${fSize}px "${st.titleFont}", Georgia, serif`;
-    ctx.fillText(labelTxt, VW / 2, 474, VW - 74);
+    const isSerif = st.tFont === "Instrument Serif" || st.tFont === "Cinzel";
+    const labelTxt = st.tFont === "Instrument Serif" ? item.name : item.name.toUpperCase();
+    const baseSz = st.tFont === "Instrument Serif" ? 48 : 42;
+    const fSize = labelTxt.length > 16 ? baseSz - 9 : (labelTxt.length > 13 ? baseSz - 4 : baseSz);
+    ctx.font = `${isSerif ? 600 : 700} ${fSize}px "${st.tFont}", Georgia, serif`;
+    ctx.fillText(labelTxt, VW / 2, st.ty, VW - 110);
 
-    if (st.shape !== "split") {
-      ctx.strokeStyle = st.border;
-      ctx.globalAlpha = 0.5;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(VW * 0.24, 524);
-      ctx.lineTo(VW * 0.76, 524);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
+    // 4. Clean price ("XX lei")
+    ctx.fillStyle = st.pCol;
+    ctx.font = `700 50px "${st.pFont}", Georgia, serif`;
+    ctx.fillText(item.price, VW / 2, st.py);
+
+    // 5. Tap number inside the Flow frame's built-in circle (if present)
+    if (st.ny > 0) {
+      ctx.fillStyle = st.nCol;
+      ctx.font = `700 22px "Inter", sans-serif`;
+      ctx.fillText(String(item.n), VW / 2, st.ny);
     }
-
-    ctx.fillStyle = st.price;
-    ctx.font = `700 58px "${st.priceFont}", Georgia, serif`;
-    ctx.fillText(item.price, VW / 2, 590);
-
-    ctx.fillStyle = st.numBg;
-    ctx.beginPath();
-    ctx.arc(VW / 2, 658, 21, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = st.numFg;
-    ctx.font = `700 20px "Inter", sans-serif`;
-    ctx.fillText(String(item.n), VW / 2, 659);
     ctx.restore();
   }
 
-  function loadImage(map, slug, url, onDone) {
-    if (map[slug]) {
-      if (map[slug].complete) onDone();
+  function loadImage(map, key, url, onDone) {
+    if (map[key]) {
+      if (map[key].complete) onDone();
       return;
     }
     const img = new Image();
     img.onload = onDone;
     img.src = url;
-    map[slug] = img;
+    map[key] = img;
   }
 
   function refreshCard(entry) {
     const st = STYLES[styleIdx];
     renderCardCanvas(entry.canvas, entry.item, st);
     entry.tex.needsUpdate = true;
-    // Hide square 3D frame when shape is circle or arch so silhouette floats cleanly
-    entry.frame.visible = (st.shape !== "circle" && st.shape !== "arch");
   }
 
   function applyStyleIndex(newIdx) {
     styleIdx = (newIdx + STYLES.length) % STYLES.length;
     selectEl.value = String(styleIdx);
     counterEl.textContent = `${styleIdx + 1} / ${STYLES.length}`;
+    const st = STYLES[styleIdx];
+    if (st.key !== "actual") {
+      loadImage(frameCache, st.key, `frames/${st.key}.webp`, () => cardEntries.forEach(refreshCard));
+    }
     cardEntries.forEach(refreshCard);
   }
 
@@ -626,22 +504,15 @@
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-        const frame = new THREE.Mesh(
-          new THREE.BoxGeometry(cardW + 0.03, cardH + 0.03, 0.025),
-          new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.5 })
-        );
-        frame.position.set(x, yCard, -0.01);
-        wallGroup.add(frame);
-
         const card = new THREE.Mesh(
           new THREE.PlaneGeometry(cardW, cardH),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, transparent: true, alphaTest: 0.05 })
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, transparent: true, alphaTest: 0.05 })
         );
-        card.position.set(x, yCard, 0.006);
+        card.position.set(x, yCard, 0.01);
         card.userData = { item };
         wallGroup.add(card);
 
-        const entry = { mesh: card, frame, item, tex, canvas };
+        const entry = { mesh: card, item, tex, canvas };
         cardEntries.push(entry);
 
         loadImage(badgeCache, item.slug, `badges/${item.slug}.webp`, () => refreshCard(entry));
@@ -652,12 +523,12 @@
     }
 
     if (mode === "buiucani") {
-      addRow(BUIUCANI_TOP,    1.45,  0.80, 0.54, 0.76, 0.65);
-      addRow(BUIUCANI_BOTTOM, -0.25, -0.90, 0.52, 0.73, 0.61);
-      document.getElementById("wall-subtitle").textContent = "Stand Buiucani · 29 poziții (13 sus + 16 jos) în ordinea reală";
+      addRow(BUIUCANI_TOP,    1.45,  0.80, 0.56, 0.79, 0.65);
+      addRow(BUIUCANI_BOTTOM, -0.25, -0.90, 0.54, 0.76, 0.61);
+      document.getElementById("wall-subtitle").textContent = "Stand Buiucani · 29 poziții · 15 stiluri Google Flow 2K";
     } else {
-      addRow(BOTANICA_FRAMES, 0.70, 0.00, 0.58, 0.82, 0.66);
-      document.getElementById("wall-subtitle").textContent = "Stand Botanica · 13 rame craft & vin la draft + LED cald";
+      addRow(BOTANICA_FRAMES, 0.70, 0.00, 0.60, 0.84, 0.66);
+      document.getElementById("wall-subtitle").textContent = "Stand Botanica · 13 rame craft & vin + LED cald";
     }
   }
 
