@@ -24,10 +24,10 @@
   }
   .hud-card {
     pointer-events: auto;
-    background: rgba(18, 19, 22, 0.86);
+    background: rgba(18, 19, 22, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(214, 174, 90, 0.28);
+    border: 1px solid rgba(214, 174, 90, 0.3);
     border-radius: 14px;
     padding: 8px 14px;
     display: flex; align-items: center; gap: 10px;
@@ -48,44 +48,55 @@
     transition: all 0.15s ease;
     white-space: nowrap;
   }
-  .btn:hover { background: rgba(214, 174, 90, 0.18); border-color: rgba(214, 174, 90, 0.6); }
+  .btn:hover { background: rgba(214, 174, 90, 0.2); border-color: rgba(214, 174, 90, 0.65); }
   .btn.active { background: #d6ae5a; color: #141416; border-color: #d6ae5a; }
   .btn-zoom { min-width: 32px; font-size: 15px; font-weight: 700; padding: 5px 10px; }
 
   .hud-bottom {
     position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 10;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
     pointer-events: none;
   }
-  .style-bar {
+  .style-switcher {
     pointer-events: auto;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    background: rgba(18, 19, 22, 0.90);
+    background: rgba(18, 19, 22, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(214, 174, 90, 0.35);
+    border: 1px solid rgba(214, 174, 90, 0.42);
     border-radius: 16px;
-    padding: 8px 10px;
-    display: flex; align-items: center; gap: 7px;
+    padding: 7px 10px;
+    display: flex; align-items: center; gap: 8px;
+    max-width: 100%;
   }
-  .style-pill {
-    display: flex; align-items: center; gap: 7px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.05);
-    color: #eee;
-    padding: 7px 11px;
-    border-radius: 11px;
-    font-size: 12px;
+  .arrow-btn {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid rgba(214, 174, 90, 0.45);
+    background: rgba(214, 174, 90, 0.14);
+    color: #f3d284;
+    font-size: 18px; font-weight: 700;
+    cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+  .arrow-btn:hover { background: #d6ae5a; color: #141416; }
+  .style-select {
+    appearance: none;
+    background: rgba(255,255,255,0.06);
+    color: #f4f1ea;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
     font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    min-width: 240px;
+    max-width: 60vw;
     cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
+    text-align: center;
   }
-  .style-pill:hover { border-color: #d6ae5a; }
-  .style-pill.active { background: #d6ae5a; color: #151517; border-color: #d6ae5a; }
-  .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); display: inline-block; flex-shrink: 0; }
+  .style-select option { background: #18191d; color: #f4f1ea; }
+  .style-badge {
+    font-size: 11px; color: #d6ae5a; font-weight: 700; padding: 0 4px; white-space: nowrap;
+  }
 
   .hint { font-size: 11px; color: rgba(244,241,234,0.70); background: rgba(0,0,0,0.58); padding: 4px 11px; border-radius: 99px; pointer-events: none; text-align: center; }
 
@@ -100,7 +111,7 @@
     background: #18191d; border: 1px solid rgba(214,174,90,0.45); border-radius: 18px;
     padding: 18px; max-width: 400px; width: 100%; text-align: center; position: relative;
   }
-  .modal-box canvas { width: 280px; height: auto; border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .modal-box canvas { width: 280px; height: auto; border-radius: 8px; }
   .modal-meta { margin-top: 12px; font-size: 13px; color: #cfd3da; }
   .modal-meta strong { color: #e8c373; font-size: 16px; display: block; margin-bottom: 4px; }
   .modal-close {
@@ -113,6 +124,7 @@
     .hud-title h1 { font-size: 14px; }
     .btn { padding: 5px 8px; font-size: 11px; }
     .cam-presets { display: none; }
+    .style-select { min-width: 170px; font-size: 12px; padding: 7px 10px; }
   }
 </style>
 </head>
@@ -148,39 +160,13 @@
   </header>
 
   <footer class="hud-bottom">
-    <div class="style-bar" id="style-bar">
-      <button class="style-pill" data-style="actual">
-        <span class="swatch" style="background:linear-gradient(135deg,#666,#222)"></span>0 · Actual
-      </button>
-      <button class="style-pill active" data-style="s1">
-        <span class="swatch" style="background:#161616;border-color:#d6ae5a"></span>1 · Negru &amp; Auriu
-      </button>
-      <button class="style-pill" data-style="s2">
-        <span class="swatch" style="background:#f3efe4;border-color:#b69146"></span>2 · Crem Vintage
-      </button>
-      <button class="style-pill" data-style="s3">
-        <span class="swatch" style="background:#f7f6f2;border-color:#b88428"></span>3 · Stil Site GYM BEER
-      </button>
-      <button class="style-pill" data-style="s4">
-        <span class="swatch" style="background:#1c1d20;border-color:#d8dce2"></span>4 · Negru &amp; Argintiu
-      </button>
-      <button class="style-pill" data-style="s5">
-        <span class="swatch" style="background:linear-gradient(135deg,#d6ae5a,#3a2a12)"></span>5 · Monocrom Auriu
-      </button>
-      <button class="style-pill" data-style="s6">
-        <span class="swatch" style="background:#11241d;border-color:#cf8646"></span>6 · Smarald &amp; Cupru
-      </button>
-      <button class="style-pill" data-style="s7">
-        <span class="swatch" style="background:#121b2c;border-color:#d8ae58"></span>7 · Bleumarin &amp; Auriu
-      </button>
-      <button class="style-pill" data-style="s8">
-        <span class="swatch" style="background:#3b151c;border-color:#f3ead8"></span>8 · Burgund &amp; Crem
-      </button>
-      <button class="style-pill" data-style="s9">
-        <span class="swatch" style="background:#ffffff;border-color:#181715"></span>9 · Alb Minimalist
-      </button>
+    <div class="style-switcher">
+      <button class="arrow-btn" id="prev-style" aria-label="Stilul anterior">&lt;</button>
+      <select class="style-select" id="style-select" aria-label="Alege stilul de etichetă"></select>
+      <span class="style-badge" id="style-counter">2 / 23</span>
+      <button class="arrow-btn" id="next-style" aria-label="Stilul următor">&gt;</button>
     </div>
-    <div class="hint">Scroll sau + / − pentru zoom aproape · Trage stânga pentru rotire/mutare · Click dreapta sau Shift+drag pentru pan · Click pe etichetă pentru mărire</div>
+    <div class="hint">Folosește &lt; &gt; (sau tastele [ / ]) pentru toate cele 23 de versiuni · Scroll / + − pentru zoom aproape · Click pe etichetă</div>
   </footer>
 
   <div id="modal">
@@ -245,20 +231,44 @@
     { n: 13, name: "Maurt Spumos",        price: "36 lei", slug: "maurt-vin-spumos-muscat" }
   ];
 
-  const STYLES = {
-    s1: { label: "1 · Negru & Auriu",        bg: "#151618", border: "#c89e4c", title: "#e5bf6e", price: "#f5efe2", numBg: "#c89e4c", numFg: "#151618", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
-    s2: { label: "2 · Crem Vintage",         bg: "#f2ede0", border: "#b78e42", title: "#1e1a15", price: "#2a231b", numBg: "#b78e42", numFg: "#fffaf0", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
-    s3: { label: "3 · Stil Site GYM BEER",   bg: "#f7f6f2", border: "#b88428", title: "#181715", price: "#9c6d1b", numBg: "#181715", numFg: "#f7f6f2", titleFont: "Instrument Serif", priceFont: "Oswald", monoGold: false, siteTag: true },
-    s4: { label: "4 · Negru & Argintiu",     bg: "#191b1e", border: "#b8bfc9", title: "#f2f4f7", price: "#d7dce3", numBg: "#e2e6ec", numFg: "#191b1e", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
-    s5: { label: "5 · Monocrom Auriu",       bg: "#14110e", border: "#c8963e", title: "#e8b95c", price: "#e8b95c", numBg: "#c8963e", numFg: "#14110e", titleFont: "Oswald", priceFont: "Cinzel", monoGold: true  },
-    s6: { label: "6 · Smarald & Cupru",      bg: "#11241d", border: "#cf8646", title: "#f2dec4", price: "#e6a265", numBg: "#cf8646", numFg: "#11241d", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
-    s7: { label: "7 · Bleumarin & Auriu",    bg: "#121b2c", border: "#d8ae58", title: "#f5ebd6", price: "#e8c374", numBg: "#d8ae58", numFg: "#121b2c", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
-    s8: { label: "8 · Burgund & Crem",       bg: "#3b151c", border: "#d6b47a", title: "#f7efe0", price: "#ecd4a4", numBg: "#f3ead8", numFg: "#3b151c", titleFont: "Instrument Serif", priceFont: "Cinzel", monoGold: false },
-    s9: { label: "9 · Alb Minimalist",       bg: "#ffffff", border: "#181715", title: "#181715", price: "#181715", numBg: "#181715", numFg: "#ffffff", titleFont: "Oswald", priceFont: "Oswald", monoGold: false }
-  };
+  // All 23 modes: Actual + all 21 WhatsApp concepts (00000210..00000230) + Site v5 theme
+  const STYLES = [
+    { key: "actual", label: "0 · Actual (Acum pe perete)", shape: "rect" },
+    { key: "v01", label: "V01 (WA 210) · Crem Auriu Arcadă", shape: "arch",   bg: "#f4eedc", border: "#b88b36", title: "#3a2b16", price: "#2a1f10", numBg: "#b88b36", numFg: "#fffaf0", titleFont: "Cinzel", priceFont: "Cinzel" },
+    { key: "v02", label: "V02 (WA 211) · Negru & Auriu Clasic", shape: "rect", bg: "#1a1a19", border: "#c49b45", title: "#e0bb68", price: "#f3eee2", numBg: "#c49b45", numFg: "#1a1a19", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v03", label: "V03 (WA 212) · Crem Cartonaș Rame", shape: "rect",  bg: "#ede3ce", border: "#2a2622", title: "#1e1b18", price: "#1e1b18", numBg: "#2a2622", numFg: "#ede3ce", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v04", label: "V04 (WA 213) · Alb Curat Minimalist", shape: "rect", bg: "#faf9f5", border: "#c9c4b8", title: "#1c1c1a", price: "#1c1c1a", numBg: "#1c1c1a", numFg: "#faf9f5", titleFont: "Oswald", priceFont: "Oswald" },
+    { key: "v05", label: "V05 (WA 214) · Medalion Rotund Crem", shape: "circle", bg: "#f5f0e4", border: "#c49c48", title: "#231e16", price: "#8f651d", numBg: "#c49c48", numFg: "#ffffff", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v06", label: "V06 (WA 215) · Negru Arcadă & Auriu", shape: "arch", bg: "#141414", border: "#d1a74f", title: "#f2ece0", price: "#e3bc66", numBg: "#d1a74f", numFg: "#141414", titleFont: "Cinzel", priceFont: "Cinzel" },
+    { key: "v07", label: "V07 (WA 216) · Negru Sus / Crem Jos", shape: "split", topBg: "#151618", botBg: "#f3ede0", border: "#c89e4c", title: "#181510", price: "#181510", numBg: "#181510", numFg: "#f3ede0", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v08", label: "V08 (WA 217) · Alb Sus / Negru Jos", shape: "split", topBg: "#ffffff", botBg: "#171717", border: "#d2ab58", title: "#f5efe0", price: "#e5bf6e", numBg: "#d2ab58", numFg: "#171717", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v09", label: "V09 (WA 218) · Negru & Crem Serif", shape: "rect",  bg: "#16181a", border: "#c9a252", title: "#f5efe2", price: "#d9b462", numBg: "#c9a252", numFg: "#16181a", titleFont: "Instrument Serif", priceFont: "Cinzel" },
+    { key: "v10", label: "V10 (WA 219) · Crem Vintage Sepia", shape: "rect",  bg: "#ece1c9", border: "#3a2e21", title: "#2b2015", price: "#5a3d1e", numBg: "#3a2e21", numFg: "#ece1c9", titleFont: "Cinzel", priceFont: "Cinzel" },
+    { key: "v11", label: "V11 (WA 220) · Negru & Smarald", shape: "rect",     bg: "#131b17", border: "#4d7d5e", title: "#efeadd", price: "#d7b56a", numBg: "#4d7d5e", numFg: "#ffffff", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v12", label: "V12 (WA 221) · Medalion Rotund Negru", shape: "circle", bg: "#151515", border: "#d4aa52", title: "#f2d28b", price: "#ffffff", numBg: "#d4aa52", numFg: "#151515", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v13", label: "V13 (WA 222) · Ivory & Auriu Dublu", shape: "rect", bg: "#f6f2e7", border: "#c29843", title: "#221c14", price: "#966d20", numBg: "#c29843", numFg: "#ffffff", titleFont: "Cinzel", priceFont: "Cinzel" },
+    { key: "v14", label: "V14 (WA 223) · Crem & Burgund", shape: "rect",      bg: "#f4efe2", border: "#6c2128", title: "#4e161c", price: "#6c2128", numBg: "#6c2128", numFg: "#f4efe2", titleFont: "Instrument Serif", priceFont: "Cinzel" },
+    { key: "v15", label: "V15 (WA 224) · Negru & Cupru Craft", shape: "rect", bg: "#171615", border: "#d17e36", title: "#f0c896", price: "#f7f1e6", numBg: "#d17e36", numFg: "#171615", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v16", label: "V16 (WA 225) · Slate & Bronz Modern", shape: "rect", bg: "#1b1e23", border: "#b8894a", title: "#f0e8d8", price: "#e0b66d", numBg: "#b8894a", numFg: "#1b1e23", titleFont: "Oswald", priceFont: "Oswald" },
+    { key: "v17", label: "V17 (WA 226) · Negru & Auriu GYM", shape: "rect",  bg: "#151618", border: "#c89e4c", title: "#e5bf6e", price: "#f5efe2", numBg: "#c89e4c", numFg: "#151618", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v18", label: "V18 (WA 227) · Monocrom Auriu Unit", shape: "rect", bg: "#14110e", border: "#c8963e", title: "#e8b95c", price: "#e8b95c", numBg: "#c8963e", numFg: "#14110e", titleFont: "Oswald", priceFont: "Cinzel", monoGold: true },
+    { key: "v19", label: "V19 (WA 228) · Negru & Alb/Auriu", shape: "rect",  bg: "#121315", border: "#e3b857", title: "#ffffff", price: "#e3b857", numBg: "#e3b857", numFg: "#121315", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v20", label: "V20 (WA 229) · Negru & Argintiu", shape: "rect",   bg: "#191b1e", border: "#b8bfc9", title: "#f2f4f7", price: "#d7dce3", numBg: "#e2e6ec", numFg: "#191b1e", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v21", label: "V21 (WA 230) · Crem Curat & Auriu", shape: "rect", bg: "#f2ede0", border: "#b78e42", title: "#1e1a15", price: "#2a231b", numBg: "#b78e42", numFg: "#fffaf0", titleFont: "Oswald", priceFont: "Cinzel" },
+    { key: "v22", label: "V22 · Stil Site GYM BEER (v5)", shape: "rect",     bg: "#f7f6f2", border: "#b88428", title: "#181715", price: "#9c6d1b", numBg: "#181715", numFg: "#f7f6f2", titleFont: "Instrument Serif", priceFont: "Oswald", siteTag: true }
+  ];
 
   let currentWall = "buiucani";
-  let currentStyle = "s1";
+  let styleIdx = 17; // Start on V17 (WA 226) clean Obsidian & Gold
+
+  const selectEl = document.getElementById("style-select");
+  const counterEl = document.getElementById("style-counter");
+  STYLES.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = s.label;
+    selectEl.appendChild(opt);
+  });
 
   const badgeCache = {};
   const actualCache = {};
@@ -326,21 +336,17 @@
     const body = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.25, 0.13), matDark);
     body.position.set(0, 0, 0.08);
     grp.add(body);
-
     const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, 0.14, 12), matDark);
     nozzle.position.set(0, -0.17, 0.10);
     grp.add(nozzle);
-
     const lever = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.13, 0.03), matDark);
     lever.position.set(0, 0.17, 0.11);
     lever.rotation.x = 0.22;
     grp.add(lever);
-
     const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.04, 10), matChrome);
     lock.rotation.x = Math.PI / 2;
     lock.position.set(0, 0.04, 0.15);
     grp.add(lock);
-
     const valve = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), matRed);
     valve.position.set(0.06, -0.05, 0.10);
     grp.add(valve);
@@ -349,8 +355,54 @@
     return grp;
   }
 
-  // High-res 768x1080 canvas so zoomed-in inspection stays razor-sharp
-  function renderCardCanvas(canvas, item, styleKey) {
+  function drawShapeClip(ctx, shape, VW, VH, pad) {
+    ctx.beginPath();
+    if (shape === "arch") {
+      const r = (VW - pad * 2) / 2;
+      const topY = pad + r;
+      ctx.moveTo(pad, VH - pad);
+      ctx.lineTo(pad, topY);
+      ctx.arc(VW / 2, topY, r, Math.PI, 0, false);
+      ctx.lineTo(VW - pad, VH - pad);
+      ctx.closePath();
+    } else if (shape === "circle") {
+      const rad = Math.min(VW, VH) / 2 - pad;
+      ctx.arc(VW / 2, VH / 2, rad, 0, Math.PI * 2);
+      ctx.closePath();
+    } else {
+      ctx.rect(pad, pad, VW - pad * 2, VH - pad * 2);
+    }
+  }
+
+  function drawBadge(ctx, badge, cx, cy, br, monoGold) {
+    if (!badge || !badge.complete || badge.naturalWidth === 0) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, br, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    if (monoGold) {
+      const tc = document.createElement("canvas");
+      tc.width = br * 2; tc.height = br * 2;
+      const tctx = tc.getContext("2d");
+      tctx.drawImage(badge, 0, 0, br * 2, br * 2);
+      const imgd = tctx.getImageData(0, 0, br * 2, br * 2);
+      const d = imgd.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2]) / 255;
+        d[i]   = Math.round(28 + lum * 218);
+        d[i+1] = Math.round(20 + lum * 165);
+        d[i+2] = Math.round(12 + lum * 78);
+      }
+      tctx.putImageData(imgd, 0, 0);
+      ctx.drawImage(tc, cx - br, cy - br);
+    } else {
+      ctx.drawImage(badge, cx - br, cy - br, br * 2, br * 2);
+    }
+    ctx.restore();
+  }
+
+  function renderCardCanvas(canvas, item, st) {
     const ctx = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
     ctx.save();
@@ -358,7 +410,7 @@
     ctx.scale(W / 512, H / 720);
 
     const VW = 512, VH = 720;
-    if (styleKey === "actual") {
+    if (st.key === "actual") {
       const act = actualCache[item.slug];
       ctx.fillStyle = "#181818";
       ctx.fillRect(0, 0, VW, VH);
@@ -371,16 +423,85 @@
       return;
     }
 
-    const st = STYLES[styleKey];
-    ctx.fillStyle = st.bg;
-    ctx.fillRect(0, 0, VW, VH);
+    const badge = badgeCache[item.slug];
 
+    if (st.shape === "circle") {
+      // Pure circular medallion floating cleanly on the wall
+      const cy = VH / 2, rad = 242;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(VW / 2, cy, rad, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.fillStyle = st.bg;
+      ctx.fill();
+      ctx.clip();
+
+      drawBadge(ctx, badge, VW / 2, cy - 58, 122, st.monoGold);
+      ctx.strokeStyle = st.border;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(VW / 2, cy - 58, 123, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = st.title;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const up = item.name.toUpperCase();
+      ctx.font = `700 ${up.length > 15 ? 30 : 35}px "${st.titleFont}", sans-serif`;
+      ctx.fillText(up, VW / 2, cy + 102, 330);
+
+      ctx.fillStyle = st.price;
+      ctx.font = `700 42px "${st.priceFont}", serif`;
+      ctx.fillText(item.price, VW / 2, cy + 158);
+
+      ctx.fillStyle = st.numBg;
+      ctx.beginPath();
+      ctx.arc(VW / 2, cy + 206, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = st.numFg;
+      ctx.font = `700 17px "Inter", sans-serif`;
+      ctx.fillText(String(item.n), VW / 2, cy + 207);
+      ctx.restore();
+
+      // Crisp double outer ring
+      ctx.strokeStyle = st.border;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(VW / 2, cy, rad - 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(VW / 2, cy, rad - 13, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    // Rect, Arch, or Split
+    ctx.save();
+    drawShapeClip(ctx, st.shape, VW, VH, 4);
+    ctx.clip();
+
+    if (st.shape === "split") {
+      ctx.fillStyle = st.topBg;
+      ctx.fillRect(0, 0, VW, 420);
+      ctx.fillStyle = st.botBg;
+      ctx.fillRect(0, 420, VW, VH - 420);
+    } else {
+      ctx.fillStyle = st.bg;
+      ctx.fillRect(0, 0, VW, VH);
+    }
+    ctx.restore();
+
+    // Outer & inner hairline frames
     ctx.strokeStyle = st.border;
-    ctx.lineWidth = 4.5;
-    ctx.strokeRect(18, 18, VW - 36, VH - 36);
+    ctx.lineWidth = 5;
+    drawShapeClip(ctx, st.shape, VW, VH, 14);
+    ctx.stroke();
     ctx.lineWidth = 1.5;
-    ctx.globalAlpha = 0.42;
-    ctx.strokeRect(28, 28, VW - 56, VH - 56);
+    ctx.globalAlpha = 0.45;
+    drawShapeClip(ctx, st.shape, VW, VH, 24);
+    ctx.stroke();
     ctx.globalAlpha = 1;
 
     if (st.siteTag) {
@@ -390,69 +511,46 @@
       ctx.fillText("GYM BEER · BERE VIE", VW / 2, 54);
     }
 
-    const badge = badgeCache[item.slug];
-    const cx = VW / 2, cy = 235, br = 152;
-    if (badge && badge.complete && badge.naturalWidth > 0) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, br, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.clip();
-      if (st.monoGold) {
-        const tc = document.createElement("canvas");
-        tc.width = br * 2; tc.height = br * 2;
-        const tctx = tc.getContext("2d");
-        tctx.drawImage(badge, 0, 0, br * 2, br * 2);
-        const imgd = tctx.getImageData(0, 0, br * 2, br * 2);
-        const d = imgd.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const lum = (0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2]) / 255;
-          d[i]   = Math.round(28 + lum * 218);
-          d[i+1] = Math.round(20 + lum * 165);
-          d[i+2] = Math.round(12 + lum * 78);
-        }
-        tctx.putImageData(imgd, 0, 0);
-        ctx.drawImage(tc, cx - br, cy - br);
-      } else {
-        ctx.drawImage(badge, cx - br, cy - br, br * 2, br * 2);
-      }
-      ctx.restore();
-    }
+    const bCy = st.shape === "split" ? 215 : 242;
+    const bR = st.shape === "split" ? 148 : 150;
+    drawBadge(ctx, badge, VW / 2, bCy, bR, st.monoGold);
     ctx.strokeStyle = st.border;
     ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.arc(cx, cy, br + 2, 0, Math.PI * 2);
+    ctx.arc(VW / 2, bCy, bR + 2, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.fillStyle = st.title;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const isSerif = st.titleFont === "Instrument Serif";
-    const upperName = isSerif ? item.name : item.name.toUpperCase();
-    const baseSz = isSerif ? 58 : 50;
-    const fSize = upperName.length > 16 ? baseSz - 10 : (upperName.length > 13 ? baseSz - 4 : baseSz);
-    ctx.font = `${isSerif ? 400 : 700} ${fSize}px "${st.titleFont}", Georgia, serif`;
-    ctx.fillText(upperName, VW / 2, 466, VW - 74);
+    const isSerif = st.titleFont === "Instrument Serif" || st.titleFont === "Cinzel";
+    const labelTxt = st.titleFont === "Instrument Serif" ? item.name : item.name.toUpperCase();
+    const baseSz = st.titleFont === "Instrument Serif" ? 56 : 48;
+    const fSize = labelTxt.length > 16 ? baseSz - 10 : (labelTxt.length > 13 ? baseSz - 5 : baseSz);
+    ctx.font = `${isSerif ? 600 : 700} ${fSize}px "${st.titleFont}", Georgia, serif`;
+    ctx.fillText(labelTxt, VW / 2, 474, VW - 74);
 
-    ctx.strokeStyle = st.border;
-    ctx.globalAlpha = 0.52;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(VW * 0.24, 518);
-    ctx.lineTo(VW * 0.76, 518);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    if (st.shape !== "split") {
+      ctx.strokeStyle = st.border;
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(VW * 0.24, 524);
+      ctx.lineTo(VW * 0.76, 524);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
 
     ctx.fillStyle = st.price;
     ctx.font = `700 58px "${st.priceFont}", Georgia, serif`;
-    ctx.fillText(item.price, VW / 2, 586);
+    ctx.fillText(item.price, VW / 2, 590);
 
     ctx.fillStyle = st.numBg;
     ctx.beginPath();
-    ctx.arc(VW / 2, 658, 22, 0, Math.PI * 2);
+    ctx.arc(VW / 2, 658, 21, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = st.numFg;
-    ctx.font = `700 21px "Inter", sans-serif`;
+    ctx.font = `700 20px "Inter", sans-serif`;
     ctx.fillText(String(item.n), VW / 2, 659);
     ctx.restore();
   }
@@ -469,8 +567,18 @@
   }
 
   function refreshCard(entry) {
-    renderCardCanvas(entry.canvas, entry.item, currentStyle);
+    const st = STYLES[styleIdx];
+    renderCardCanvas(entry.canvas, entry.item, st);
     entry.tex.needsUpdate = true;
+    // Hide square 3D frame when shape is circle or arch so silhouette floats cleanly
+    entry.frame.visible = (st.shape !== "circle" && st.shape !== "arch");
+  }
+
+  function applyStyleIndex(newIdx) {
+    styleIdx = (newIdx + STYLES.length) % STYLES.length;
+    selectEl.value = String(styleIdx);
+    counterEl.textContent = `${styleIdx + 1} / ${STYLES.length}`;
+    cardEntries.forEach(refreshCard);
   }
 
   function rebuildWall(mode) {
@@ -527,17 +635,17 @@
 
         const card = new THREE.Mesh(
           new THREE.PlaneGeometry(cardW, cardH),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 })
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, transparent: true, alphaTest: 0.05 })
         );
         card.position.set(x, yCard, 0.006);
         card.userData = { item };
         wallGroup.add(card);
 
-        const entry = { mesh: card, item, tex, canvas };
+        const entry = { mesh: card, frame, item, tex, canvas };
         cardEntries.push(entry);
 
         loadImage(badgeCache, item.slug, `badges/${item.slug}.webp`, () => refreshCard(entry));
-        loadImage(actualCache, item.slug, `actual/${item.slug}.webp`, () => { if (currentStyle === "actual") refreshCard(entry); });
+        loadImage(actualCache, item.slug, `actual/${item.slug}.webp`, () => { if (STYLES[styleIdx].key === "actual") refreshCard(entry); });
         refreshCard(entry);
         wallGroup.add(makePegasTap(x, yRail - 0.06, 0.03));
       });
@@ -554,6 +662,7 @@
   }
 
   rebuildWall("buiucani");
+  applyStyleIndex(styleIdx);
 
   function clampGoal() {
     goalCam.dist = Math.max(1.15, Math.min(13.5, goalCam.dist));
@@ -573,7 +682,6 @@
     clampGoal();
   }
 
-  // Zoom & Pan controls (mouse, touch, buttons, keyboard)
   let drag = null, moved = 0;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -623,6 +731,8 @@
     if (e.key === "ArrowDown")  { goalCam.ty -= step; clampGoal(); }
     if (e.key === "+" || e.key === "=") { goalCam.dist *= 0.78; clampGoal(); }
     if (e.key === "-") { goalCam.dist *= 1.25; clampGoal(); }
+    if (e.key === "[" || e.key === ",") applyStyleIndex(styleIdx - 1);
+    if (e.key === "]" || e.key === ".") applyStyleIndex(styleIdx + 1);
   });
 
   let pinchDist = 0, pinchCenter = null;
@@ -654,23 +764,19 @@
   document.getElementById("zoom-out").onclick = () => { goalCam.dist *= 1.32; clampGoal(); };
   document.getElementById("zoom-reset").onclick = () => setCamPreset("full");
 
+  document.getElementById("prev-style").onclick = () => applyStyleIndex(styleIdx - 1);
+  document.getElementById("next-style").onclick = () => applyStyleIndex(styleIdx + 1);
+  selectEl.onchange = () => applyStyleIndex(parseInt(selectEl.value, 10) || 0);
+
   function openModal(item) {
     const mc = document.getElementById("modal-canvas");
-    renderCardCanvas(mc, item, currentStyle);
-    const stName = currentStyle === "actual" ? "Actual (Acum pe perete)" : STYLES[currentStyle].label;
-    document.getElementById("modal-meta").innerHTML = `<strong>#${item.n} · ${item.name} — ${item.price}</strong>Stil afișat: ${stName}${item.note ? `<br><span style="color:#f0b849">${item.note}</span>` : ""}`;
+    const st = STYLES[styleIdx];
+    renderCardCanvas(mc, item, st);
+    document.getElementById("modal-meta").innerHTML = `<strong>#${item.n} · ${item.name} — ${item.price}</strong>${st.label}${item.note ? `<br><span style="color:#f0b849">${item.note}</span>` : ""}`;
     document.getElementById("modal").classList.add("open");
   }
   document.getElementById("modal-close").onclick = () => document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
-
-  document.querySelectorAll("[data-style]").forEach(btn => {
-    btn.onclick = () => {
-      currentStyle = btn.dataset.style;
-      document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("active", b.dataset.style === currentStyle));
-      cardEntries.forEach(refreshCard);
-    };
-  });
 
   document.querySelectorAll("[data-wall]").forEach(btn => {
     btn.onclick = () => {
