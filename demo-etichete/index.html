@@ -234,8 +234,8 @@
     { key: "style_01", label: "Stil 01 · Crem 3 Stele & Auriu",       by: 262, br: 122, ty: 446, py: 534, ny: 648, maxW: 330, tCol: "#231c13", pCol: "#1f1810", nCol: "#1f1810", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_02", label: "Stil 02 · Negru Mat & Hamei Auriu",    by: 228, br: 126, ty: 416, py: 542, ny: 640, maxW: 360, tCol: "#e6c373", pCol: "#f4efe2", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_03", label: "Stil 03 · Pergament Vintage & Hamei",  by: 235, br: 124, ty: 428, py: 520, ny: 644, maxW: 340, tCol: "#261d12", pCol: "#261d12", nCol: "#261d12", tFont: "Oswald", pFont: "Cinzel" },
-    { key: "style_04", label: "Stil 04 · Scut Regal Bleumarin",       by: 270, br: 112, ty: 435, py: 620, ny: 0,   maxW: 270, tCol: "#1d2430", pCol: "#1d2430", nCol: "#1d2430", tFont: "Cinzel", pFont: "Oswald" },
-    { key: "style_05", label: "Stil 05 · Medalion 3D Auriu pe Alb",   by: 230, br: 94,  ty: 418, py: 498, ny: 0,   maxW: 290, tCol: "#1d1a16", pCol: "#8a621c", nCol: "#1d1a16", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_04", label: "Stil 04 · Scut Regal Bleumarin",       by: 290, br: 118, ty: 472, py: 618, ny: 88,  maxW: 260, tCol: "#1d2430", pCol: "#1d2430", nCol: "#1d2430", tFont: "Cinzel", pFont: "Oswald" },
+    { key: "style_05", label: "Stil 05 · Medalion 3D Auriu pe Alb",   by: 268, br: 136, ty: 494, py: 576, ny: 0,   maxW: 340, tCol: "#1d1a16", pCol: "#8a621c", nCol: "#1d1a16", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_06", label: "Stil 06 · Negru Decupat & Auriu",      by: 236, br: 124, ty: 422, py: 552, ny: 652, maxW: 340, tCol: "#f2ece0", pCol: "#e6c373", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_07", label: "Stil 07 · Crem Minimalist & Auriu",    by: 238, br: 126, ty: 434, py: 530, ny: 656, maxW: 340, tCol: "#181715", pCol: "#181715", nCol: "#f5efe0", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_08", label: "Stil 08 · Split Crem & Muștar Auriu",  by: 235, br: 136, ty: 486, py: 575, ny: 642, maxW: 350, tCol: "#1a150e", pCol: "#1a150e", nCol: "#1a150e", tFont: "Oswald", pFont: "Cinzel" },
@@ -454,7 +454,7 @@
     counterEl.textContent = `${styleIdx + 1} / ${STYLES.length}`;
     const st = STYLES[styleIdx];
     if (st.key !== "actual") {
-      loadImage(frameCache, st.key, `frames/${st.key}.webp?v=flow41`, () => cardEntries.forEach(refreshCard));
+      loadImage(frameCache, st.key, `frames/${st.key}.webp?v=flow42`, () => cardEntries.forEach(refreshCard));
     }
     cardEntries.forEach(refreshCard);
   }
