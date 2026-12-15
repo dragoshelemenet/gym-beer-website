@@ -10,7 +10,7 @@
 <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #0e0f11; color: #f4f1ea; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -30,11 +30,11 @@
     border: 1px solid rgba(214, 174, 90, 0.28);
     border-radius: 14px;
     padding: 8px 14px;
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 10px;
   }
   .hud-title h1 { font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.04em; color: #e8c373; text-transform: uppercase; line-height: 1.1; }
   .hud-title p { font-size: 11px; color: #a7abb3; margin-top: 2px; }
-  .wall-tabs, .cam-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wall-tabs, .cam-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
   .btn {
     border: 1px solid rgba(255,255,255,0.16);
@@ -50,8 +50,7 @@
   }
   .btn:hover { background: rgba(214, 174, 90, 0.18); border-color: rgba(214, 174, 90, 0.6); }
   .btn.active { background: #d6ae5a; color: #141416; border-color: #d6ae5a; }
-  .btn-wa { background: #22a052; border-color: #28b960; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-wa:hover { background: #28b960; }
+  .btn-zoom { min-width: 32px; font-size: 15px; font-weight: 700; padding: 5px 10px; }
 
   .hud-bottom {
     position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 10;
@@ -62,20 +61,21 @@
     pointer-events: auto;
     max-width: 100%;
     overflow-x: auto;
+    scrollbar-width: thin;
     background: rgba(18, 19, 22, 0.90);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(214, 174, 90, 0.35);
     border-radius: 16px;
     padding: 8px 10px;
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 7px;
   }
   .style-pill {
     display: flex; align-items: center; gap: 7px;
     border: 1px solid rgba(255,255,255,0.14);
     background: rgba(255,255,255,0.05);
     color: #eee;
-    padding: 7px 12px;
+    padding: 7px 11px;
     border-radius: 11px;
     font-size: 12px;
     font-weight: 600;
@@ -85,11 +85,10 @@
   }
   .style-pill:hover { border-color: #d6ae5a; }
   .style-pill.active { background: #d6ae5a; color: #151517; border-color: #d6ae5a; }
-  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); display: inline-block; flex-shrink: 0; }
+  .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); display: inline-block; flex-shrink: 0; }
 
-  .hint { font-size: 11px; color: rgba(244,241,234,0.65); background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; pointer-events: none; }
+  .hint { font-size: 11px; color: rgba(244,241,234,0.70); background: rgba(0,0,0,0.58); padding: 4px 11px; border-radius: 99px; pointer-events: none; text-align: center; }
 
-  /* Lightbox for inspecting individual card */
   #modal {
     position: fixed; inset: 0; z-index: 30;
     background: rgba(10,11,13,0.82);
@@ -99,21 +98,21 @@
   #modal.open { display: flex; }
   .modal-box {
     background: #18191d; border: 1px solid rgba(214,174,90,0.45); border-radius: 18px;
-    padding: 18px; max-width: 380px; width: 100%; text-align: center; position: relative;
+    padding: 18px; max-width: 400px; width: 100%; text-align: center; position: relative;
   }
-  .modal-box canvas { width: 250px; height: auto; border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .modal-box canvas { width: 280px; height: auto; border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
   .modal-meta { margin-top: 12px; font-size: 13px; color: #cfd3da; }
   .modal-meta strong { color: #e8c373; font-size: 16px; display: block; margin-bottom: 4px; }
   .modal-close {
     position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 16px;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 780px) {
     .hud-top { gap: 6px; }
-    .hud-card { padding: 6px 10px; gap: 8px; }
+    .hud-card { padding: 6px 10px; gap: 6px; }
     .hud-title h1 { font-size: 14px; }
     .btn { padding: 5px 8px; font-size: 11px; }
-    .cam-row { display: none; }
+    .cam-presets { display: none; }
   }
 </style>
 </head>
@@ -124,7 +123,7 @@
     <div class="hud-card hud-title">
       <div>
         <h1>GYM BEER · Demo 3D Robinete</h1>
-        <p id="wall-subtitle">Stand Buiucani · 29 poziții în ordinea reală de pe perete</p>
+        <p id="wall-subtitle">Stand Buiucani · 29 poziții în ordinea reală</p>
       </div>
       <div class="wall-tabs">
         <button class="btn active" data-wall="buiucani">Buiucani (29)</button>
@@ -133,42 +132,61 @@
     </div>
 
     <div class="hud-card cam-tabs">
-      <div class="cam-tabs cam-row">
+      <div class="cam-tabs cam-presets">
         <button class="btn active" data-cam="full">Tot peretele</button>
         <button class="btn" data-cam="top">Rând sus</button>
         <button class="btn" data-cam="bottom">Rând jos</button>
         <button class="btn" data-cam="left">Stânga</button>
         <button class="btn" data-cam="right">Dreapta</button>
       </div>
-      <a class="btn btn-wa" id="btn-choose" href="https://wa.me/37369482293" target="_blank" rel="noopener">Alege stilul ↗</a>
+      <div class="cam-tabs">
+        <button class="btn btn-zoom" id="zoom-in" title="Apropie">+</button>
+        <button class="btn btn-zoom" id="zoom-out" title="Depărtează">−</button>
+        <button class="btn" id="zoom-reset" title="Resetează camera">Reset</button>
+      </div>
     </div>
   </header>
 
   <footer class="hud-bottom">
     <div class="style-bar" id="style-bar">
       <button class="style-pill" data-style="actual">
-        <span class="swatch" style="background:linear-gradient(135deg,#666,#222)"></span>0 · Actual (Acum)
+        <span class="swatch" style="background:linear-gradient(135deg,#666,#222)"></span>0 · Actual
       </button>
       <button class="style-pill active" data-style="s1">
-        <span class="swatch" style="background:#161616;border-color:#d6ae5a"></span>1 · Negru Mat &amp; Auriu
+        <span class="swatch" style="background:#161616;border-color:#d6ae5a"></span>1 · Negru &amp; Auriu
       </button>
       <button class="style-pill" data-style="s2">
-        <span class="swatch" style="background:#f3efe4;border-color:#b69146"></span>2 · Crem Vintage &amp; Auriu
+        <span class="swatch" style="background:#f3efe4;border-color:#b69146"></span>2 · Crem Vintage
       </button>
       <button class="style-pill" data-style="s3">
-        <span class="swatch" style="background:#1c1d20;border-color:#e5e8ee"></span>3 · Negru &amp; Argintiu
+        <span class="swatch" style="background:#f7f6f2;border-color:#b88428"></span>3 · Stil Site GYM BEER
       </button>
       <button class="style-pill" data-style="s4">
-        <span class="swatch" style="background:linear-gradient(135deg,#d6ae5a,#3a2a12)"></span>4 · Monocrom Auriu Unit
+        <span class="swatch" style="background:#1c1d20;border-color:#d8dce2"></span>4 · Negru &amp; Argintiu
+      </button>
+      <button class="style-pill" data-style="s5">
+        <span class="swatch" style="background:linear-gradient(135deg,#d6ae5a,#3a2a12)"></span>5 · Monocrom Auriu
+      </button>
+      <button class="style-pill" data-style="s6">
+        <span class="swatch" style="background:#11241d;border-color:#cf8646"></span>6 · Smarald &amp; Cupru
+      </button>
+      <button class="style-pill" data-style="s7">
+        <span class="swatch" style="background:#121b2c;border-color:#d8ae58"></span>7 · Bleumarin &amp; Auriu
+      </button>
+      <button class="style-pill" data-style="s8">
+        <span class="swatch" style="background:#3b151c;border-color:#f3ead8"></span>8 · Burgund &amp; Crem
+      </button>
+      <button class="style-pill" data-style="s9">
+        <span class="swatch" style="background:#ffffff;border-color:#181715"></span>9 · Alb Minimalist
       </button>
     </div>
-    <div class="hint">Rotește / mișcă cu degetul sau mouse-ul · Scroll pentru zoom · Click pe orice etichetă pentru mărire</div>
+    <div class="hint">Scroll sau + / − pentru zoom aproape · Trage stânga pentru rotire/mutare · Click dreapta sau Shift+drag pentru pan · Click pe etichetă pentru mărire</div>
   </footer>
 
   <div id="modal">
     <div class="modal-box">
       <button class="modal-close" id="modal-close" aria-label="Închide">×</button>
-      <canvas id="modal-canvas" width="512" height="720"></canvas>
+      <canvas id="modal-canvas" width="768" height="1080"></canvas>
       <div class="modal-meta" id="modal-meta"></div>
     </div>
   </div>
@@ -176,7 +194,6 @@
 <script src="three.min.js"></script>
 <script>
 (function() {
-  // Exact left-to-right tap order from Dec 11 close-ups & real wall photo
   const BUIUCANI_TOP = [
     { n: 1,  name: "Budweiser",        price: "75 lei", note: "Temporar lipsă (Nu i)", slug: "budweiser" },
     { n: 2,  name: "Stella Artois",    price: "70 lei", slug: "stella-artois" },
@@ -229,10 +246,15 @@
   ];
 
   const STYLES = {
-    s1: { label: "1 · Negru Mat & Auriu",     bg: "#151618", border: "#c89e4c", title: "#e5bf6e", price: "#f5efe2", numBg: "#c89e4c", numFg: "#151618", monoGold: false },
-    s2: { label: "2 · Crem Vintage & Auriu",  bg: "#f2ede0", border: "#b78e42", title: "#1e1a15", price: "#2a231b", numBg: "#b78e42", numFg: "#fffaf0", monoGold: false },
-    s3: { label: "3 · Negru & Argintiu",      bg: "#191b1e", border: "#9da4b0", title: "#f2f4f7", price: "#d7dce3", numBg: "#e2e6ec", numFg: "#191b1e", monoGold: false },
-    s4: { label: "4 · Monocrom Auriu Unit",   bg: "#14110e", border: "#c8963e", title: "#e8b95c", price: "#e8b95c", numBg: "#c8963e", numFg: "#14110e", monoGold: true  }
+    s1: { label: "1 · Negru & Auriu",        bg: "#151618", border: "#c89e4c", title: "#e5bf6e", price: "#f5efe2", numBg: "#c89e4c", numFg: "#151618", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
+    s2: { label: "2 · Crem Vintage",         bg: "#f2ede0", border: "#b78e42", title: "#1e1a15", price: "#2a231b", numBg: "#b78e42", numFg: "#fffaf0", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
+    s3: { label: "3 · Stil Site GYM BEER",   bg: "#f7f6f2", border: "#b88428", title: "#181715", price: "#9c6d1b", numBg: "#181715", numFg: "#f7f6f2", titleFont: "Instrument Serif", priceFont: "Oswald", monoGold: false, siteTag: true },
+    s4: { label: "4 · Negru & Argintiu",     bg: "#191b1e", border: "#b8bfc9", title: "#f2f4f7", price: "#d7dce3", numBg: "#e2e6ec", numFg: "#191b1e", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
+    s5: { label: "5 · Monocrom Auriu",       bg: "#14110e", border: "#c8963e", title: "#e8b95c", price: "#e8b95c", numBg: "#c8963e", numFg: "#14110e", titleFont: "Oswald", priceFont: "Cinzel", monoGold: true  },
+    s6: { label: "6 · Smarald & Cupru",      bg: "#11241d", border: "#cf8646", title: "#f2dec4", price: "#e6a265", numBg: "#cf8646", numFg: "#11241d", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
+    s7: { label: "7 · Bleumarin & Auriu",    bg: "#121b2c", border: "#d8ae58", title: "#f5ebd6", price: "#e8c374", numBg: "#d8ae58", numFg: "#121b2c", titleFont: "Oswald", priceFont: "Cinzel", monoGold: false },
+    s8: { label: "8 · Burgund & Crem",       bg: "#3b151c", border: "#d6b47a", title: "#f7efe0", price: "#ecd4a4", numBg: "#f3ead8", numFg: "#3b151c", titleFont: "Instrument Serif", priceFont: "Cinzel", monoGold: false },
+    s9: { label: "9 · Alb Minimalist",       bg: "#ffffff", border: "#181715", title: "#181715", price: "#181715", numBg: "#181715", numFg: "#ffffff", titleFont: "Oswald", priceFont: "Oswald", monoGold: false }
   };
 
   let currentWall = "buiucani";
@@ -240,9 +262,8 @@
 
   const badgeCache = {};
   const actualCache = {};
-  const cardEntries = []; // { mesh, item, tex, canvas }
+  const cardEntries = [];
 
-  // Three.js scene setup
   const wrap = document.getElementById("canvas-wrap");
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -253,21 +274,19 @@
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0e0f11);
 
-  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-  const target = new THREE.Vector3(0, 0.1, 0);
-  const camState = { yaw: 0.0, pitch: 0.05, dist: 9.2, tx: 0, ty: 0.1 };
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.08, 100);
+  const target = new THREE.Vector3(0, 0.35, 0);
+  const camState = { yaw: 0.0, pitch: 0.04, dist: 9.4, tx: 0, ty: 0.35 };
   const goalCam = { ...camState };
 
-  // Warm studio + taproom rail lighting
-  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.15);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.12);
   keyLight.position.set(3, 6, 8);
   scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(0xd8e4ff, 0.4);
+  const fillLight = new THREE.DirectionalLight(0xd8e4ff, 0.38);
   fillLight.position.set(-5, 2, 5);
   scene.add(fillLight);
 
-  // Procedural dark wood-grain canvas texture for the wall
   function makeWallTexture(mode) {
     const c = document.createElement("canvas");
     c.width = 512; c.height = 512;
@@ -298,7 +317,6 @@
   const wallGroup = new THREE.Group();
   scene.add(wallGroup);
 
-  // Shared 3D Pegas tap geometry builder
   function makePegasTap(x, y, z) {
     const grp = new THREE.Group();
     const matDark = new THREE.MeshStandardMaterial({ color: 0x16171a, roughness: 0.42, metalness: 0.45 });
@@ -331,41 +349,49 @@
     return grp;
   }
 
-  // Render crisp label onto a 512x720 canvas matching Dragoș's minimalist style (00000226-00000230)
+  // High-res 768x1080 canvas so zoomed-in inspection stays razor-sharp
   function renderCardCanvas(canvas, item, styleKey) {
     const ctx = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
+    ctx.save();
     ctx.clearRect(0, 0, W, H);
+    ctx.scale(W / 512, H / 720);
 
+    const VW = 512, VH = 720;
     if (styleKey === "actual") {
       const act = actualCache[item.slug];
       ctx.fillStyle = "#181818";
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, VW, VH);
       if (act && act.complete && act.naturalWidth > 0) {
-        const scale = Math.max(W / act.width, H / act.height);
+        const scale = Math.max(VW / act.width, VH / act.height);
         const dw = act.width * scale, dh = act.height * scale;
-        ctx.drawImage(act, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.drawImage(act, (VW - dw) / 2, (VH - dh) / 2, dw, dh);
       }
+      ctx.restore();
       return;
     }
 
     const st = STYLES[styleKey];
-    // 1. Matte solid background
     ctx.fillStyle = st.bg;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, VW, VH);
 
-    // 2. Thin minimalist double/single frame
     ctx.strokeStyle = st.border;
-    ctx.lineWidth = 5;
-    ctx.strokeRect(18, 18, W - 36, H - 36);
+    ctx.lineWidth = 4.5;
+    ctx.strokeRect(18, 18, VW - 36, VH - 36);
     ctx.lineWidth = 1.5;
-    ctx.globalAlpha = 0.45;
-    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.globalAlpha = 0.42;
+    ctx.strokeRect(28, 28, VW - 56, VH - 56);
     ctx.globalAlpha = 1;
 
-    // 3. Clean circular emblem centered in top half
+    if (st.siteTag) {
+      ctx.fillStyle = st.border;
+      ctx.font = `700 13px "Inter", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("GYM BEER · BERE VIE", VW / 2, 54);
+    }
+
     const badge = badgeCache[item.slug];
-    const cx = W / 2, cy = 235, br = 152;
+    const cx = VW / 2, cy = 235, br = 152;
     if (badge && badge.complete && badge.naturalWidth > 0) {
       ctx.save();
       ctx.beginPath();
@@ -373,7 +399,6 @@
       ctx.closePath();
       ctx.clip();
       if (st.monoGold) {
-        // Draw into temp canvas for clean golden sepia duotone
         const tc = document.createElement("canvas");
         tc.width = br * 2; tc.height = br * 2;
         const tctx = tc.getContext("2d");
@@ -393,45 +418,43 @@
       }
       ctx.restore();
     }
-    // Thin circular rim around emblem
     ctx.strokeStyle = st.border;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.arc(cx, cy, br + 2, 0, Math.PI * 2);
     ctx.stroke();
 
-    // 4. Unified-color beer name (clean, condensed, centered — NO clutter!)
     ctx.fillStyle = st.title;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const upperName = item.name.toUpperCase();
-    const fSize = upperName.length > 16 ? 40 : (upperName.length > 13 ? 46 : 52);
-    ctx.font = `700 ${fSize}px "Oswald", sans-serif`;
-    ctx.fillText(upperName, W / 2, 468, W - 76);
+    const isSerif = st.titleFont === "Instrument Serif";
+    const upperName = isSerif ? item.name : item.name.toUpperCase();
+    const baseSz = isSerif ? 58 : 50;
+    const fSize = upperName.length > 16 ? baseSz - 10 : (upperName.length > 13 ? baseSz - 4 : baseSz);
+    ctx.font = `${isSerif ? 400 : 700} ${fSize}px "${st.titleFont}", Georgia, serif`;
+    ctx.fillText(upperName, VW / 2, 466, VW - 74);
 
-    // Subtle hairline separator
     ctx.strokeStyle = st.border;
-    ctx.globalAlpha = 0.55;
+    ctx.globalAlpha = 0.52;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(W * 0.24, 520);
-    ctx.lineTo(W * 0.76, 520);
+    ctx.moveTo(VW * 0.24, 518);
+    ctx.lineTo(VW * 0.76, 518);
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // 5. Clean price ("XX lei")
     ctx.fillStyle = st.price;
-    ctx.font = `600 60px "Cinzel", Georgia, serif`;
-    ctx.fillText(item.price, W / 2, 588);
+    ctx.font = `700 58px "${st.priceFont}", Georgia, serif`;
+    ctx.fillText(item.price, VW / 2, 586);
 
-    // 6. Small tap number circle at bottom (matching Dragoș's 00000226-00000230!)
     ctx.fillStyle = st.numBg;
     ctx.beginPath();
-    ctx.arc(W / 2, 658, 22, 0, Math.PI * 2);
+    ctx.arc(VW / 2, 658, 22, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = st.numFg;
-    ctx.font = `700 22px "Inter", sans-serif`;
-    ctx.fillText(String(item.n), W / 2, 659);
+    ctx.font = `700 21px "Inter", sans-serif`;
+    ctx.fillText(String(item.n), VW / 2, 659);
+    ctx.restore();
   }
 
   function loadImage(map, slug, url, onDone) {
@@ -463,7 +486,6 @@
     backWall.position.set(0, 0.35, -0.05);
     wallGroup.add(backWall);
 
-    // Counter shelf at bottom of refilling wall
     const counter = new THREE.Mesh(
       new THREE.BoxGeometry(wallW, 0.14, 1.3),
       new THREE.MeshStandardMaterial({ color: mode === "buiucani" ? 0x262527 : 0x151517, roughness: 0.6 })
@@ -473,14 +495,13 @@
 
     const railMat = new THREE.MeshStandardMaterial({ color: mode === "buiucani" ? 0xd8dce2 : 0x222326, roughness: 0.3, metalness: 0.6 });
 
-    function addRow(items, yCard, yRail, cardW, cardH, spacing, addTaps) {
+    function addRow(items, yCard, yRail, cardW, cardH, spacing) {
       const totalW = (items.length - 1) * spacing;
       const rail = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.9, 0.08, 0.06), railMat);
       rail.position.set(0, yRail, 0);
       wallGroup.add(rail);
 
       if (mode === "botanica") {
-        // Warm golden LED strip under the frame row
         const led = new THREE.Mesh(
           new THREE.BoxGeometry(totalW + 0.9, 0.035, 0.04),
           new THREE.MeshBasicMaterial({ color: 0xffc663 })
@@ -492,14 +513,15 @@
       items.forEach((item, idx) => {
         const x = -totalW / 2 + idx * spacing;
         const canvas = document.createElement("canvas");
-        canvas.width = 512; canvas.height = 720;
+        canvas.width = 768; canvas.height = 1080;
         const tex = new THREE.CanvasTexture(canvas);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-        // Subtle 3D beveled frame backing
-        const frameMat = new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.5 });
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(cardW + 0.03, cardH + 0.03, 0.025), frameMat);
+        const frame = new THREE.Mesh(
+          new THREE.BoxGeometry(cardW + 0.03, cardH + 0.03, 0.025),
+          new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.5 })
+        );
         frame.position.set(x, yCard, -0.01);
         wallGroup.add(frame);
 
@@ -508,7 +530,7 @@
           new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 })
         );
         card.position.set(x, yCard, 0.006);
-        card.userData = { item, canvas };
+        card.userData = { item };
         wallGroup.add(card);
 
         const entry = { mesh: card, item, tex, canvas };
@@ -517,84 +539,120 @@
         loadImage(badgeCache, item.slug, `badges/${item.slug}.webp`, () => refreshCard(entry));
         loadImage(actualCache, item.slug, `actual/${item.slug}.webp`, () => { if (currentStyle === "actual") refreshCard(entry); });
         refreshCard(entry);
-
-        if (addTaps) {
-          wallGroup.add(makePegasTap(x, yRail - 0.06, 0.03));
-        }
+        wallGroup.add(makePegasTap(x, yRail - 0.06, 0.03));
       });
     }
 
     if (mode === "buiucani") {
-      // Exact 2-row Pegas refilling wall: 13 top + 16 bottom
-      addRow(BUIUCANI_TOP,    1.45,  0.80, 0.54, 0.76, 0.65, true);
-      addRow(BUIUCANI_BOTTOM, -0.25, -0.90, 0.52, 0.73, 0.61, true);
+      addRow(BUIUCANI_TOP,    1.45,  0.80, 0.54, 0.76, 0.65);
+      addRow(BUIUCANI_BOTTOM, -0.25, -0.90, 0.52, 0.73, 0.61);
       document.getElementById("wall-subtitle").textContent = "Stand Buiucani · 29 poziții (13 sus + 16 jos) în ordinea reală";
     } else {
-      addRow(BOTANICA_FRAMES, 0.70, 0.00, 0.58, 0.82, 0.66, true);
+      addRow(BOTANICA_FRAMES, 0.70, 0.00, 0.58, 0.82, 0.66);
       document.getElementById("wall-subtitle").textContent = "Stand Botanica · 13 rame craft & vin la draft + LED cald";
     }
   }
 
   rebuildWall("buiucani");
 
-  // Smooth camera presets & orbit controls
+  function clampGoal() {
+    goalCam.dist = Math.max(1.15, Math.min(13.5, goalCam.dist));
+    goalCam.tx = Math.max(-5.2, Math.min(5.2, goalCam.tx));
+    goalCam.ty = Math.max(-1.6, Math.min(2.2, goalCam.ty));
+    goalCam.yaw = Math.max(-0.85, Math.min(0.85, goalCam.yaw));
+    goalCam.pitch = Math.max(-0.35, Math.min(0.45, goalCam.pitch));
+  }
+
   function setCamPreset(preset) {
     document.querySelectorAll("[data-cam]").forEach(b => b.classList.toggle("active", b.dataset.cam === preset));
     if (preset === "full")   Object.assign(goalCam, { yaw: 0.0,   pitch: 0.04, dist: currentWall === "buiucani" ? 9.4 : 8.2, tx: 0, ty: 0.35 });
-    if (preset === "top")    Object.assign(goalCam, { yaw: 0.0,   pitch: 0.02, dist: 5.5, tx: 0, ty: currentWall === "buiucani" ? 1.35 : 0.65 });
-    if (preset === "bottom") Object.assign(goalCam, { yaw: 0.0,   pitch: 0.05, dist: 5.8, tx: 0, ty: currentWall === "buiucani" ? -0.35 : 0.45 });
-    if (preset === "left")   Object.assign(goalCam, { yaw: -0.28, pitch: 0.04, dist: 5.2, tx: -2.4, ty: 0.4 });
-    if (preset === "right")  Object.assign(goalCam, { yaw: 0.28,  pitch: 0.04, dist: 5.2, tx: 2.4, ty: 0.4 });
+    if (preset === "top")    Object.assign(goalCam, { yaw: 0.0,   pitch: 0.02, dist: 4.5, tx: 0, ty: currentWall === "buiucani" ? 1.35 : 0.65 });
+    if (preset === "bottom") Object.assign(goalCam, { yaw: 0.0,   pitch: 0.04, dist: 4.8, tx: 0, ty: currentWall === "buiucani" ? -0.35 : 0.45 });
+    if (preset === "left")   Object.assign(goalCam, { yaw: -0.18, pitch: 0.04, dist: 4.2, tx: -2.6, ty: 0.4 });
+    if (preset === "right")  Object.assign(goalCam, { yaw: 0.18,  pitch: 0.04, dist: 4.2, tx: 2.6, ty: 0.4 });
+    clampGoal();
   }
 
+  // Zoom & Pan controls (mouse, touch, buttons, keyboard)
   let drag = null, moved = 0;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
+  wrap.addEventListener("contextmenu", e => e.preventDefault());
   wrap.addEventListener("pointerdown", e => {
-    drag = { x: e.clientX, y: e.clientY, yaw: goalCam.yaw, pitch: goalCam.pitch };
+    const isPan = e.button === 2 || e.shiftKey || goalCam.dist < 5.2;
+    drag = { x: e.clientX, y: e.clientY, yaw: goalCam.yaw, pitch: goalCam.pitch, tx: goalCam.tx, ty: goalCam.ty, isPan };
     moved = 0;
   });
   window.addEventListener("pointermove", e => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     moved = Math.max(moved, Math.hypot(dx, dy));
-    goalCam.yaw = Math.max(-0.85, Math.min(0.85, drag.yaw - dx * 0.0035));
-    goalCam.pitch = Math.max(-0.35, Math.min(0.45, drag.pitch + dy * 0.003));
+    if (drag.isPan) {
+      const s = goalCam.dist * 0.0014;
+      goalCam.tx = drag.tx - dx * s;
+      goalCam.ty = drag.ty + dy * s;
+    } else {
+      goalCam.yaw = drag.yaw - dx * 0.0032;
+      goalCam.pitch = drag.pitch + dy * 0.0028;
+    }
+    clampGoal();
   });
   window.addEventListener("pointerup", e => {
-    if (drag && moved < 6) {
+    if (drag && moved < 6 && e.button === 0) {
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(cardEntries.map(c => c.mesh));
-      if (hits.length) {
-        const { item } = hits[0].object.userData;
-        openModal(item);
-      }
+      if (hits.length) openModal(hits[0].object.userData.item);
     }
     drag = null;
   });
   wrap.addEventListener("wheel", e => {
     e.preventDefault();
-    goalCam.dist = Math.max(2.8, Math.min(13.5, goalCam.dist + e.deltaY * 0.006));
+    goalCam.dist += e.deltaY * 0.005;
+    clampGoal();
   }, { passive: false });
 
-  // Pinch zoom support
-  let pinchDist = 0;
+  window.addEventListener("keydown", e => {
+    const step = goalCam.dist * 0.08;
+    if (e.key === "ArrowLeft")  { goalCam.tx -= step; clampGoal(); }
+    if (e.key === "ArrowRight") { goalCam.tx += step; clampGoal(); }
+    if (e.key === "ArrowUp")    { goalCam.ty += step; clampGoal(); }
+    if (e.key === "ArrowDown")  { goalCam.ty -= step; clampGoal(); }
+    if (e.key === "+" || e.key === "=") { goalCam.dist *= 0.78; clampGoal(); }
+    if (e.key === "-") { goalCam.dist *= 1.25; clampGoal(); }
+  });
+
+  let pinchDist = 0, pinchCenter = null;
   wrap.addEventListener("touchstart", e => {
     if (e.touches.length === 2) {
       pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      pinchCenter = {
+        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+        y: (e.touches[0].clientY + e.touches[1].clientY) / 2,
+        tx: goalCam.tx, ty: goalCam.ty
+      };
     }
   }, { passive: true });
   wrap.addEventListener("touchmove", e => {
-    if (e.touches.length === 2) {
+    if (e.touches.length === 2 && pinchCenter) {
       const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      goalCam.dist = Math.max(2.8, Math.min(13.5, goalCam.dist - (d - pinchDist) * 0.02));
+      goalCam.dist -= (d - pinchDist) * 0.018;
       pinchDist = d;
+      const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      const s = goalCam.dist * 0.0014;
+      goalCam.tx = pinchCenter.tx - (cx - pinchCenter.x) * s;
+      goalCam.ty = pinchCenter.ty + (cy - pinchCenter.y) * s;
+      clampGoal();
     }
   }, { passive: true });
+
+  document.getElementById("zoom-in").onclick = () => { goalCam.dist *= 0.72; clampGoal(); };
+  document.getElementById("zoom-out").onclick = () => { goalCam.dist *= 1.32; clampGoal(); };
+  document.getElementById("zoom-reset").onclick = () => setCamPreset("full");
 
   function openModal(item) {
     const mc = document.getElementById("modal-canvas");
@@ -606,15 +664,11 @@
   document.getElementById("modal-close").onclick = () => document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
 
-  // UI handlers
   document.querySelectorAll("[data-style]").forEach(btn => {
     btn.onclick = () => {
       currentStyle = btn.dataset.style;
       document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("active", b.dataset.style === currentStyle));
       cardEntries.forEach(refreshCard);
-      const lbl = currentStyle === "actual" ? "Actual" : STYLES[currentStyle].label;
-      const msg = encodeURIComponent(`Salut! Am văzut demo-ul 3D Gym Beer și prefer pentru print stilul: ${lbl}.`);
-      document.getElementById("btn-choose").href = `https://wa.me/37369482293?text=${msg}`;
     };
   });
 
