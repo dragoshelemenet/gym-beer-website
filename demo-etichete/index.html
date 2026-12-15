@@ -161,10 +161,10 @@
     <div class="style-switcher">
       <button class="arrow-btn" id="prev-style" aria-label="Stilul anterior">&lt;</button>
       <select class="style-select" id="style-select" aria-label="Alege stilul de etichetă"></select>
-      <span class="style-badge" id="style-counter">2 / 16</span>
+      <span class="style-badge" id="style-counter">1 / 22</span>
       <button class="arrow-btn" id="next-style" aria-label="Stilul următor">&gt;</button>
     </div>
-    <div class="hint">Folosește &lt; &gt; (sau tastele [ / ]) pentru toate cele 15 stiluri Google Flow 2K · Scroll / + − pentru zoom · Click pe etichetă</div>
+    <div class="hint">Folosește &lt; &gt; (sau tastele [ / ]) pentru toate cele 21 stiluri Google Flow 2K · Scroll / + − pentru zoom · Click pe etichetă</div>
   </footer>
 
   <div id="modal">
@@ -229,7 +229,7 @@
     { n: 13, name: "Maurt Spumos",        price: "36 lei", slug: "maurt-vin-spumos-muscat" }
   ];
 
-  // 16 Modes: Actual + ALL 15 REAL 2K GOOGLE FLOW FRAMES (exact match to Dragoș's 15 WhatsApp designs!)
+  // 22 Modes: ALL 21 REAL 2K GOOGLE FLOW FRAMES (exact match to Dragoș's 21 WhatsApp designs!) + Actual
   const STYLES = [
     { key: "style_01", label: "Stil 01 · Crem 3 Stele & Auriu",       by: 248, br: 122, ty: 446, py: 534, ny: 662, maxW: 330, tCol: "#231c13", pCol: "#1f1810", nCol: "#1f1810", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_02", label: "Stil 02 · Negru Mat & Hamei Auriu",    by: 228, br: 126, ty: 424, py: 558, ny: 648, maxW: 360, tCol: "#e6c373", pCol: "#f4efe2", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
@@ -246,7 +246,13 @@
     { key: "style_13", label: "Stil 13 · Scut Baroc Auriu pe Crem",   by: 256, br: 108, ty: 444, py: 572, ny: 0,   maxW: 236, tCol: "#261d12", pCol: "#8a621c", nCol: "#261d12", tFont: "Cinzel", pFont: "Cinzel" },
     { key: "style_14", label: "Stil 14 · Negru & Bandă Crem",         by: 176, br: 112, ty: 414, py: 556, ny: 655, maxW: 340, tCol: "#181715", pCol: "#f4efe2", nCol: "#181715", tFont: "Oswald", pFont: "Cinzel" },
     { key: "style_15", label: "Stil 15 · Espresso Monocrom Auriu",    by: 222, br: 126, ty: 408, py: 530, ny: 648, maxW: 360, tCol: "#e8b95c", pCol: "#e8b95c", nCol: "#e8b95c", tFont: "Oswald", pFont: "Cinzel", monoGold: true },
-    { key: "actual",   label: "16 · Actual (Acum pe perete)" }
+    { key: "style_16", label: "Stil 16 · Vintage Afiș Cărbune & Auriu", by: 245, br: 124, ty: 446, py: 548, ny: 0,   maxW: 310, tCol: "#f2ece0", pCol: "#e6c373", nCol: "#e6c373", tFont: "Cinzel", pFont: "Oswald" },
+    { key: "style_17", label: "Stil 17 · Antracit Ramă Dublă Auriu",   by: 235, br: 126, ty: 446, py: 612, ny: 0,   maxW: 360, tCol: "#e6c373", pCol: "#f4efe2", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_18", label: "Stil 18 · Antracit Ornament & Auriu",    by: 252, br: 126, ty: 468, py: 628, ny: 0,   maxW: 360, tCol: "#e6c373", pCol: "#f4efe2", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_19", label: "Stil 19 · Negru Mat Bevel & Cerc Jos",   by: 205, br: 122, ty: 398, py: 486, ny: 622, maxW: 350, tCol: "#f4efe2", pCol: "#e5bf6e", nCol: "#e5bf6e", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_20", label: "Stil 20 · Ardezie Bleumarin & Crest",    by: 215, br: 124, ty: 404, py: 552, ny: 672, maxW: 350, tCol: "#f2ece0", pCol: "#f2ece0", nCol: "#e6c373", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "style_21", label: "Stil 21 · Ivory Minimal & Medalion",     by: 236, br: 126, ty: 438, py: 536, ny: 658, maxW: 340, tCol: "#1f1810", pCol: "#1f1810", nCol: "#1f1810", tFont: "Oswald", pFont: "Cinzel" },
+    { key: "actual",   label: "22 · Actual (Acum pe perete)" }
   ];
 
   let currentWall = "buiucani";
@@ -454,7 +460,7 @@
     counterEl.textContent = `${styleIdx + 1} / ${STYLES.length}`;
     const st = STYLES[styleIdx];
     if (st.key !== "actual") {
-      loadImage(frameCache, st.key, `frames/${st.key}.webp?v=flow43`, () => cardEntries.forEach(refreshCard));
+      loadImage(frameCache, st.key, `frames/${st.key}.webp?v=flow44`, () => cardEntries.forEach(refreshCard));
     }
     cardEntries.forEach(refreshCard);
   }
@@ -515,7 +521,7 @@
         const entry = { mesh: card, item, tex, canvas };
         cardEntries.push(entry);
 
-        loadImage(badgeCache, item.slug, `badges/${item.slug}.webp?v=flow43`, () => refreshCard(entry));
+        loadImage(badgeCache, item.slug, `badges/${item.slug}.webp?v=flow44`, () => refreshCard(entry));
         loadImage(actualCache, item.slug, `actual/${item.slug}.webp`, () => { if (STYLES[styleIdx].key === "actual") refreshCard(entry); });
         refreshCard(entry);
         wallGroup.add(makePegasTap(x, yRail - 0.06, 0.03));
@@ -525,7 +531,7 @@
     if (mode === "buiucani") {
       addRow(BUIUCANI_TOP,    1.45,  0.80, 0.56, 0.79, 0.65);
       addRow(BUIUCANI_BOTTOM, -0.25, -0.90, 0.54, 0.76, 0.61);
-      document.getElementById("wall-subtitle").textContent = "Stand Buiucani · 29 poziții · 15 stiluri Google Flow 2K";
+      document.getElementById("wall-subtitle").textContent = "Stand Buiucani · 29 poziții · 21 stiluri Google Flow 2K";
     } else {
       addRow(BOTANICA_FRAMES, 0.70, 0.00, 0.60, 0.84, 0.66);
       document.getElementById("wall-subtitle").textContent = "Stand Botanica · 13 rame craft & vin + LED cald";
