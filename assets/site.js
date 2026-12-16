@@ -778,24 +778,63 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
   if (saved === 'accepted') bootConsentedPixels();
   else if (saved !== 'rejected') renderBanner();
 
-  // 100% cookieless, zero-IP aggregate counter (vizite, țară în memorie, timp pe pagină, apeluri)
+  // 100% cookieless, zero-IP aggregate counter (Pulse v2: vizite, scroll, UTM, ecran, limbă, apeluri, click-uri)
   const _t0 = Date.now();
-  const _sendPulse = (ev, dur) => {
+  const _sid = Math.random().toString(36).slice(2, 10);
+  const _qs = new URLSearchParams(location.search);
+  const _utm = [_qs.get('utm_source'), _qs.get('utm_campaign'), _qs.get('utm_content')].filter(Boolean).join(' / ').slice(0, 60);
+  const _vw = (screen.width || innerWidth) + 'x' + (screen.height || innerHeight);
+  const _lg = navigator.language || '';
+  let _maxScroll = 0;
+  const _measureScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0) {
+      const p = Math.min(100, Math.round((scrollY / h) * 100));
+      if (p > _maxScroll) _maxScroll = p;
+    }
+  };
+  const _sendPulse = (ev, dur, lb) => {
     try {
-      navigator.sendBeacon?.('https://wsod.cloud/api/public/pulse-hit', JSON.stringify({
-        s: 'gymbeer', e: ev, p: location.pathname || '/', r: ev === 'view' ? (document.referrer || '') : '', d: dur || 0
-      }));
+      const body = JSON.stringify({
+        s: 'gymbeer',
+        e: ev,
+        p: location.pathname || '/',
+        r: ev === 'view' ? (document.referrer || '') : '',
+        d: dur || 0,
+        sc: ev === 'leave' ? _maxScroll : 0,
+        lg: _lg,
+        vw: _vw,
+        utm: ev === 'view' ? _utm : '',
+        lb: lb || '',
+        sid: _sid
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('https://wsod.cloud/api/public/pulse-hit', new Blob([body], { type: 'text/plain' }));
+      } else {
+        fetch('https://wsod.cloud/api/public/pulse-hit', { method: 'POST', body, keepalive: true, mode: 'cors' });
+      }
     } catch {}
   };
-  _sendPulse('view');
+  _sendPulse('view', 0, '');
+  addEventListener('scroll', _measureScroll, { passive: true });
   let _left = false;
-  const _onLeave = () => { if (_left) return; _left = true; const s = Math.round((Date.now() - _t0) / 1000); if (s >= 1) _sendPulse('leave', s); };
+  const _onLeave = () => {
+    if (_left) return;
+    _left = true;
+    _measureScroll();
+    const s = Math.round((Date.now() - _t0) / 1000);
+    if (s >= 1) _sendPulse('leave', s, '');
+  };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') _onLeave(); });
   window.addEventListener('pagehide', _onLeave);
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a'); if (!a) return;
-    const h = a.getAttribute('href') || '';
-    if (h.startsWith('tel:')) _sendPulse('call');
-    else if (h.includes('maps.app.goo.gl') || h.includes('instagram.com') || h.includes('wa.me')) _sendPulse('lead');
+    const el = e.target.closest && e.target.closest('a,button'); if (!el) return;
+    const h = el.getAttribute('href') || '';
+    const txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 36);
+    if (h.startsWith('tel:')) _sendPulse('call', 0, 'Telefon');
+    else if (h.includes('maps.app.goo.gl')) _sendPulse('lead', 0, 'Google Maps');
+    else if (h.includes('wa.me')) _sendPulse('lead', 0, 'WhatsApp');
+    else if (h.includes('instagram.com')) _sendPulse('lead', 0, 'Instagram');
+    else if (txt && el.tagName === 'BUTTON') _sendPulse('click', 0, txt);
   }, { passive: true });
 })();
