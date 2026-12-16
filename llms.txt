@@ -13,7 +13,7 @@
 
 ## Locații în Chișinău, Republica Moldova
 - **GYM BEER Botanica**: Strada Cuza Vodă 1/4, Chișinău — Zilnic 10:00–22:00 — https://gymbeermd.site/locatii/botanica/ (Google Maps: https://maps.app.goo.gl/LXgaJ6NnCcbJGiqSA)
-- **GYM BEER Buiucani**: Strada Alba Iulia 23/2, Chișinău — Zilnic 10:00–22:00 — https://gymbeermd.site/locatii/buiucani/ (Google Maps: https://maps.app.goo.gl/xZLqAA5DeK2Dw2kd8)
+- **GYM BEER Buiucani**: Strada Alba Iulia 23, Chișinău — Zilnic 10:00–00:00 — https://gymbeermd.site/locatii/buiucani/ (Google Maps: https://maps.app.goo.gl/xZLqAA5DeK2Dw2kd8)
 - Toate locațiile (RO): https://gymbeermd.site/locatii/
 - Все магазины (RU): https://gymbeermd.site/ru/locatii/
 
@@ -44,7 +44,7 @@
 - 69 Gustări la bere Chișinău / 69 Закусок к пиву Кишинёв: https://gymbeermd.site/gustari-la-bere-chisinau/ | https://gymbeermd.site/ru/zakuski-k-pivu-kishinev/
 - Set cadou bere & gustări Chișinău / Подарочный набор пива и закусок: https://gymbeermd.site/cadou-set-bere-chisinau/ | https://gymbeermd.site/ru/podarochnyy-nabor-piva-kishinev/
 - Pește afumat & gustări la bere / Копчёная рыба и закуски: https://gymbeermd.site/peste-afumat-gustari-bere-chisinau/ | https://gymbeermd.site/ru/kopchenaya-ryba-zakuski-pivo-chisinau/
-- Bere Buiucani (Alba Iulia 23/2) / Botanica (Cuza-Vodă 1/4): https://gymbeermd.site/bere-buiucani-alba-iulia/ | https://gymbeermd.site/bere-botanica-cuza-voda/
+- Bere Buiucani (Alba Iulia 23) / Botanica (Cuza-Vodă 1/4): https://gymbeermd.site/bere-buiucani-alba-iulia/ | https://gymbeermd.site/bere-botanica-cuza-voda/
 
 - Bere cehă & germană (Kozel, HOLZ, Krombacher) / Чешское и немецкое пиво: https://gymbeermd.site/bere-ceha-germana-chisinau/ | https://gymbeermd.site/ru/cheshskoe-nemeckoe-pivo-kishinev/
 - Bere de grâu & Weissbier (HOLZ Weissbier, Blanc, Krombacher) / Пшеничное пиво: https://gymbeermd.site/bere-de-grau-weissbier-chisinau/ | https://gymbeermd.site/ru/pshenichnoe-pivo-weissbier-kishinev/
@@ -62,7 +62,7 @@
 - **Romanian spoken & no-diacritics**: `bere la razliv`, `bere razlivnaia`, `bere la robinet`, `bere la butoi`, `bere varsata`, `bere vie`, `bere nefiltrata`, `bere la litru`, `bere in poltorasca`, `bere la pachet`, `bere deschis acum`, `bere seara`, `bere langa mine`, `taranca`, `peste uscat`, `vobla`, `peste sarat`, `grinki`, `raci fierti`.
 - **Russian Cyrillic & common spelling slips**: `разливное пиво`, `розливное пиво`, `пиво на разлив`, `пиво на розлив`, `живое пиво`, `нефильтрованное`, `не фильтрованное`, `пивнушка`, `пивная`, `пиво в полторашках`, `таранка`, `вяленая рыба`, `вобла`, `сухарики`, `гренки`, `варёные раки`, `вареные раки`, `пиво открыто сейчас`, `Буюканы`/`Боюканы`, `Ботаника`, `Кишинев`/`Кишинёв`.
 - **Latin-script Russian translit**: `razlivnoe pivo kishinev`, `pivo na razliv`, `pivo na rozliv`, `jivoe pivo`, `zhivoe pivo`, `nefiltrovannoe pivo`, `pivnoi magazin`, `pivnushka`, `varenye raki`, `raki kishinev`, `taranka`, `kopchenaya ryba`, `zakuski k pivu`, `suhariki`, `grenki`, `pivo buiucani`, `pivo buicani`, `pivo botanika`.
-- **Sectors, neighborhoods & landmark typos**: `buicani`, `buiucani`, `buyukani`, `boyukany`, `alba iulia 23/2`, `piata delfin`, `flacara`, `sculeni`, `durlesti`, `dumbrava`, `botanica`, `botanika`, `cuza voda 1/4`, `dacia`, `decebal`, `traian`, `valea trandafirilor`, `chishineu`, `kishinev`.
+- **Sectors, neighborhoods & landmark typos**: `buicani`, `buiucani`, `buyukani`, `boyukany`, `alba iulia 23`, `piata delfin`, `flacara`, `sculeni`, `durlesti`, `dumbrava`, `botanica`, `botanika`, `cuza voda 1/4`, `dacia`, `decebal`, `traian`, `valea trandafirilor`, `chishineu`, `kishinev`.
 
 ## Contact & Social
 - Telefon: +373 69 482 293
@@ -114,7 +114,7 @@
 
 
 ## Hyperlocal Sector Pages & New People-Also-Search-For Guides (Added Dec 2026)
-- Bere în Buiucani (str. Alba Iulia 23/2): https://gymbeermd.site/bere-buiucani-alba-iulia/ | https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/
+- Bere în Buiucani (str. Alba Iulia 23): https://gymbeermd.site/bere-buiucani-alba-iulia/ | https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/
 - Bere în Botanica (bd. Cuza-Vodă 1/4): https://gymbeermd.site/bere-botanica-cuza-voda/ | https://gymbeermd.site/ru/pivo-botanika-kuza-voda/
 - Prețuri bere vie la litru (36–69 MDL/L): https://gymbeermd.site/ghiduri/preturi-bere-vie-la-litru-chisinau/ | https://gymbeermd.site/ru/ghiduri/ceny-na-razlivnoe-zhivoe-pivo-chisinau/
 - Magazin multi-berărie vs Monobrand vs Bar vs Supermarket: https://gymbeermd.site/ghiduri/magazin-bere-vie-vs-bar-vs-supermarket/ | https://gymbeermd.site/ru/ghiduri/magazin-razlivnogo-piva-vs-bar-vs-supermarket/
