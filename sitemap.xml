@@ -3465,4 +3465,58 @@
   <url><loc>https://gymbeermd.site/ru/meniu/maurt-vin-spumos-muscat/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://gymbeermd.site/meniu/lemonade-fresh-fruits/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://gymbeermd.site/ru/meniu/lemonade-fresh-fruits/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url>
+    <loc>https://gymbeermd.site/politica-de-confidentialitate/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/politica-de-confidentialitate/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/politika-konfidencialnosti/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/politica-de-confidentialitate/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/politika-konfidencialnosti/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/politica-de-confidentialitate/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/politika-konfidencialnosti/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/politica-de-confidentialitate/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/politica-de-cookies/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/politica-de-cookies/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/politika-cookie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/politica-de-cookies/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/politika-cookie/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/politica-de-cookies/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/politika-cookie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/politica-de-cookies/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/termeni-si-conditii/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/termeni-si-conditii/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/usloviya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/termeni-si-conditii/" />
+  </url>
+  <url>
+    <loc>https://gymbeermd.site/ru/usloviya/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gymbeermd.site/termeni-si-conditii/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gymbeermd.site/ru/usloviya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymbeermd.site/termeni-si-conditii/" />
+  </url>
 </urlset>

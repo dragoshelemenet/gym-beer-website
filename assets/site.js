@@ -754,6 +754,21 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
     lk.addEventListener('click', openPolicyModal);
     footerBase.appendChild(lk);
   }
+  if (footerBase && !footerBase.querySelector('[data-legal-links]')) {
+    const legalWrap = document.createElement('span');
+    legalWrap.setAttribute('data-legal-links', '1');
+    legalWrap.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center';
+    const legalItems = isRu
+      ? [['/ru/politika-konfidencialnosti/', 'Конфиденциальность'], ['/ru/politika-cookie/', 'Политика cookies'], ['/ru/usloviya/', 'Условия']]
+      : [['/politica-de-confidentialitate/', 'Confidențialitate'], ['/politica-de-cookies/', 'Politica cookies'], ['/termeni-si-conditii/', 'Termeni']];
+    legalItems.forEach(([href, label]) => {
+      const a = document.createElement('a');
+      a.href = href; a.textContent = label;
+      a.style.cssText = 'color:inherit;text-decoration:underline;opacity:0.88';
+      legalWrap.appendChild(a);
+    });
+    footerBase.appendChild(legalWrap);
+  }
 
   function renderBanner() {
     document.getElementById('wsod-cookie-bar')?.remove();
