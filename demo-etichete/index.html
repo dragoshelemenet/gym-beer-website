@@ -649,7 +649,7 @@
     const mc = document.getElementById("modal-canvas");
     const st = STYLES[styleIdx];
     renderCardCanvas(mc, item, st);
-    document.getElementById("modal-meta").innerHTML = `<strong>#${item.n} · ${item.name} — ${item.price}</strong>${st.label}${item.note ? `<br><span style="color:#f0b849">${item.note}</span>` : ""}`;
+    document.getElementById("modal-meta").innerHTML = `<strong>#${item.n} · ${item.name} - ${item.price}</strong>${st.label}${item.note ? `<br><span style="color:#f0b849">${item.note}</span>` : ""}`;
     document.getElementById("modal").classList.add("open");
   }
   document.getElementById("modal-close").onclick = () => document.getElementById("modal").classList.remove("open");

@@ -599,7 +599,7 @@ details.mc-section summary:hover .mc-cat-ico{opacity:1;color:var(--ink);transfor
 .menu-card[data-show="gustari"] [data-part="gustari"],
 .menu-card[data-show="snackuri"] [data-part="snackuri"]{margin-top:0;padding-top:0;border-top:0}
 
-/* Navigator vizual pe categorii (10 carduri ilustrate — 5 pe rând pe desktop) */
+/* Navigator vizual pe categorii (10 carduri ilustrate - 5 pe rând pe desktop) */
 .mc-visual-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 28px}
 .mc-visual-nav a.mc-vcard{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--ink);background:#fbf7ec;text-decoration:none;color:var(--ink);box-shadow:2px 2px 0 rgba(29,36,30,.12);transition:transform .15s,background .15s,box-shadow .15s}
 .mc-visual-nav a.mc-vcard[hidden]{display:none!important}

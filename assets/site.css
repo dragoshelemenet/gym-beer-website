@@ -5,12 +5,12 @@
 @media(max-width:390px){.container{width:calc(100% - 30px)}.hero-visual{height:310px}.hero h1{font-size:3.05rem}.numbers>div{align-items:start;flex-direction:column;gap:4px}.gallery-preview a{height:195px}.footer-top{grid-template-columns:1fr}.footer-intro{grid-column:auto}.drink-sidebar{grid-template-columns:1fr 105px}.accordion-count{display:none}.contact-actions{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-/* Official GYM BEER identity — provided artwork */
+/* Official GYM BEER identity - provided artwork */
 .site-header .brand.brand-custom,.site-footer .brand.brand-custom{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;letter-spacing:normal}
 .brand-custom .brand-image{display:block;width:176px;height:52px;max-width:100%;object-fit:contain;object-position:left center}
 .site-footer .brand-custom{background:#f7f6f2;padding:9px 12px;border-radius:5px;width:max-content}
 .site-footer .brand-custom .brand-image{width:190px;max-height:64px}
-/* V4 — compact, viewport-friendly layout and strictly contained brand mark */
+/* V4 - compact, viewport-friendly layout and strictly contained brand mark */
 .site-header{height:72px}
 .nav-wrap{gap:18px}
 .site-header .brand.brand-custom{flex:0 0 176px!important;width:176px;max-width:176px;min-width:0;overflow:hidden;line-height:0}
