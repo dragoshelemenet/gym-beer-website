@@ -173,6 +173,7 @@ def main() -> int:
     table: dict[str, str] = json.loads(DICT.read_text("utf-8")) if DICT.exists() else {}
     t = Translator(table)
     out: dict[Path, str] = {}
+    ro_updates: dict[Path, str] = {}
     for page in ro_pages():
         rel = page.relative_to(ROOT)
         src = page.read_text("utf-8")
@@ -180,7 +181,7 @@ def main() -> int:
         if not is_redirect:
             new_ro = hreflang(put_switch(src, rel, "ro"), rel, "ro")
             if new_ro != src and not check:
-                page.write_text(new_ro, "utf-8")
+                ro_updates[page] = new_ro
             src = new_ro
         doc = t.text_nodes(re.sub(re.escape(LANG_START) + ".*?" + re.escape(LANG_END), "", src, flags=re.S))
         doc = localize_head(doc, rel)
@@ -202,6 +203,8 @@ def main() -> int:
     merged = {k: table.get(k, "") for k in t.seen}
     unused = [k for k in table if k not in merged]
     if not check:
+        for page, new_ro in ro_updates.items():
+            page.write_text(new_ro, "utf-8")
         DICT.parent.mkdir(exist_ok=True)
         DICT.write_text(json.dumps(merged, ensure_ascii=False, indent=1) + "\n", "utf-8")
         if OUT.exists():
