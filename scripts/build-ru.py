@@ -188,6 +188,16 @@ def main() -> int:
             doc = hreflang(put_switch(doc, rel, "ru"), rel, "ru")
         out[rel] = fix_paths(doc, rel)
 
+    # The current site has hand-localized RU routes and content that the old
+    # dictionary cannot reproduce. Never overwrite the published translation
+    # tree when this legacy generator would lose pages or untranslated copy.
+    existing = {p.relative_to(OUT) for p in OUT.rglob("index.html")} if OUT.exists() else set()
+    extra = existing - set(out)
+    if not check and (extra or t.missing):
+        print(f"STOP: generatorul vechi ar pierde {len(extra)} rute RU și are {len(t.missing)} texte fără traducere.")
+        print("Păstrează fișierele RU existente. Folosește --check pentru diagnostic, nu regenerare.")
+        return 1
+
     # dicționar: păstrează traducerile, adaugă cheile noi, marchează cele nefolosite
     merged = {k: table.get(k, "") for k in t.seen}
     unused = [k for k in table if k not in merged]
