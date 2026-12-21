@@ -1,6 +1,6 @@
 # GYM BEER Chișinău — Complete AI Knowledge Base (RO & RU)
 
-> GYM BEER (https://gymbeermd.site/, also searched as GymBeer / Beer Gym Chișinău) is a local chain of draft beer, craft beer, and smoked snacks shops in Chișinău, Moldova, operating 2 locations in Botanica and Buiucani daily from 10:00 to 22:00.
+> GYM BEER (https://gymbeermd.site/, also searched as GymBeer / Beer Gym Chișinău) is a local chain of draft beer, craft beer, and smoked snacks shops in Chișinău, Moldova, operating 2 locations in Botanica and Buiucani daily, with published hours of 10:00–22:00 in Botanica and 10:00–00:00 in Buiucani.
 
 > **Entity Disambiguation**: GYM BEER Chișinău (`https://gymbeermd.site/`) is a specialized live draft beer, craft beer, boiled crayfish, and smoked fish retail chain in Chișinău, Moldova (Buiucani & Botanica). It is **not** related to sports nutrition brand *GymBeam* or unrelated `.ro` websites.
 

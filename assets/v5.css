@@ -797,3 +797,11 @@ html,body{overflow-x:clip}
 @media(max-width:600px){.seo-matrix-table th,.seo-matrix-table td{padding:7px 6px;font-size:.82rem}}
 
 @media print{.mc-calc-wrap,.mc-open,.mc-calc-btn{display:none!important}}
+
+/* Native disclosures and compact local directory. */
+.footer-hours{display:block;font-size:.85em;margin-top:2px;opacity:.86}
+.product-more summary,.guide-directory summary{font-weight:700;cursor:pointer;padding:8px 0}
+.product-more[open] summary{margin-bottom:10px}
+.guide-directory ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;padding-left:20px;margin-top:14px}
+.guide-directory a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+summary:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #bd9047;outline-offset:3px}
