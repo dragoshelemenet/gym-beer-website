@@ -615,241 +615,169 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
 }));
 
 
-/* ============================================================================
- * WSOD COOKIE CONSENT (LEGEA 133/2011 RM & GDPR) + GOOGLE CONSENT MODE V2 + META PIXEL
- * Implicit (până la „Acceptă”): 0 cookies de marketing, ad_storage = denied.
- * ============================================================================ */
+// Analytics and session replay are off until a visitor chooses each purpose.
 (() => {
-  const CONSENT_KEY = 'gymbeer_cookie_consent_v2';
-  const isRu = document.documentElement.lang?.toLowerCase().startsWith('ru');
-  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '', clarityId: 'zn9u4ebhhs' }, window.WSOD_PIXEL_CONFIG || {});
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ window.dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtag;
-  window.gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500
-  });
-  function clearMarketingCookies() {
-    ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au', '_ttp', '_clck', '_clsk'].forEach(name => {
-      document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}; SameSite=Lax`;
-    });
-  }
-  let pixelsBooted = false;
-  function bootClarityDeferred() {
-    if (!CFG.clarityId || document.getElementById('wsod-clarity-tag')) return;
-    const run = () => {
-      if (document.getElementById('wsod-clarity-tag')) return;
-      document.querySelectorAll('form,input,textarea,select').forEach(el => el.setAttribute('data-clarity-mask', 'true'));
-      window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
-      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
-      const s = document.createElement('script'); s.id = 'wsod-clarity-tag'; s.async = true;
-      s.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(CFG.clarityId);
-      document.head.appendChild(s);
-    };
-    setTimeout(() => {
-      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
-      else run();
-    }, 2400);
-  }
-  function bootConsentedPixels() {
-    if (pixelsBooted) return;
-    pixelsBooted = true;
-    window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-    const gId = CFG.ga4Id || CFG.googleAdsId;
-    if (gId) {
-      const s = document.createElement('script'); s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gId)}`;
-      document.head.appendChild(s);
-      window.gtag('js', new Date());
-      if (CFG.ga4Id) window.gtag('config', CFG.ga4Id, { anonymize_ip: true });
-      if (CFG.googleAdsId) window.gtag('config', CFG.googleAdsId);
-    }
-    if (CFG.metaPixelId) {
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      window.fbq('consent', 'grant');
-      window.fbq('init', CFG.metaPixelId);
-      window.fbq('track', 'PageView');
-    }
-    if (CFG.clarityId) bootClarityDeferred();
-  }
-  document.addEventListener('click', e => {
-    try { if (localStorage.getItem(CONSENT_KEY) !== 'accepted') return; } catch { return; }
-    const a = e.target.closest && e.target.closest('a'); if (!a) return;
-    const href = a.getAttribute('href') || '';
-    const eid = 'gb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-    if (href.startsWith('tel:')) {
-      window.gtag?.('event', 'contact_phone', { event_id: eid, page_path: location.pathname });
-      window.fbq?.('track', 'Contact', { channel: 'phone', page_path: location.pathname }, { eventID: eid });
-    } else if (href.includes('maps.app.goo.gl') || href.includes('google.com/maps')) {
-      window.gtag?.('event', 'find_location', { event_id: eid, page_path: location.pathname });
-      window.fbq?.('track', 'FindLocation', { page_path: location.pathname }, { eventID: eid });
-    } else if (href.includes('instagram.com') || href.includes('wa.me')) {
-      window.gtag?.('event', 'contact_social', { event_id: eid, page_path: location.pathname });
-      window.fbq?.('track', 'Lead', { channel: 'social', page_path: location.pathname }, { eventID: eid });
-    }
-  }, { passive: true });
-  function openPolicyModal() {
-    document.getElementById('gb-cookie-policy-modal')?.remove();
-    const m = document.createElement('div');
-    m.id = 'gb-cookie-policy-modal';
-    m.setAttribute('role', 'dialog');
-    m.setAttribute('aria-modal', 'true');
-    m.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(20,24,20,0.68);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif';
-    m.innerHTML = isRu ? `
-      <div style="max-width:620px;width:100%;max-height:86vh;overflow-y:auto;background:#fbf8f0;color:#1f2a22;border:2px solid #1f2a22;border-radius:12px;padding:22px 24px;box-shadow:6px 6px 0 #d2a557">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
-          <h2 style="margin:0;font-size:19px">Политика конфиденциальности и Cookies (Закон РМ № 133/2011)</h2>
-          <button type="button" data-close="1" style="border:1.5px solid #1f2a22;background:#efe2c6;border-radius:6px;padding:4px 10px;font-weight:800;cursor:pointer">✕</button>
-        </div>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>1. Общие сведения:</strong> Сайт <strong>gymbeermd.site</strong> (магазины GYM BEER, мун. Кишинёв, ул. Куза Водэ 1/4 и ул. Алба Юлия 23, тел. +373 69 482 293) является информационной витриной и не собирает персональные данные через онлайн-формы.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>2. Техническое хранение (необходимое):</strong> Ключ <code>gymbeer_cookie_consent_v2</code> в <code>localStorage</code> сохраняет ваш выбор («accepted» или «rejected») и не передаёт данные третьим лицам.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>3. Опциональные аналитические и рекламные cookies (только по согласию Opt-In: «Принять»):</strong> По умолчанию все рекламные модули заблокированы (Google Consent Mode v2: <code>denied</code>). Только если вы нажимаете «Принять», могут использоваться: <code>_ga</code> (Google Analytics 4 - анонимная статистика посещений, до 13–24 мес.), <code>_gcl_au</code> (Google Ads - 90 дней) и <code>_fbp</code> / <code>_fbc</code> (Meta Pixel - оценка эффективности рекламы в Instagram/Facebook и учёт звонков/переходов в карты, 90 дней) и <code>_clck</code> / <code>_clsk</code> (Microsoft Clarity - анонимизированная тепловая карта и запись навигации с маскировкой всех форм; загружается с задержкой 2.4с после согласия). При выборе «Только необходимые» эти cookies не загружаются и удаляются.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 14px"><strong>4. Ваши права (Закон № 133/2011):</strong> Вы можете в любой момент изменить или отозвать согласие кнопкой ниже, а также обратиться по тел. +373 69 482 293 или в надзорный орган <strong>CNPDCP (datepersonale.md)</strong>.</p>
-        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-          <button type="button" data-reset="1" style="padding:7px 14px;border-radius:6px;border:1.5px solid #1f2a22;background:#efe2c6;color:#1f2a22;font-weight:700;cursor:pointer">Сбросить выбор Cookies</button>
-          <button type="button" data-close="1" style="padding:7px 16px;border-radius:6px;border:1.5px solid #1f2a22;background:#1f2a22;color:#f3e6c9;font-weight:700;cursor:pointer">Понятно</button>
-        </div>
-      </div>` : `
-      <div style="max-width:620px;width:100%;max-height:86vh;overflow-y:auto;background:#fbf8f0;color:#1f2a22;border:2px solid #1f2a22;border-radius:12px;padding:22px 24px;box-shadow:6px 6px 0 #d2a557">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
-          <h2 style="margin:0;font-size:19px">Politica de Confidențialitate &amp; Cookies (Legea nr. 133/2011 RM)</h2>
-          <button type="button" data-close="1" style="border:1.5px solid #1f2a22;background:#efe2c6;border-radius:6px;padding:4px 10px;font-weight:800;cursor:pointer">✕</button>
-        </div>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>1. Informații generale:</strong> Site-ul <strong>gymbeermd.site</strong> (magazinele GYM BEER, mun. Chișinău, Str. Cuza Vodă 1/4 și Str. Alba Iulia 23, tel. +373 69 482 293) este o pagină informativă de prezentare și nu colectează date personale prin formulare online.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>2. Stocare tehnică strict necesară:</strong> Cheia <code>gymbeer_cookie_consent_v2</code> din <code>localStorage</code> reține local opțiunea ta („accepted” sau „rejected”) ca să nu îți reafișăm bara la fiecare pagină.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px"><strong>3. Cookies opționale de statistică și marketing (strict cu consimțământ Opt-In: „Acceptă”):</strong> În mod implicit, orice modul publicitar este blocat (Google Consent Mode v2: <code>denied</code>). Exclusiv dacă apeși „Acceptă”, se pot activa: <code>_ga</code> (Google Analytics 4 - statistici anonime de trafic, max. 13–24 luni), <code>_gcl_au</code> (Google Ads - 90 zile) și <code>_fbp</code> / <code>_fbc</code> (Meta Pixel - măsurarea eficienței reclamelor pe Instagram/Facebook și numărarea apelurilor sau deschiderilor locației pe hartă, 90 zile) și <code>_clck</code> / <code>_clsk</code> (Microsoft Clarity - hartă termică și reluare anonimizată a navigării, cu mascarea completă a formularelor și încărcare amânată pentru viteză maximă). Dacă alegi „Doar Necesare”, niciun cookie de marketing nu este setat.</p>
-        <p style="font-size:13.5px;line-height:1.55;margin:0 0 14px"><strong>4. Drepturile tale (Legea nr. 133/2011):</strong> Îți poți retrage sau modifica oricând acordul cu butonul de mai jos, ne poți contacta la +373 69 482 293 sau te poți adresa <strong>Centrului Național pentru Protecția Datelor cu Caracter Personal (CNPDCP - datepersonale.md)</strong>.</p>
-        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-          <button type="button" data-reset="1" style="padding:7px 14px;border-radius:6px;border:1.5px solid #1f2a22;background:#efe2c6;color:#1f2a22;font-weight:700;cursor:pointer">Resetează / Retrage Consimțământul</button>
-          <button type="button" data-close="1" style="padding:7px 16px;border-radius:6px;border:1.5px solid #1f2a22;background:#1f2a22;color:#f3e6c9;font-weight:700;cursor:pointer">Închide</button>
-        </div>
-      </div>`;
-    m.addEventListener('click', ev => {
-      if (ev.target === m || ev.target.closest('[data-close]')) m.remove();
-      if (ev.target.closest('[data-reset]')) {
-        try { localStorage.removeItem(CONSENT_KEY); } catch {}
-        clearMarketingCookies();
-        m.remove();
-        renderBanner();
-      }
-    });
-    document.body.appendChild(m);
-  }
-  window.openGymBeerCookiePolicy = openPolicyModal;
-
-  // Adaugă link discret „Cookies & Confidențialitate” în subsolul tuturor paginilor
-  const footerBase = document.querySelector('.footer-base');
-  if (footerBase && !footerBase.querySelector('[data-cookie-link]')) {
-    const lk = document.createElement('button');
-    lk.type = 'button';
-    lk.setAttribute('data-cookie-link', '1');
-    lk.style.cssText = 'background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;opacity:0.88';
-    lk.textContent = isRu ? 'Cookies и конфиденциальность' : 'Cookies & Confidențialitate';
-    lk.addEventListener('click', openPolicyModal);
-    footerBase.appendChild(lk);
-  }
-  if (footerBase && !footerBase.querySelector('[data-legal-links]')) {
-    const legalWrap = document.createElement('span');
-    legalWrap.setAttribute('data-legal-links', '1');
-    legalWrap.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center';
-    const legalItems = isRu
-      ? [['/ru/politika-konfidencialnosti/', 'Конфиденциальность'], ['/ru/politika-cookie/', 'Политика cookies'], ['/ru/usloviya/', 'Условия']]
-      : [['/politica-de-confidentialitate/', 'Confidențialitate'], ['/politica-de-cookies/', 'Politica cookies'], ['/termeni-si-conditii/', 'Termeni']];
-    legalItems.forEach(([href, label]) => {
-      const a = document.createElement('a');
-      a.href = href; a.textContent = label;
-      a.style.cssText = 'color:inherit;text-decoration:underline;opacity:0.88';
-      legalWrap.appendChild(a);
-    });
-    footerBase.appendChild(legalWrap);
-  }
-
-  function renderBanner() {
-    document.getElementById('wsod-cookie-bar')?.remove();
-    const bar = document.createElement('aside');
-    bar.id = 'wsod-cookie-bar';
-    bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', isRu ? 'Настройки cookie' : 'Preferințe cookies');
-    bar.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(740px,calc(100vw - 28px));z-index:9999;padding:13px 18px;border-radius:9px;background:#efe2c6;color:#1f2a22;border:2px solid #1f2a22;outline:1.5px solid rgba(31,42,34,0.35);outline-offset:-6px;box-shadow:4px 4px 0 #d2a557,0 14px 28px rgba(29,36,30,0.22);font-family:Inter,system-ui,sans-serif;font-size:12.5px;line-height:1.45';
-    bar.innerHTML = `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div style="flex:1 1 390px"><span style="display:inline-block;background:#f0b43c;color:#1f2a22;border:1.5px solid #1f2a22;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-right:7px">COOKIES</span>${isRu ? 'Мы используем технически необходимые файлы cookie и, только с вашего согласия, статистику и оценку рекламы (Google / Meta).' : 'Folosim cookies strict necesare funcționării site-ului și, doar cu acordul tău, statistici și măsurarea reclamelor (Google / Meta).'} <button type="button" data-policy="1" style="background:none;border:none;padding:0;color:#1f2a22;font-weight:800;text-decoration:underline;cursor:pointer;font-size:12.5px">${isRu ? 'Политика Cookies' : 'Politica Cookies'}</button>.</div><div style="display:flex;gap:8px;align-items:center;margin-left:auto"><button type="button" data-consent="rejected" style="padding:7px 13px;border-radius:5px;border:1.5px solid #1f2a22;background:#fbf8f0;color:#1f2a22;font-size:12px;font-weight:700;cursor:pointer">${isRu ? 'Только необходимые' : 'Doar Necesare'}</button><button type="button" data-consent="accepted" style="padding:7px 15px;border-radius:5px;border:1.5px solid #1f2a22;background:#1f2a22;color:#f3e6c9;box-shadow:3px 3px 0 #d2a557;font-size:12px;font-weight:700;cursor:pointer">${isRu ? 'Принять' : 'Acceptă'}</button></div></div>`;
-    bar.addEventListener('click', ev => {
-      if (ev.target.closest('[data-policy]')) { openPolicyModal(); return; }
-      const btn = ev.target.closest('button[data-consent]'); if (!btn) return;
-      const choice = btn.dataset.consent;
-      try { localStorage.setItem(CONSENT_KEY, choice); } catch {}
-      bar.remove();
-      if (choice === 'accepted') bootConsentedPixels(); else clearMarketingCookies();
-    });
-    document.body.appendChild(bar);
-  }
-  window.openWsodCookieSettings = renderBanner;
-  let saved = null; try { saved = localStorage.getItem(CONSENT_KEY); } catch {}
-  if (saved === 'accepted') bootConsentedPixels();
-  else if (saved !== 'rejected') renderBanner();
-
-  // 100% cookieless, zero-IP aggregate counter (Pulse v2: vizite, scroll, UTM, ecran, limbă, apeluri, click-uri)
-  const _t0 = Date.now();
-  const _sid = Math.random().toString(36).slice(2, 10);
-  const _qs = new URLSearchParams(location.search);
-  const _utm = [_qs.get('utm_source'), _qs.get('utm_campaign'), _qs.get('utm_content')].filter(Boolean).join(' / ').slice(0, 60);
-  const _vw = (screen.width || innerWidth) + 'x' + (screen.height || innerHeight);
-  const _lg = navigator.language || '';
-  let _maxScroll = 0;
-  const _measureScroll = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    if (h > 0) {
-      const p = Math.min(100, Math.round((scrollY / h) * 100));
-      if (p > _maxScroll) _maxScroll = p;
-    }
+  const {site, clarityId, policy} = {site:'gymbeer', clarityId:'zn9u4ebhhs', policy:document.documentElement.lang.startsWith("ru") ? "/ru/politika-cookie/" : "/politica-de-cookies/"};
+  const ru = document.documentElement.lang.toLowerCase().startsWith('ru');
+  const en = site === 'killy';
+  const key = site + '_privacy_v3';
+  const legacy = site + '_cookie_consent_v2';
+  const age = 180 * 86400000;
+  const off = {stats:false, replay:false};
+  const text = en ? {
+    title:'Cookies and privacy', details:'Cookie policy', settings:'Cookie settings', reject:'Reject optional', accept:'Accept', save:'Save choices', withdraw:'Withdraw consent',
+    body:'With your permission, Microsoft Clarity records interactions such as clicks and scrolling to help improve this site. You can withdraw consent at any time.',
+    replay:'Session replay (Microsoft Clarity)'
+  } : ru ? {
+    title:'Файлы cookie и конфиденциальность', details:'Подробнее', settings:'Настройки cookie', reject:'Отклонить все', accept:'Принять все', save:'Сохранить выбор', withdraw:'Отозвать согласие',
+    body:'С вашего согласия мы анализируем посещаемость и взаимодействие с сайтом. Выбор можно изменить внизу страницы.',
+    stats:'Статистика посещений (Pulse)', replay:'Запись сеансов (Microsoft Clarity)'
+  } : {
+    title:'Cookie-uri și confidențialitate', details:'Detalii', settings:'Setări cookie-uri', reject:'Refuz toate', accept:'Accept toate', save:'Salvez selecția', withdraw:'Retrag acordul',
+    body:'Cu acordul dumneavoastră, analizăm vizitele și modul de utilizare a site-ului. Puteți modifica oricând opțiunile din subsolul paginii.',
+    stats:'Statistici de vizitare (Pulse)', replay:'Reluarea sesiunilor (Microsoft Clarity)'
   };
-  const _sendPulse = (ev, dur, lb) => {
+  function read() {
     try {
-      const body = JSON.stringify({
-        s: 'gymbeer',
-        e: ev,
-        p: location.pathname || '/',
-        r: ev === 'view' ? (document.referrer || '') : '',
-        d: dur || 0,
-        sc: ev === 'leave' ? _maxScroll : 0,
-        lg: _lg,
-        vw: _vw,
-        utm: ev === 'view' ? _utm : '',
-        lb: lb || '',
-        sid: _sid
-      });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon('https://wsod.cloud/api/public/pulse-hit', new Blob([body], { type: 'text/plain' }));
-      } else {
-        fetch('https://wsod.cloud/api/public/pulse-hit', { method: 'POST', body, keepalive: true, mode: 'cors' });
+      const v = JSON.parse(localStorage.getItem(key) || 'null');
+      if (v && typeof v.at === 'number' && Date.now() >= v.at && Date.now()-v.at < age &&
+          typeof v.stats === 'boolean' && typeof v.replay === 'boolean') return v;
+    } catch {}
+    return null;
+  }
+  function clean() {
+    try {
+      for (const pair of document.cookie.split(';')) {
+        const name = pair.split('=')[0].trim();
+        if (!/^(_clck|_clsk|_ga(_.*)?|_gid|_gat|_gcl_au|_fb[pc]|_ttp)$/.test(name)) continue;
+        for (const domain of ['', '; Domain='+location.hostname.replace(/^www\./,'')])
+          document.cookie = name+'=; Max-Age=0; Path=/; SameSite=Lax'+domain;
       }
     } catch {}
+  }
+  function startStats() {
+    const t = Date.now();
+    let left = false, scroll = 0;
+    function send(e,lb='') {
+      if (!read()?.stats) return;
+      let r = '';
+      try { if (e==='view' && document.referrer) r=new URL(document.referrer).origin; } catch {}
+      const body=JSON.stringify({s:site,consent:true,e,p:location.pathname,r,lb,
+        d:e==='leave'?Math.round((Date.now()-t)/1000):0,sc:e==='leave'?scroll:0});
+      fetch('https://wsod.cloud/api/public/pulse-hit',{method:'POST',body,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+    }
+    send('view');
+    window.addEventListener('scroll',()=>{
+      const height=document.documentElement.scrollHeight-innerHeight;
+      if(height>0) scroll=Math.max(scroll,Math.min(100,Math.round(scrollY/height*100)));
+    },{passive:true});
+    function leave(){if(!left && Date.now()-t>=1000){left=true;send('leave');}}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();});
+    window.addEventListener('pagehide',leave);
+    document.addEventListener('click',e=>{
+      const href=e.target.closest?.('a')?.getAttribute('href') || '';
+      if(href.startsWith('tel:'))send('call','Telefon');
+      else if(/wa\.me|whatsapp\.com/.test(href))send('lead','WhatsApp');
+      else if(href.includes('instagram.com'))send('lead','Instagram');
+      else if(href.includes('t.me/'))send('lead','Telegram');
+    });
+  }
+  function startReplay() {
+    if(!read()?.replay || !clarityId) return;
+    document.querySelectorAll('form,input,textarea,select,[contenteditable], [class*="checkout"], [class*="cart"]').forEach(el=>el.setAttribute('data-clarity-mask','true'));
+    window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    const s=document.createElement('script');
+    s.async=true;s.referrerPolicy='no-referrer';
+    s.src='https://www.clarity.ms/tag/'+encodeURIComponent(clarityId);
+    document.head.append(s);
+  }
+  try {
+    if(!localStorage.getItem(key) && localStorage.getItem(legacy)==='rejected')
+      localStorage.setItem(key,JSON.stringify({...off,at:Date.now()}));
+    localStorage.removeItem(legacy);
+    if (!read()) localStorage.removeItem(key);
+  } catch {}
+  const footer = document.querySelector('.footer-legal,.footer-base') || document.querySelector('footer') || document.body;
+  const settings = document.createElement('div');
+  settings.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:6px auto;position:relative;font-size:14px';
+  const btn = (label, action, flat=false) => {
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=label;
+    b.style.cssText=flat?'background:none;border:0;text-decoration:underline;font:inherit;color:inherit;cursor:pointer;padding:6px':'min-height:40px;padding:8px 13px;border-radius:22px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-weight:600;white-space:normal';
+    b.onclick=action;return b;
   };
-  _sendPulse('view', 0, '');
-  addEventListener('scroll', _measureScroll, { passive: true });
-  let _left = false;
-  const _onLeave = () => {
-    if (_left) return;
-    _left = true;
-    _measureScroll();
-    const s = Math.round((Date.now() - _t0) / 1000);
-    if (s >= 1) _sendPulse('leave', s, '');
-  };
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') _onLeave(); });
-  window.addEventListener('pagehide', _onLeave);
-  document.addEventListener('click', e => {
-    const el = e.target.closest && e.target.closest('a,button'); if (!el) return;
-    const h = el.getAttribute('href') || '';
-    const txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 36);
-    if (h.startsWith('tel:')) _sendPulse('call', 0, 'Telefon');
-    else if (h.includes('maps.app.goo.gl')) _sendPulse('lead', 0, 'Google Maps');
-    else if (h.includes('wa.me')) _sendPulse('lead', 0, 'WhatsApp');
-    else if (h.includes('instagram.com')) _sendPulse('lead', 0, 'Instagram');
-    else if (txt && el.tagName === 'BUTTON') _sendPulse('click', 0, txt);
-  }, { passive: true });
+  const openButton=btn(text.settings,openPanel,true);
+  openButton.dataset.privacyOpen='';
+  settings.append(openButton);
+  const withdraw=btn(text.withdraw,()=>save(off),true);
+  withdraw.dataset.withdraw='';
+  settings.append(withdraw);
+  footer.append(settings);
+  const box=document.createElement('aside');
+  box.setAttribute('aria-label',text.title);
+  box.dataset.privacyPanel='';
+  box.style.cssText='position:fixed;inset:auto 0 14px;box-sizing:border-box;margin:auto;width:min(960px,calc(100% - 24px));max-height:68dvh;overflow:auto;z-index:2147483640;padding:16px 18px;font:14px/1.5 system-ui,sans-serif;letter-spacing:normal;text-align:left;background:#191d22;color:#fff;border:1px solid #ffffff50;border-radius:16px;box-shadow:0 6px 26px #0004';
+  const title=document.createElement('strong');title.textContent=text.title;
+  title.style.cssText='display:block;color:white;font:600 17px/1.35 system-ui;margin-bottom:4px';
+  const more=document.createElement('a');more.href=policy;more.textContent=text.details;more.style.cssText='color:#fff;text-decoration:underline';
+  box.append(title,text.body+' ',more);
+  const controls=document.createElement('div');
+  controls.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0';
+  const fields={};
+  if(!en) for(const name of ['stats','replay']){
+    const label=document.createElement('label');
+    label.style.cssText='display:flex;align-items:center;gap:7px;cursor:pointer;color:inherit;font:inherit';
+    const input=document.createElement('input'); input.type='checkbox';input.name=name;
+    input.style.cssText='margin:0;width:17px;height:17px;appearance:auto;flex:none';
+    fields[name]=input;label.append(input,text[name]);controls.append(label);
+  }
+  const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
+  actions.append(btn(text.reject,()=>save(off)));
+  if(!en)actions.append(btn(text.save,()=>save({stats:fields.stats.checked,replay:fields.replay.checked})));
+  actions.append(btn(text.accept,()=>save({stats:!en,replay:true})));
+  box.append(controls,actions);
+  function openPanel(){
+    const saved=read()||off;
+    for(const name in fields) fields[name].checked=saved[name];
+    document.body.append(box);
+  }
+  let timer;
+  function refresh(){
+    const v=read();
+    if (!v) {clean(); location.reload();return;}
+    clearTimeout(timer);
+    timer=setTimeout(refresh, Math.min(86400000,Math.max(30,v.at+age-Date.now())));
+  }
+  function activate(v){
+    withdraw.hidden=!(v?.stats || v?.replay);
+    withdraw.style.display=withdraw.hidden?'none':'inline-block';
+    if (!v?.replay) clean();
+    if (!v) {openPanel();return;}
+    refresh();
+    if (v.stats && !en) startStats();
+    if (v.replay) startReplay();
+  }
+  function save(v){
+    const was=read();
+    box.remove();
+    try {localStorage.setItem(key,JSON.stringify({...v,at:Date.now()}));}
+    catch {try{localStorage.removeItem(key);}catch{} clean();if(was)location.reload();return;}
+    if(was?.stats || was?.replay) {
+      if(was.replay && !v.replay) window.clarity?.('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
+      clean();location.reload();return;
+    }
+    activate(read());
+  }
+  window.addEventListener('storage',e=>{if(e.key===key || e.key===null){clean();location.reload();}});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  document.querySelectorAll('[data-privacy-settings]').forEach(b=>b.addEventListener('click',openPanel));
+  document.querySelectorAll('iframe[data-google-map]').forEach(frame=>{
+    const alt=btn(ru?'Загрузить карту Google и передать IP-адрес Google':'Încarcă harta și transmite adresa IP către Google',()=>{
+      frame.referrerPolicy='no-referrer';frame.src=frame.dataset.googleMap;alt.remove();
+    });
+    alt.style.cssText+=';position:absolute;inset:0;z-index:2;max-width:90%;height:max-content;margin:auto;background:#18231c;color:#fff';
+    frame.after(alt);
+  });
+  activate(read());
 })();
