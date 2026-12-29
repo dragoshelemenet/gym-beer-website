@@ -625,16 +625,16 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
   const age = 180 * 86400000;
   const off = {stats:false, replay:false};
   const text = en ? {
-    title:'Cookies and privacy', details:'Cookie policy', settings:'Cookie settings', reject:'Reject optional', accept:'Accept', save:'Save choices', withdraw:'Withdraw consent',
-    body:'With your permission, Microsoft Clarity records interactions such as clicks and scrolling to help improve this site. You can withdraw consent at any time.',
+    title:'Cookies and privacy', details:'Details', settings:'Cookie settings', reject:'Reject', accept:'Accept', save:'Save choices', withdraw:'Withdraw consent',
+    body:'With your consent, we use cookies to measure visits and record interactions.',
     replay:'Session replay (Microsoft Clarity)'
   } : ru ? {
-    title:'Файлы cookie и конфиденциальность', details:'Подробнее', settings:'Настройки cookie', reject:'Отклонить все', accept:'Принять все', save:'Сохранить выбор', withdraw:'Отозвать согласие',
-    body:'С вашего согласия мы анализируем посещаемость и взаимодействие с сайтом. Выбор можно изменить внизу страницы.',
+    title:'Файлы cookie и конфиденциальность', details:'Подробнее', settings:'Настройки cookie', reject:'Отклонить', accept:'Принять', save:'Сохранить выбор', withdraw:'Отозвать согласие',
+    body:'С вашего согласия мы используем cookie для статистики и записи действий на сайте.',
     stats:'Статистика посещений (Pulse)', replay:'Запись сеансов (Microsoft Clarity)'
   } : {
-    title:'Cookie-uri și confidențialitate', details:'Detalii', settings:'Setări cookie-uri', reject:'Refuz toate', accept:'Accept toate', save:'Salvez selecția', withdraw:'Retrag acordul',
-    body:'Cu acordul dumneavoastră, analizăm vizitele și modul de utilizare a site-ului. Puteți modifica oricând opțiunile din subsolul paginii.',
+    title:'Cookie-uri și confidențialitate', details:'Detalii', settings:'Setări cookie-uri', reject:'Refuz', accept:'Accept', save:'Salvez selecția', withdraw:'Retrag acordul',
+    body:'Cu acordul dvs., folosim cookie-uri pentru statistici și înregistrarea interacțiunilor.',
     stats:'Statistici de vizitare (Pulse)', replay:'Reluarea sesiunilor (Microsoft Clarity)'
   };
   function read() {
@@ -717,11 +717,13 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
   const box=document.createElement('aside');
   box.setAttribute('aria-label',text.title);
   box.dataset.privacyPanel='';
-  box.style.cssText='position:fixed;inset:auto 0 14px;box-sizing:border-box;margin:auto;width:min(960px,calc(100% - 24px));max-height:68dvh;overflow:auto;z-index:2147483640;padding:16px 18px;font:14px/1.5 system-ui,sans-serif;letter-spacing:normal;text-align:left;background:#191d22;color:#fff;border:1px solid #ffffff50;border-radius:16px;box-shadow:0 6px 26px #0004';
-  const title=document.createElement('strong');title.textContent=text.title;
-  title.style.cssText='display:block;color:white;font:600 17px/1.35 system-ui;margin-bottom:4px';
-  const more=document.createElement('a');more.href=policy;more.textContent=text.details;more.style.cssText='color:#fff;text-decoration:underline';
-  box.append(title,text.body+' ',more);
+  box.style.cssText='position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom));box-sizing:border-box;margin:auto;width:min(704px,calc(100% - 24px));max-height:74dvh;overflow:auto;z-index:2147483640;padding:14px 16px;font-family:inherit;font-size:14px;line-height:1.45;letter-spacing:normal;text-align:left;background:#f6f3ea;color:#1f2a22;border:1px solid #c9a774;border-radius:12px;box-shadow:0 6px 26px #071e4626;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap';
+  const copy=document.createElement('div');
+  copy.style.cssText='flex:2 1 314px;min-width:0;color:inherit;font:inherit';
+  const more=document.createElement('a');more.href=policy;more.textContent=text.details;
+  more.style.cssText='color:#32452f;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600';
+  copy.append(text.body+' ',more);
+  box.append(copy);
   const controls=document.createElement('div');
   controls.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0';
   const fields={};
@@ -732,15 +734,38 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
     input.style.cssText='margin:0;width:17px;height:17px;appearance:auto;flex:none';
     fields[name]=input;label.append(input,text[name]);controls.append(label);
   }
-  const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
-  actions.append(btn(text.reject,()=>save(off)));
-  if(!en)actions.append(btn(text.save,()=>save({stats:fields.stats.checked,replay:fields.replay.checked})));
-  actions.append(btn(text.accept,()=>save({stats:!en,replay:true})));
+  const actions=document.createElement('div');
+  actions.style.cssText='display:flex;flex:1 1 204px;gap:8px;align-items:stretch;flex-wrap:wrap';
+  const makeChoice=(label,action,kind)=>{
+    const choice=btn(label,action);
+    choice.dataset.choice=kind;
+    choice.style.cssText+=';flex:1 1 0;min-width:0;min-height:42px;padding:8px 6px;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;border-radius:8px;background:#f1e4c9;color:#32452f;border-color:#32452f;font-size:14px;font-weight:700;line-height:1.3';
+    actions.append(choice);
+    return choice;
+  };
+  makeChoice(text.reject,()=>save(off),'reject');
+  makeChoice(text.accept,()=>save({stats:!en,replay:true}),'accept');
+  const custom=Object.keys(fields).length>0;
+  const toggle=btn(en?'Settings':ru?'Настройки':'Setări',()=>expand(controls.hidden),true);
+  toggle.style.cssText+=';font-size:14px;font-weight:600;line-height:1.35;letter-spacing:normal;color:#32452f;text-underline-offset:3px;padding:3px 6px;text-transform:none';
+  toggle.setAttribute('aria-controls','privacy-options');
+  controls.id='privacy-options';
+  controls.style.cssText='width:100%;gap:9px;margin:2px 0';
+  if(custom)copy.append(' ',toggle);
+  const apply=custom?makeChoice(text.save,()=>save({stats:fields.stats.checked,replay:fields.replay.checked}),'save'):null;
+  if(apply) apply.style.flexBasis='100%';
+  function expand(show){
+    toggle.setAttribute('aria-expanded',String(show));
+    controls.hidden=!show;controls.style.display=show?'grid':'none';
+    if(apply){apply.hidden=!show;apply.style.display=show?'block':'none';}
+  }
   box.append(controls,actions);
-  function openPanel(){
+  function openPanel(detailed=true){
     const saved=read()||off;
     for(const name in fields) fields[name].checked=saved[name];
+    expand(custom && Boolean(detailed));
     document.body.append(box);
+    if(detailed)(fields.stats || actions.firstElementChild).focus({preventScroll:true});
   }
   let timer;
   function refresh(){
@@ -753,7 +778,7 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
     withdraw.hidden=!(v?.stats || v?.replay);
     withdraw.style.display=withdraw.hidden?'none':'inline-block';
     if (!v?.replay) clean();
-    if (!v) {openPanel();return;}
+    if (!v) {openPanel(false);return;}
     refresh();
     if (v.stats && !en) startStats();
     if (v.replay) startReplay();
