@@ -717,29 +717,30 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
   const box=document.createElement('aside');
   box.setAttribute('aria-label',text.title);
   box.dataset.privacyPanel='';
-  box.style.cssText='position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom));box-sizing:border-box;margin:auto;width:min(704px,calc(100% - 24px));max-height:74dvh;overflow:auto;z-index:2147483640;padding:14px 16px;font-family:inherit;font-size:14px;line-height:1.45;letter-spacing:normal;text-align:left;background:#f6f3ea;color:#1f2a22;border:1px solid #c9a774;border-radius:12px;box-shadow:0 6px 26px #071e4626;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap';
+  box.style.cssText='position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom));box-sizing:border-box;margin:auto;width:min(690px,calc(100% - 24px));max-height:74dvh;overflow:auto;z-index:2147483640;padding:9px 10px 9px 20px;font-family:inherit;font-size:12.5px;line-height:1.4;letter-spacing:normal;text-align:left;background:rgba(246,243,234,.92);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);color:#1f2a22;border:1px solid rgba(201,167,116,.55);border-radius:999px;box-shadow:0 14px 36px rgba(15,24,18,.18),inset 0 1px 0 rgba(255,255,255,.75);display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap';
   const copy=document.createElement('div');
-  copy.style.cssText='flex:2 1 314px;min-width:0;color:inherit;font:inherit';
+  copy.style.cssText='flex:1 1 280px;min-width:0;color:inherit;font:inherit';
   const more=document.createElement('a');more.href=policy;more.textContent=text.details;
-  more.style.cssText='color:#32452f;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600';
+  more.style.cssText='color:#2c4029;text-decoration:underline;text-underline-offset:2px;font:inherit;font-weight:600';
   copy.append(text.body+' ',more);
   box.append(copy);
   const controls=document.createElement('div');
-  controls.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0';
+  controls.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:4px 0';
   const fields={};
   if(!en) for(const name of ['stats','replay']){
     const label=document.createElement('label');
     label.style.cssText='display:flex;align-items:center;gap:7px;cursor:pointer;color:inherit;font:inherit';
     const input=document.createElement('input'); input.type='checkbox';input.name=name;
-    input.style.cssText='margin:0;width:17px;height:17px;appearance:auto;flex:none';
+    input.style.cssText='margin:0;width:16px;height:16px;appearance:auto;flex:none;accent-color:#32452f';
     fields[name]=input;label.append(input,text[name]);controls.append(label);
   }
   const actions=document.createElement('div');
-  actions.style.cssText='display:flex;flex:1 1 204px;gap:8px;align-items:stretch;flex-wrap:wrap';
+  actions.style.cssText='display:flex;flex-shrink:0;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto';
   const makeChoice=(label,action,kind)=>{
     const choice=btn(label,action);
     choice.dataset.choice=kind;
-    choice.style.cssText+=';flex:1 1 0;min-width:0;min-height:42px;padding:8px 6px;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;border-radius:8px;background:#f1e4c9;color:#32452f;border-color:#32452f;font-size:14px;font-weight:700;line-height:1.3';
+    const isAcc = kind === 'accept';
+    choice.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 15px;white-space:nowrap;letter-spacing:normal;text-transform:none;border-radius:999px;cursor:pointer;font:inherit;font-size:12.5px;line-height:1;'+(isAcc?'background:linear-gradient(180deg,#3f593b,#283a25);color:#f6f3ea;border:1px solid transparent;font-weight:700':'background:rgba(50,69,47,.08);color:#283a25;border:1px solid rgba(50,69,47,.28);font-weight:600');
     actions.append(choice);
     return choice;
   };
@@ -747,17 +748,18 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
   makeChoice(text.accept,()=>save({stats:!en,replay:true}),'accept');
   const custom=Object.keys(fields).length>0;
   const toggle=btn(en?'Settings':ru?'Настройки':'Setări',()=>expand(controls.hidden),true);
-  toggle.style.cssText+=';font-size:14px;font-weight:600;line-height:1.35;letter-spacing:normal;color:#32452f;text-underline-offset:3px;padding:3px 6px;text-transform:none';
+  toggle.style.cssText+=';font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:normal;color:#2c4029;text-underline-offset:2px;padding:2px 4px;text-transform:none';
   toggle.setAttribute('aria-controls','privacy-options');
   controls.id='privacy-options';
-  controls.style.cssText='width:100%;gap:9px;margin:2px 0';
+  controls.style.cssText='width:100%;gap:8px;margin:2px 0';
   if(custom)copy.append(' ',toggle);
   const apply=custom?makeChoice(text.save,()=>save({stats:fields.stats.checked,replay:fields.replay.checked}),'save'):null;
-  if(apply) apply.style.flexBasis='100%';
   function expand(show){
     toggle.setAttribute('aria-expanded',String(show));
     controls.hidden=!show;controls.style.display=show?'grid':'none';
-    if(apply){apply.hidden=!show;apply.style.display=show?'block':'none';}
+    box.style.borderRadius=show||window.innerWidth<=680?'18px':'999px';
+    box.style.padding=show||window.innerWidth<=680?'12px 16px':'9px 10px 9px 20px';
+    if(apply){apply.hidden=!show;apply.style.display=show?'inline-flex':'none';}
   }
   box.append(controls,actions);
   function openPanel(detailed=true){
