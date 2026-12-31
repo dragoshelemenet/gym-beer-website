@@ -1,3 +1,10 @@
+# GYM BEER (https://gymbeermd.site) — AI & Search Crawler Notice
+# For a clean, low-token Markdown sitemap of all public pages:
+#   https://gymbeermd.site/llm-sitemap.md
+# Summary: https://gymbeermd.site/llms.txt
+# Full catalog: https://gymbeermd.site/llms-full.txt
+# Standard XML sitemap: https://gymbeermd.site/sitemap.xml
+
 User-agent: *
 Allow: /
 
