@@ -1,5 +1,6 @@
 # GYM BEER (gymbeermd.site) — LLM Markdown Sitemap
 
+> Page content: https://gymbeermd.site/llm-content.md
 > Clean, low-token Markdown index of all public indexable pages on https://gymbeermd.site.
 > Generated from https://gymbeermd.site/sitemap.xml on 2026-12-31.
 > Total URLs indexed: 380

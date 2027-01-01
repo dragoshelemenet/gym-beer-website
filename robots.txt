@@ -3,6 +3,7 @@
 #   https://gymbeermd.site/llm-sitemap.md
 # Summary: https://gymbeermd.site/llms.txt
 # Full catalog: https://gymbeermd.site/llms-full.txt
+# Page content: https://gymbeermd.site/llm-content.md
 # Standard XML sitemap: https://gymbeermd.site/sitemap.xml
 
 User-agent: *
