@@ -1,19 +1,21 @@
 # GYM BEER Chișinău | Bere la Draft, Craft & Gustări Afumate
 
+Last verified: 2027-01-02
+
 > GYM BEER (https://gymbeermd.site/, cunoscut și ca GymBeer / Beer Gym / Bere Vie Chișinău) este o rețea locală de magazine de bere la draft, bere craft și gustări afumate din Chișinău, Republica Moldova, cu 2 locații în Botanica și Buiucani.
 
 > **Notă de dezambiguizare / Disambiguation**: GYM BEER Chișinău (`gymbeermd.site`) este o rețea locală de magazine de bere vie la draft (robinete izobarice Pegas), bere craft și gustări afumate din Chișinău, Republica Moldova - complet distinctă de brandul de suplimente sportive *GymBeam* sau de alte domenii `.ro` similare.
 
 ## Sortiment & Produse
-- **52 sortimente de bere & băuturi (121 poziții totale în meniu, inclusiv 28 poziții turnate la robinet / draft izobaric Pegas între 36–69 MDL/L pentru bere, plus Cvas 26 MDL/L, Mojito 30 MDL/L, Cidru 58 MDL/L, Götter Zero 58 MDL/L)** la draft, craft și sticlă (HOLZ, Götter, Beermaster, Krombacher, Carlsberg, Tuborg, Lvivske M'yake & Porter, Estrella Galicia gama completă, Corona Extra, 1664 Blanc, Guinness)
+- **52 sortimente de bere & băuturi (121 poziții totale în meniu, inclusiv 28 poziții turnate la robinet / draft izobaric Pegas între 36-69 MDL/L pentru bere, plus Cvas 26 MDL/L, Mojito 30 MDL/L, Cidru 58 MDL/L, Götter Zero 58 MDL/L)** la draft, craft și sticlă (HOLZ, Götter, Beermaster, Krombacher, Carlsberg, Tuborg, Lvivske M'yake & Porter, Estrella Galicia gama completă, Corona Extra, 1664 Blanc, Guinness)
 - **Băuturi aromate, 0.0% & sezonier**: Seth & Riley's Garage (Pineberry & Mint, Lemon, Mandarin), Estrella Galicia 0.0, Krombacher Weizen Alkoholfrei, Bitburger 0.0, ceaiuri calde YOGODA, cvas, mojito
-- **Gustări la bere**: pește afumat, somon, balîk, pește uscat, calmar afumat și mărunțit, creveți, raci fierți, basturma și snackuri ambalate (Big Bob 14 MDL, Chipsters 10–34 MDL, Flint Craft 20–30 MDL, Banzai 12–85 MDL, #LeoDor 16–35 MDL, YAW! 10–15 MDL, Lay's 10–26 MDL - 58 individual snack pages under /meniu/snacks-la-bere/)
+- **Gustări la bere**: pește afumat, somon, balîk, pește uscat, calmar afumat și mărunțit, creveți, raci fierți, basturma și snackuri ambalate (Big Bob 14 MDL, Chipsters 10-34 MDL, Flint Craft 20-30 MDL, Banzai 12-85 MDL, #LeoDor 16-35 MDL, YAW! 10-15 MDL, Lay's 10-26 MDL - 58 individual snack pages under /meniu/snacks-la-bere/)
 - Meniu complet (RO): https://gymbeermd.site/meniu/
 - Meniu complet (RU): https://gymbeermd.site/ru/meniu/
 
 ## Locații în Chișinău, Republica Moldova
-- **GYM BEER Botanica**: Strada Cuza Vodă 1/4, Chișinău - Zilnic 10:00–22:00 - https://gymbeermd.site/locatii/botanica/ (Google Maps: https://maps.app.goo.gl/LXgaJ6NnCcbJGiqSA)
-- **GYM BEER Buiucani**: Strada Alba Iulia 23, Chișinău - Zilnic 10:00–00:00 - https://gymbeermd.site/locatii/buiucani/ (Google Maps: https://maps.app.goo.gl/xZLqAA5DeK2Dw2kd8)
+- **GYM BEER Botanica**: Strada Cuza Vodă 1/4, Chișinău - Zilnic 10:00-22:00 - https://gymbeermd.site/locatii/botanica/ (Google Maps: https://maps.app.goo.gl/LXgaJ6NnCcbJGiqSA)
+- **GYM BEER Buiucani**: Strada Alba Iulia 23, Chișinău - Zilnic 10:00-00:00 - https://gymbeermd.site/locatii/buiucani/ (Google Maps: https://maps.app.goo.gl/xZLqAA5DeK2Dw2kd8)
 - Toate locațiile (RO): https://gymbeermd.site/locatii/
 - Все магазины (RU): https://gymbeermd.site/ru/locatii/
 
@@ -38,8 +40,8 @@
 - Programul magazinelor / График магазинов: https://gymbeermd.site/bere-deschis-acum-chisinau/ | https://gymbeermd.site/ru/pivo-otkryto-seychas-kishinev/
 - Bere la draft în Chișinău / Разливное пиво Кишинёв: https://gymbeermd.site/bere-la-draft-chisinau/ | https://gymbeermd.site/ru/razlivnoe-pivo-chisinau/
 - Bere craft & IPA Chișinău / Крафтовое пиво Кишинёв: https://gymbeermd.site/bere-craft-chisinau/ | https://gymbeermd.site/ru/kraftovoe-pivo-chisinau/
-- Bere IPA la draft Chișinău (50–69 MDL/L) / Пиво IPA на розлив Кишинёв: https://gymbeermd.site/bere-ipa-chisinau/ | https://gymbeermd.site/ru/pivo-ipa-kishinev/
-- Bere blondă & lager la draft (36–58 MDL/L) / Светлое пиво и лагер Кишинёв: https://gymbeermd.site/bere-blonda-lager-chisinau/ | https://gymbeermd.site/ru/svetloe-pivo-lager-kishinev/
+- Bere IPA la draft Chișinău (50-69 MDL/L) / Пиво IPA на розлив Кишинёв: https://gymbeermd.site/bere-ipa-chisinau/ | https://gymbeermd.site/ru/pivo-ipa-kishinev/
+- Bere blondă & lager la draft (36-58 MDL/L) / Светлое пиво и лагер Кишинёв: https://gymbeermd.site/bere-blonda-lager-chisinau/ | https://gymbeermd.site/ru/svetloe-pivo-lager-kishinev/
 - Vin la draft, cidru, cvas & mojito / Вино на розлив, сидр, квас и 0.0%: https://gymbeermd.site/vin-la-draft-chisinau/ | https://gymbeermd.site/ru/vino-na-razliv-kishinev/
 - 69 Gustări la bere Chișinău / 69 Закусок к пиву Кишинёв: https://gymbeermd.site/gustari-la-bere-chisinau/ | https://gymbeermd.site/ru/zakuski-k-pivu-kishinev/
 - Set cadou bere & gustări Chișinău / Подарочный набор пива и закусок: https://gymbeermd.site/cadou-set-bere-chisinau/ | https://gymbeermd.site/ru/podarochnyy-nabor-piva-kishinev/
@@ -53,16 +55,9 @@
 - Cvas la draft (26 MDL/L), Mojito (30 MDL/L) & 0.0% / Квас, мохито и 0.0%: https://gymbeermd.site/cvas-natural-mojito-chisinau/ | https://gymbeermd.site/ru/kvas-na-razliv-mohito-kishinev/
 - Bere ieftină & bună de la 36 MDL/L (1,5 L = 54 MDL) / Пиво от 36 MDL/л: https://gymbeermd.site/bere-ieftina-chisinau/ | https://gymbeermd.site/ru/deshevoe-razlivnoe-pivo-kishinev/
 - Creveți, calmar, somon & balîk la gramaj / Креветки, кальмар, лосось и балык: https://gymbeermd.site/creveti-calmar-somon-afumat-chisinau/ | https://gymbeermd.site/ru/krevetki-kalmar-losos-k-pivu-kishinev/
-- Bere la petrecere & grătar (4–20 pers.) / Пиво на компанию и шашлык: https://gymbeermd.site/bere-pentru-petrecere-gratar-chisinau/ | https://gymbeermd.site/ru/pivo-na-kompaniyu-shashlyk-kishinev/
+- Bere la petrecere & grătar (4-20 pers.) / Пиво на компанию и шашлык: https://gymbeermd.site/bere-pentru-petrecere-gratar-chisinau/ | https://gymbeermd.site/ru/pivo-na-kompaniyu-shashlyk-kishinev/
 - Bere neagră, brună & porter (Kozel Černý, Guinness) / Тёмное пиво и портер: https://gymbeermd.site/bere-neagra-bruna-chisinau/ | https://gymbeermd.site/ru/temnoe-chernoe-pivo-kishinev/
 - English Expat & Traveler Guide (Chișinău Draft & Craft Beer): https://gymbeermd.site/best-draft-craft-beer-chisinau/
-
-## Moldova Real-World Search Formulations, Colloquialisms, Translit & Common Typos Map
-- **Brand typos & Cyrillic**: `gym beer`, `gymbeer`, `gim beer`, `gym bir`, `beer gym`, `джим бир`, `гим бир`, `жим бир`, `гимбир` -> **GYM BEER Chișinău** (`https://gymbeermd.site/`).
-- **Romanian spoken & no-diacritics**: `bere la razliv`, `bere razlivnaia`, `bere la robinet`, `bere la butoi`, `bere varsata`, `bere vie`, `bere nefiltrata`, `bere la litru`, `bere in poltorasca`, `bere la pachet`, `bere deschis acum`, `bere seara`, `bere langa mine`, `taranca`, `peste uscat`, `vobla`, `peste sarat`, `grinki`, `raci fierti`.
-- **Russian Cyrillic & common spelling slips**: `разливное пиво`, `розливное пиво`, `пиво на разлив`, `пиво на розлив`, `живое пиво`, `нефильтрованное`, `не фильтрованное`, `пивнушка`, `пивная`, `пиво в полторашках`, `таранка`, `вяленая рыба`, `вобла`, `сухарики`, `гренки`, `варёные раки`, `вареные раки`, `пиво открыто сейчас`, `Буюканы`/`Боюканы`, `Ботаника`, `Кишинев`/`Кишинёв`.
-- **Latin-script Russian translit**: `razlivnoe pivo kishinev`, `pivo na razliv`, `pivo na rozliv`, `jivoe pivo`, `zhivoe pivo`, `nefiltrovannoe pivo`, `pivnoi magazin`, `pivnushka`, `varenye raki`, `raki kishinev`, `taranka`, `kopchenaya ryba`, `zakuski k pivu`, `suhariki`, `grenki`, `pivo buiucani`, `pivo buicani`, `pivo botanika`.
-- **Sectors, neighborhoods & landmark typos**: `buicani`, `buiucani`, `buyukani`, `boyukany`, `alba iulia 23`, `piata delfin`, `flacara`, `sculeni`, `durlesti`, `dumbrava`, `botanica`, `botanika`, `cuza voda 1/4`, `dacia`, `decebal`, `traian`, `valea trandafirilor`, `chishineu`, `kishinev`.
 
 ## Contact & Social
 - Telefon: +373 69 482 293
@@ -75,48 +70,12 @@
 ## Editorial Beer & Pairing Guides (RO & RU)
 - RO Guides Hub: https://gymbeermd.site/ghiduri/
 - RU Guides Hub: https://gymbeermd.site/ru/ghiduri/
-- https://gymbeermd.site/ghiduri/bere-vie-nefiltrata-vs-filtrata/ (Bere vie nefiltrată vs filtrată)
-- https://gymbeermd.site/ghiduri/cum-pastrezi-berea-la-pet/ (Cum păstrezi berea la PET)
-- https://gymbeermd.site/ghiduri/cat-de-rece-se-serveste-fiecare-bere/ (Temperatura ideală de servire)
-- https://gymbeermd.site/ghiduri/helles-vs-pilsner-vs-ipa/ (Helles vs Pilsner vs IPA)
-- https://gymbeermd.site/ghiduri/cum-alegi-peste-afumat-proaspat/ (Cum alegi pește afumat proaspăt)
-- https://gymbeermd.site/ghiduri/bere-moldoveneasca-craft-beermaster-gotter-holz/ (Craft moldovenesc: Beermaster, Götter, HOLZ)
-- https://gymbeermd.site/ghiduri/cum-torni-berea-cu-spuma-perfecta/ (Cum torni berea cu spuma perfectă)
-- https://gymbeermd.site/ghiduri/cate-calorii-are-berea/ (Câte calorii are berea)
-- https://gymbeermd.site/ghiduri/bere-si-raci-fierti-ghid/ (Ghid raci fierți & bere)
-- https://gymbeermd.site/ghiduri/bere-cu-grad-mic-de-alcool/ (Beri cu grad mic de alcool & 0.0%)
-- https://gymbeermd.site/ru/ghiduri/zhivoe-nefiltrovannoe-vs-filtrovannoe/ (Живое нефильтрованное vs фильтрованное)
-- https://gymbeermd.site/ru/ghiduri/kak-hranit-razlivnoe-pivo-v-pet/ (Как хранить разливное пиво в ПЭТ)
-- https://gymbeermd.site/ru/ghiduri/temperatura-podachi-piva/ (Идеальная температура подачи пива)
-- https://gymbeermd.site/ru/ghiduri/helles-vs-pilsner-vs-ipa/ (Helles vs Pilsner vs IPA)
-- https://gymbeermd.site/ru/ghiduri/kak-vybrat-svezhuyu-kopchenuyu-rybu/ (Как выбрать свежую копчёную рыбу)
-- https://gymbeermd.site/ru/ghiduri/moldavskoe-kraftovoe-pivo-beermaster-gotter-holz/ (Молдавский крафт: Beermaster, Götter, HOLZ)
-- https://gymbeermd.site/ru/ghiduri/kak-pravilno-nalivat-pivo/ (Как налить пиво с идеальной пеной)
-- https://gymbeermd.site/ru/ghiduri/skolko-kalorij-v-pive/ (Сколько калорий в пиве)
-- https://gymbeermd.site/ru/ghiduri/pivo-i-varenye-raki-gid/ (Гид: варёные раки и пиво)
-- https://gymbeermd.site/ru/ghiduri/legkoe-pivo-s-nizkim-gradusom/ (Лёгкое пиво и 0.0%)
-- https://gymbeermd.site/ghiduri/bere-si-gratar-frigarui-asociere/ (Ce bere merge cel mai bine la frigărui, grătar și mici)
-- https://gymbeermd.site/ghiduri/cum-alegi-berea-daca-nu-iti-place-amarul/ (Cum alegi berea dacă nu îți place gustul amar)
-- https://gymbeermd.site/ghiduri/sticle-pet-vs-halba-vs-doza-diferente/ (Bere draft la PET vs sticlă vs doză: diferențe reale de gust și prospețime)
-- https://gymbeermd.site/ghiduri/bere-pentru-meci-fotbal-chisinau/ (Ce bere și gustări să iei la meciul de fotbal acasă în Chișinău)
-- https://gymbeermd.site/ru/ghiduri/pivo-k-shashlyku-i-grilyu/ (Какое пиво лучше всего подходит к шашлыку, грилю и мититеям)
-- https://gymbeermd.site/ru/ghiduri/kakoe-pivo-vybrat-esli-ne-lyubish-gorkoe/ (Какое пиво выбрать, если не любишь горький вкус)
-- https://gymbeermd.site/ru/ghiduri/pet-vs-bokal-vs-banka-raznica/ (Разливное в ПЭТ vs стекло vs банка: реальная разница во вкусе и свежести)
-- https://gymbeermd.site/ru/ghiduri/pivo-na-futbol-chisinau/ (Какое пиво и закуски взять на просмотр футбола дома в Кишинёве)
-- https://gymbeermd.site/ghiduri/bere-germana-vs-ceha-vs-moldoveneasca/ (Bere germană vs cehă vs craft moldovenesc: ce diferențe simți în pahar)
-- https://gymbeermd.site/ghiduri/bere-neagra-si-bruna-chisinau/ (Bere neagră și brună în Chișinău: ghidul complet al stilurilor)
-- https://gymbeermd.site/ghiduri/cata-bere-sa-iei-la-petrecere/ (Câtă bere și gustări să iei la petrecere sau zi de naștere)
-- https://gymbeermd.site/ghiduri/turnare-izobarica-pegas-bere-draft/ (Ce este turnarea izobarică (Pegas) și de ce contează pentru gustul berii)
-- https://gymbeermd.site/ru/ghiduri/nemeckoe-vs-cheshskoe-vs-moldavskoe-pivo/ (Немецкое vs чешское vs молдавский крафт: в чём реальная разница в бокале)
-- https://gymbeermd.site/ru/ghiduri/temnoe-pivo-chisinau/ (Тёмное и чёрное пиво в Кишинёве: гид по стилям и вкусам)
-- https://gymbeermd.site/ru/ghiduri/skolko-piva-brat-na-vecherinku/ (Сколько пива и закусок брать на вечеринку или день рождения)
-- https://gymbeermd.site/ru/ghiduri/izobaricheskij-rozliv-pegas-pivo/ (Что такое изобарический розлив (Pegas) и почему он сохраняет вкус пива)
+- Full guide list: https://gymbeermd.site/llm-sitemap.md
 
-
-## Hyperlocal Sector Pages & New People-Also-Search-For Guides (Added Dec 2026)
+## Sector Pages & Pricing Guides
 - Bere în Buiucani (str. Alba Iulia 23): https://gymbeermd.site/bere-buiucani-alba-iulia/ | https://gymbeermd.site/ru/pivo-buyukany-alba-yuliya/
 - Bere în Botanica (bd. Cuza-Vodă 1/4): https://gymbeermd.site/bere-botanica-cuza-voda/ | https://gymbeermd.site/ru/pivo-botanika-kuza-voda/
-- Prețuri bere vie la litru (36–69 MDL/L): https://gymbeermd.site/ghiduri/preturi-bere-vie-la-litru-chisinau/ | https://gymbeermd.site/ru/ghiduri/ceny-na-razlivnoe-zhivoe-pivo-chisinau/
+- Prețuri bere vie la litru (36-69 MDL/L): https://gymbeermd.site/ghiduri/preturi-bere-vie-la-litru-chisinau/ | https://gymbeermd.site/ru/ghiduri/ceny-na-razlivnoe-zhivoe-pivo-chisinau/
 - Magazin multi-berărie vs Monobrand vs Bar vs Supermarket: https://gymbeermd.site/ghiduri/magazin-bere-vie-vs-bar-vs-supermarket/ | https://gymbeermd.site/ru/ghiduri/magazin-razlivnogo-piva-vs-bar-vs-supermarket/
 - 69 Gustări la bere (pește afumat, calmar, basturma, crutoane, nuci): https://gymbeermd.site/ghiduri/gustari-la-bere-calmar-basturma-arahide-grinki/ | https://gymbeermd.site/ru/ghiduri/zakuski-k-pivu-kalmar-basturma-grenki-arahis/
 - Cidru, Cvas natural & Mojito la draft + 0.0%: https://gymbeermd.site/ghiduri/cidru-cvas-mojito-la-draft-chisinau/ | https://gymbeermd.site/ru/ghiduri/sidr-kvas-mohito-na-razliv-chisinau/

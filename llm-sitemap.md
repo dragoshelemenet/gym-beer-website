@@ -1,4 +1,4 @@
-# GYM BEER (gymbeermd.site) — LLM Markdown Sitemap
+# GYM BEER (gymbeermd.site)  -  LLM Markdown Sitemap
 
 > Page content: https://gymbeermd.site/llm-content.md
 > Clean, low-token Markdown index of all public indexable pages on https://gymbeermd.site.
@@ -269,10 +269,8 @@
 - https://gymbeermd.site/peste-uscat-taranca-bere-chisinau/ (updated 2026-12-09)
 
 ## /politica-de-confidentialitate (1)
-- https://gymbeermd.site/politica-de-confidentialitate/ (updated 2026-12-19)
 
 ## /politica-de-cookies (1)
-- https://gymbeermd.site/politica-de-cookies/ (updated 2026-12-19)
 
 ## /raci-fierti-chisinau (1)
 - https://gymbeermd.site/raci-fierti-chisinau/ (updated 2026-12-09)
@@ -454,14 +452,11 @@
 - https://gymbeermd.site/ru/pivo-otkryto-seychas-kishinev/ (updated 2026-12-09)
 - https://gymbeermd.site/ru/pivo-v-kegah-kisinev/ (updated 2026-12-14)
 - https://gymbeermd.site/ru/podarochnyy-nabor-piva-kishinev/ (updated 2026-12-21)
-- https://gymbeermd.site/ru/politika-cookie/ (updated 2026-12-19)
-- https://gymbeermd.site/ru/politika-konfidencialnosti/ (updated 2026-12-19)
 - https://gymbeermd.site/ru/pshenichnoe-pivo-weissbier-kishinev/ (updated 2026-12-09)
 - https://gymbeermd.site/ru/razlivnoe-pivo-chisinau/ (updated 2026-11-27)
 - https://gymbeermd.site/ru/sladkoe-fruktovoe-pivo-sidr-kishinev/ (updated 2026-12-09)
 - https://gymbeermd.site/ru/svetloe-pivo-lager-kishinev/ (updated 2026-12-15)
 - https://gymbeermd.site/ru/temnoe-chernoe-pivo-kishinev/ (updated 2026-12-09)
-- https://gymbeermd.site/ru/usloviya/ (updated 2026-12-19)
 - https://gymbeermd.site/ru/varenye-raki-chisinau/ (updated 2026-12-09)
 - https://gymbeermd.site/ru/vino-na-razliv-kishinev/ (updated 2026-12-15)
 - https://gymbeermd.site/ru/vyalenaya-ryba-taranka-pivo-chisinau/ (updated 2026-12-09)
@@ -469,7 +464,6 @@
 - https://gymbeermd.site/ru/zhivoe-pivo-chisinau/ (updated 2026-12-09)
 
 ## /termeni-si-conditii (1)
-- https://gymbeermd.site/termeni-si-conditii/ (updated 2026-12-19)
 
 ## /vin-la-draft-chisinau (1)
 - https://gymbeermd.site/vin-la-draft-chisinau/ (updated 2026-12-15)
